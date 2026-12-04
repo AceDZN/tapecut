@@ -1,7 +1,7 @@
 import { CircleHelp, Download, FilePlus, Redo2, Undo2 } from 'lucide-react'
 import { engine } from '../../audio'
 import { getProjectDuration, useEditor } from '../../store'
-import { formatTime } from '../../lib/time'
+import { AccountButton } from '../auth/AccountButton'
 import { Logo } from './Logo'
 import { askConfirm, useShell } from './shellStore'
 import { MOD, SHIFT } from './platform'
@@ -33,15 +33,13 @@ export function openExport() {
 
 function ProjectMeta() {
   const clipCount = useEditor((s) => Object.keys(s.clips).length)
-  const duration = useEditor((s) => getProjectDuration(s))
-  if (!clipCount) return null
   return (
     <div className="sh-topbar__meta" aria-label="Project summary">
+      <strong className="sh-topbar__project-name">Untitled mix</strong>
+      <span className="sh-topbar__meta-dot" />
       <span>
         {clipCount} {clipCount === 1 ? 'clip' : 'clips'}
       </span>
-      <span className="sh-topbar__meta-dot" />
-      <span className="mono">{formatTime(duration, { precision: 1 })}</span>
     </div>
   )
 }
@@ -71,7 +69,7 @@ export function TopBar() {
   return (
     <header className="sh-topbar">
       <div className="sh-topbar__left">
-        <Logo />
+        <Logo href="/" />
         <span className="sh-topbar__sep" aria-hidden="true" />
         <div className="sh-topbar__group">
           <button type="button" className="icon-btn" onClick={undo} disabled={!canUndo} aria-label="Undo" data-tip={`Undo  ${MOD}Z`}>
@@ -81,7 +79,7 @@ export function TopBar() {
             <Redo2 />
           </button>
         </div>
-        <button type="button" className="btn btn--ghost sh-topbar__new" onClick={() => void newProject()}>
+        <button type="button" className="btn sh-topbar__new" onClick={() => void newProject()}>
           <FilePlus />
           New project
         </button>
@@ -92,13 +90,15 @@ export function TopBar() {
       <div className="sh-topbar__right">
         <button
           type="button"
-          className="icon-btn"
+          className="btn btn--ghost sh-topbar__help"
           onClick={() => setShortcutsOpen(true)}
           aria-label="Keyboard shortcuts"
           data-tip="Shortcuts  ?"
         >
           <CircleHelp />
+          <span>Help</span>
         </button>
+        <AccountButton />
         {canExport ? (
           exportButton
         ) : (

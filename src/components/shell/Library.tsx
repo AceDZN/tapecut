@@ -1,5 +1,5 @@
-import { memo, useEffect, useRef } from 'react'
-import { AudioLines, Film, LoaderCircle, Music, Plus, Trash2, Upload } from 'lucide-react'
+import { memo, useEffect, useRef, useState } from 'react'
+import { AudioLines, Film, LoaderCircle, Music, Plus, Search, Trash2, Upload } from 'lucide-react'
 import { useEditor } from '../../store'
 import { engine as engine } from '../../audio'
 import type { ImportJob, Source } from '../../types'
@@ -11,8 +11,8 @@ import { MOD } from './platform'
 import { askConfirm } from './shellStore'
 import { paintWaveform, WAVE_ACCENT, WAVE_COLOR_DIM } from './wave'
 
-const THUMB_W = 44
-const THUMB_H = 30
+const THUMB_W = 220
+const THUMB_H = 22
 
 const STAGE_TEXT: Record<ImportJob['stage'], string> = {
   reading: 'Reading file…',
@@ -99,11 +99,11 @@ const SourceRow = memo(function SourceRow({ id }: { id: string }) {
         aria-current={active || undefined}
         title={source.name}
       >
-        <Thumb source={source} active={active} />
+        <span className="sh-lib__source-icon" aria-hidden="true"><KindIcon /></span>
         <span className="sh-lib__text">
           <span className="sh-lib__name">{source.name}</span>
           <span className="sh-lib__meta">
-            <span className="mono">{formatTime(source.duration, { precision: 0 })}</span>
+            <span>{source.name.split('.').pop()?.toUpperCase()} · {(source.sampleRate / 1000).toLocaleString()} kHz</span>
             <span className="sh-lib__kind" aria-label={source.kind === 'video' ? 'Video' : 'Audio'}>
               <KindIcon aria-hidden="true" />
             </span>
@@ -115,6 +115,8 @@ const SourceRow = memo(function SourceRow({ id }: { id: string }) {
             )}
           </span>
         </span>
+        <span className="sh-lib__duration mono">{formatTime(source.duration, { precision: 1 })}</span>
+        <Thumb source={source} active={active} />
       </button>
       <div className="sh-lib__actions">
         <button
@@ -175,6 +177,9 @@ export function Library() {
   const order = useEditor((s) => s.sourceOrder)
   const jobs = useEditor((s) => s.importJobs)
   const hydrated = useEditor((s) => s.hydrated)
+  const [query, setQuery] = useState('')
+  const sources = useEditor((s) => s.sources)
+  const visibleOrder = order.filter((id) => sources[id]?.name.toLowerCase().includes(query.trim().toLowerCase()))
   const empty = order.length === 0 && jobs.length === 0
 
   return (
@@ -184,7 +189,7 @@ export function Library() {
         {order.length > 0 && <span className="sh-lib__count mono">{order.length}</span>}
         <button
           type="button"
-          className="btn btn--ghost sh-lib__import"
+          className="btn btn--primary sh-lib__import"
           onClick={openFilePicker}
           data-tip={`Import audio or video  ${MOD}O`}
         >
@@ -193,6 +198,10 @@ export function Library() {
         </button>
       </header>
 
+      <label className="sh-lib__search">
+        <Search aria-hidden="true" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search media…" aria-label="Search media" />
+      </label>
       <div className="sh-lib__scroll">
         {empty && hydrated ? (
           <div className="sh-lib__empty">
@@ -207,9 +216,10 @@ export function Library() {
           </ul>
         ) : (
           <ul className="sh-lib__list">
-            {order.map((id) => (
+            {visibleOrder.map((id) => (
               <SourceRow key={id} id={id} />
             ))}
+            {visibleOrder.length === 0 && query && <li className="sh-lib__no-results">No files match “{query}”.</li>}
             {jobs.map((job) => (
               <JobRow key={job.id} job={job} />
             ))}

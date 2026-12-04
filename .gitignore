@@ -3,3 +3,18 @@ dist
 .DS_Store
 captures
 *.local
+
+# Next.js
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (keys live in .env.local; .env.example is committed)
+.env*.local
+.env
+.clerk
+
+# Local design iteration assets and workstation env
+cook/
+.local.env

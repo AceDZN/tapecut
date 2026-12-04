@@ -15,26 +15,43 @@ Nothing is uploaded anywhere. Files are decoded, edited and exported on your mac
 - **Export** — WAV (16-bit) or MP3 (128–320 kbps) of the whole project or the loop region, with optional normalisation. Exports never clip.
 - **Undo / redo** for every edit.
 - **Auto-save** — the project and its files are stored in the browser (IndexedDB) and restored on the next visit.
+- **Play before importing** — the homepage has an audible sample-and-timeline preview. In the editor, *Try a demo project* creates three local WAV sources that you can edit and export normally.
+
+The public site uses a warm dark theme with locally bundled fonts. On screens smaller than 1100×650, the editor shows a desktop handoff with copy-link confirmation and an email-compose link. Sign-in pages retain Clerk's real authentication and verification flow; without keys they explain that accounts are unavailable and offer the guest editor.
 
 ## Getting started
 
-Requires Node.js 20 or newer.
+Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5260.
+Then open http://localhost:5260. The editor lives at `/app`; `/` and the other public pages are the marketing site.
+
+| Route | What it is |
+| --- | --- |
+| `/` and other site pages | Public marketing pages |
+| `/app` | The editor (client-only, open to guests) |
+| `/sign-in`, `/sign-up` | Clerk sign-in and sign-up |
 
 Other scripts:
 
 | Script | What it does |
 | --- | --- |
-| `npm run build` | Typecheck and build for production into `dist/` |
-| `npm run preview` | Serve the production build |
+| `npm run build` | Production build (Next.js, Turbopack) into `.next/` |
+| `npm start` | Serve the production build on port 5260 |
 | `npm run typecheck` | TypeScript check only |
-| `npm test` | Run the unit tests |
+| `npm test` | Run the unit tests (Vitest) |
+
+### Accounts (optional)
+
+Authentication uses [Clerk](https://clerk.com) and is off until keys are present; everything, including the editor, works without it.
+
+1. Create an application in the [Clerk dashboard](https://dashboard.clerk.com).
+2. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`.
+3. Restart `npm run dev`. All routes stay public; to require sign-in for the editor, add `'/app'` to `protectedPaths` in `proxy.ts`.
 
 ## How to use it
 
@@ -80,17 +97,28 @@ Mouse: drag a clip's edges to trim, drag its top corners to fade, double-click i
 
 ## Tech
 
-Vite, React, TypeScript, Zustand for state, the Web Audio API for playback and offline rendering, and [lamejs](https://www.npmjs.com/package/@breezystack/lamejs) in a Web Worker for MP3 encoding.
+Next.js (App Router, Turbopack), React, TypeScript, Zustand for state, the Web Audio API for playback and offline rendering, and [lamejs](https://www.npmjs.com/package/@breezystack/lamejs) in a Web Worker for MP3 encoding. Optional accounts via Clerk (`@clerk/nextjs`).
+
+The editor is entirely client-side: `/app` loads it with `next/dynamic` and `ssr: false`, so it is never rendered on the server.
 
 ```
+app/
+  layout.tsx      root layout: global CSS, metadata, Clerk provider when configured
+  (site)/         public marketing pages
+  app/            the editor route (/app)
+  (auth)/         sign-in and sign-up
+proxy.ts          Clerk middleware (a pass-through without keys)
 src/
   types.ts        data model (sources, tracks, clips)
   store.ts        editor state and undo history
   audio/          import and decoding, playback engine, export, waveform drawing
   persist/        auto-save and restore (IndexedDB)
+  lib/auth.ts     whether Clerk is configured, auth routes
   components/
     shell/        top bar, media library, sampler, export dialog
     timeline/     tracks, clips, ruler, transport
+    auth/         account button, auth page pieces
+    site/         marketing page components
 ```
 
 Playback and export share one scheduling module (`src/audio/schedule.ts`), so what you hear is what gets exported.

@@ -10,6 +10,7 @@ import {
   Play,
   Plus,
   Repeat,
+  Sparkles,
   ScanSearch,
   Square,
   Upload,
@@ -23,6 +24,7 @@ import { formatTime } from '../../../lib/time'
 import { beginSourceDrag, endSourceDrag } from '../dnd'
 import { openFilePicker } from '../files'
 import { MOD, SHIFT, readLocal, writeLocal } from '../platform'
+import { loadDemoProject } from '../demo'
 import { samplerActions } from '../shellStore'
 import { Minimap } from './Minimap'
 import { WaveStage } from './WaveStage'
@@ -77,8 +79,19 @@ export function Sampler() {
 }
 
 function SamplerEmpty() {
+  const [loadingDemo, setLoadingDemo] = useState(false)
+  const tryDemo = async () => {
+    setLoadingDemo(true)
+    try {
+      await loadDemoProject()
+    } catch {
+      useEditor.getState().toast('Couldn’t open the demo', 'error', 'Try importing an audio file from your device.')
+    } finally {
+      setLoadingDemo(false)
+    }
+  }
   return (
-    <div className="sh-sampler__center">
+    <div className="sh-sampler__center sh-sampler__welcome">
       <button type="button" className="sh-dropzone" onClick={openFilePicker}>
         <span className="sh-dropzone__icon">
           <Upload aria-hidden="true" />
@@ -102,6 +115,11 @@ function SamplerEmpty() {
             <span className="sh-steps__n">3</span>Add it to the timeline
           </span>
         </span>
+      </button>
+      <button type="button" className="sh-demo-btn" onClick={() => void tryDemo()} disabled={loadingDemo}>
+        {loadingDemo ? <LoaderCircle className="sh-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
+        {loadingDemo ? 'Making your demo…' : 'No file handy? Try a demo project'}
+        {!loadingDemo && <ArrowRight aria-hidden="true" />}
       </button>
     </div>
   )
@@ -305,6 +323,8 @@ function SamplerEditor({ source }: { source: Source }) {
   return (
     <>
       <header className="sh-panel-head sh-sampler__head">
+        <span className="sh-sampler__title">Sampler</span>
+        <span className="sh-sampler__slash" aria-hidden="true">/</span>
         <span className="sh-sampler__kind" aria-hidden="true">
           {source.kind === 'video' ? <Film /> : <Music />}
         </span>
@@ -369,7 +389,7 @@ function SamplerEditor({ source }: { source: Source }) {
             data-tip-pos="top"
           >
             {previewing ? <Square className="sh-play__stop" /> : <Play className="sh-play__icon" />}
-            {previewing ? 'Stop' : 'Play'}
+            {previewing ? 'Stop' : 'Preview'}
           </button>
           <button
             type="button"
