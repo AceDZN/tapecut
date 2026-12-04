@@ -141,7 +141,7 @@ function SamplerEmpty() {
       </div>
       <button type="button" className="sh-demo-btn" onClick={() => void tryDemo()} disabled={loadingDemo}>
         {loadingDemo ? <LoaderCircle className="sh-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
-        {loadingDemo ? 'Making your demo…' : 'No file handy? Try a demo project'}
+        {loadingDemo ? 'Loading your demo…' : 'No file handy? Try a demo project'}
         {!loadingDemo && <ArrowRight aria-hidden="true" />}
       </button>
     </div>

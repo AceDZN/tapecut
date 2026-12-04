@@ -10,7 +10,8 @@
     "start": "next start --port 5260",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "demo:peaks": "node scripts/demo-peaks.mjs"
+    "demo:peaks": "node scripts/demo-peaks.mjs",
+    "demo:stems": "node scripts/demo-stems.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
