@@ -22,13 +22,15 @@ import {
   Redo2,
   CircleAlert,
 } from 'lucide-react'
+import { DEMO_TRACK } from './demoTrack'
 import { Wave } from './Wave'
 import { previewGain, type PreviewClip as Clip } from './previewMix'
 import { music, speech, waveform } from './waveform'
 import './demo.css'
 
-const DURATION = 36
+const SYNTH_DURATION = 36
 const MIN_RANGE = 0.5
+const LOADING = `Loading ${DEMO_TRACK.name}…`
 const NOTES = [220, 261.63, 329.63, 293.66, 220, 196, 261.63, 293.66]
 const ABOUT_NAMES = ['Sample', 'Music', 'Texture']
 const ABOUT_COLORS = ['#c1a2e5', '#93d5b0', '#8cc8ee']
@@ -85,10 +87,42 @@ const ABOUT_WAVES = [
     ]),
   ),
 ]
+const SOURCE_BARS = 430
+// Every waveform in the file-backed demo is a slice of the measured levels of
+// the real track, so what is drawn is what plays.
+const fileWaves = new Map<string, number[]>()
+function fileWave(offset: number, width: number, bars = Math.round((width / 100) * SOURCE_BARS)) {
+  const count = Math.min(SOURCE_BARS, Math.max(6, bars))
+  const key = `${offset}:${width}:${count}`
+  let wave = fileWaves.get(key)
+  if (!wave) {
+    const levels = DEMO_TRACK.levels
+    wave = []
+    for (let i = 0; i < count; i++) {
+      const from = ((offset + (width * i) / count) / 100) * levels.length
+      const to = ((offset + (width * (i + 1)) / count) / 100) * levels.length
+      const a = Math.min(levels.length - 1, Math.max(0, Math.floor(from)))
+      const b = Math.min(levels.length, Math.max(a + 1, Math.ceil(to)))
+      let sum = 0
+      for (let j = a; j < b; j++) sum += levels[j]
+      wave.push(sum / (b - a))
+    }
+    // Selections are dragged continuously; keep only recent slices.
+    if (fileWaves.size > 200) fileWaves.clear()
+    fileWaves.set(key, wave)
+  }
+  return wave
+}
+const FILE_SOURCE = fileWave(0, 100, SOURCE_BARS)
+const FILE_RANGE: [number, number] = [58, 66]
+const SYNTH_RANGE: [number, number] = [31, 57]
+// The track is mastered close to full scale, unlike the quiet generated voices.
+const FILE_PEAK_BOUNDS = [1, 1, 1]
+// Three passages of the one track, cut out of order.
 const INITIAL_CLIPS: Clip[] = [
-  { id: 1, track: 0, left: 0, width: 38 },
-  { id: 2, track: 1, left: 34, width: 28, sample: true, offset: 31 },
-  { id: 3, track: 2, left: 58, width: 40 },
+  { id: 1, track: 0, left: 0, width: 28, offset: 0 },
+  { id: 2, track: 1, left: 30, width: 26, offset: 46 },
+  { id: 3, track: 2, left: 58, width: 40, offset: 20 },
 ]
 const ABOUT_CLIPS: Clip[] = [
   { id: 1, track: 0, left: 0, width: 100 },
@@ -105,7 +139,7 @@ const clamp = (n: number, min = 0, max = 100) => Math.min(max, Math.max(min, n))
 /** A little playable instrument, generated locally. No files or network calls. */
 function sound(context: AudioContext, track: number) {
   const rate = 22050
-  const buffer = context.createBuffer(1, DURATION * rate, rate)
+  const buffer = context.createBuffer(1, SYNTH_DURATION * rate, rate)
   const data = buffer.getChannelData(0)
   let seed = 731 + track
   for (let i = 0; i < data.length; i++) {
@@ -116,7 +150,7 @@ function sound(context: AudioContext, track: number) {
     if (track === 0) {
       const kick = Math.sin(2 * Math.PI * (49 * beat + 3 * (1 - Math.exp(-beat * 22)))) * Math.exp(-beat * 18)
       const hat = noise * Math.exp(-(t % 0.24) * 100) * 0.12
-      data[i] = (kick * 0.25 + hat) * Math.min(1, t * 2, (DURATION - t) * 2)
+      data[i] = (kick * 0.25 + hat) * Math.min(1, t * 2, (SYNTH_DURATION - t) * 2)
     } else if (track === 1) {
       const note = NOTES[Math.floor(t / 0.48) % NOTES.length]
       const env = Math.exp(-beat * 8) * Math.min(1, beat * 120)
@@ -129,6 +163,13 @@ function sound(context: AudioContext, track: number) {
   return buffer
 }
 
+async function loadTrack(context: AudioContext) {
+  const response = await fetch(DEMO_TRACK.src)
+  if (!response.ok) throw new Error(`Could not load ${DEMO_TRACK.name}`)
+  const buffer = await context.decodeAudioData(await response.arrayBuffer())
+  return [buffer, buffer, buffer]
+}
+
 export function InteractiveDemo({
   variant = 'default',
   compact = false,
@@ -136,7 +177,12 @@ export function InteractiveDemo({
   variant?: 'default' | 'amber' | 'about'
   compact?: boolean
 }) {
-  const [range, setRange] = useState<[number, number]>([31, 57])
+  // The about page keeps its generated instruments; everywhere else plays the real track.
+  const fromFile = variant !== 'about'
+  const DURATION = fromFile ? DEMO_TRACK.duration : SYNTH_DURATION
+  const initialRange = fromFile ? FILE_RANGE : SYNTH_RANGE
+  const sourceWave = fromFile ? FILE_SOURCE : SOURCE
+  const [range, setRange] = useState<[number, number]>(initialRange)
   const baseClips = variant === 'about' ? ABOUT_CLIPS : INITIAL_CLIPS
   const [clips, setClips] = useState(baseClips)
   const [redoClip, setRedoClip] = useState<Clip | null>(null)
@@ -160,7 +206,7 @@ export function InteractiveDemo({
   const buffers = useRef<AudioBuffer[]>([])
   const runStart = useRef(0)
   const progressRef = useRef(0)
-  const lastPlayedRange = useRef<[number, number]>([31, 57])
+  const lastPlayedRange = useRef<[number, number]>(initialRange)
   const nextId = useRef(baseClips.length + 1)
   const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -177,15 +223,25 @@ export function InteractiveDemo({
     if (!context) return
     const nodes: AudioBufferSourceNode[] = []
     const output = context.createGain()
-    output.gain.value = mode === 'mix' ? previewGain(clips, muted) : 1
+    output.gain.value =
+      mode === 'mix' ? previewGain(clips, muted, fromFile ? FILE_PEAK_BOUNDS : undefined) : fromFile ? 0.9 : 1
     output.connect(context.destination)
     let alive = true
     let frame = 0
     void context
       .resume()
-      .then(() => {
+      .then(() =>
+        buffers.current.length
+          ? buffers.current
+          : fromFile
+            ? loadTrack(context)
+            : COLORS.map((_, i) => sound(context, i)),
+      )
+      .then((loaded) => {
+        // Keep the decoded track even if this run was cancelled while it loaded.
+        if (audio.current === context) buffers.current = loaded
         if (!alive) return
-        if (!buffers.current.length) buffers.current = COLORS.map((_, i) => sound(context, i))
+        setMessage((current) => (current === LOADING ? '' : current))
         const startAt = progressRef.current
         let lastReadout = -1
         runStart.current = context.currentTime - startAt
@@ -251,7 +307,7 @@ export function InteractiveDemo({
       })
       output.disconnect()
     }
-  }, [playing, mode, muted, clips, range])
+  }, [playing, mode, muted, clips, range, fromFile, DURATION])
 
   function play(nextMode: 'sample' | 'mix') {
     if (playing && mode === nextMode) {
@@ -264,7 +320,7 @@ export function InteractiveDemo({
         buffers.current = []
       }
       setAudioError(false)
-      setMessage('')
+      setMessage(fromFile && !buffers.current.length ? LOADING : '')
       const start = nextMode === 'sample' ? (range[0] / 100) * DURATION : 0
       const end = nextMode === 'sample' ? (range[1] / 100) * DURATION : DURATION
       const sameRange = lastPlayedRange.current[0] === range[0] && lastPlayedRange.current[1] === range[1]
@@ -329,7 +385,7 @@ export function InteractiveDemo({
       <div className="demo-sampler">
         <div className="demo-file">
           <FileAudio size={24} />
-          <strong>{variant === 'about' ? 'THE SAMPLE' : 'night-train.wav'}</strong>
+          <strong>{variant === 'about' ? 'THE SAMPLE' : DEMO_TRACK.name}</strong>
           <button
             type="button"
             className="demo-icon demo-file__play"
@@ -346,7 +402,8 @@ export function InteractiveDemo({
               </>
             ) : (
               <>
-                <span>{time(progress)} / </span>00:36.000
+                <span>{time(progress)} / </span>
+                {time(DURATION)}
               </>
             )}
           </span>
@@ -364,11 +421,11 @@ export function InteractiveDemo({
           }}
           aria-label="Drag across the waveform to select a sample"
         >
-          <Wave values={SOURCE} className="demo-source__wave" />
+          <Wave values={sourceWave} className="demo-source__wave" />
           <div className="demo-selection" style={{ left: `${range[0]}%`, width: `${width}%` }}>
             <div className="demo-selection__crop">
               <Wave
-                values={SOURCE}
+                values={sourceWave}
                 style={{ left: `${(-range[0] * 100) / width}%`, width: `${10000 / width}%` }}
               />
             </div>
@@ -472,7 +529,7 @@ export function InteractiveDemo({
               setClips(baseClips)
               setRedoClip(null)
               setZoom(1)
-              setRange([31, 57])
+              setRange(initialRange)
               setMuted([false, false, false])
               setPlaying(false)
               setProgress(0)
@@ -599,7 +656,7 @@ export function InteractiveDemo({
             <span className="demo-ruler__spacer" />
           )}
           <div className="demo-ruler__ticks">
-            {Array.from({ length: 5 }, (_, i) => time((i * 9) / zoom).slice(0, 5)).map((t, i) => (
+            {Array.from({ length: 5 }, (_, i) => time((i * DURATION) / 4 / zoom).slice(0, 5)).map((t, i) => (
               <span key={i}>{t}</span>
             ))}
           </div>
@@ -660,11 +717,11 @@ export function InteractiveDemo({
                         >
                           <Wave
                             values={
-                              clip.sample
-                                ? CLIP_WAVES[1]
-                                : variant === 'about'
-                                  ? ABOUT_WAVES[index]
-                                  : CLIP_WAVES[index]
+                              fromFile
+                                ? fileWave(clip.offset ?? 0, clip.width)
+                                : clip.sample
+                                  ? CLIP_WAVES[1]
+                                  : ABOUT_WAVES[index]
                             }
                           />
                         </div>
