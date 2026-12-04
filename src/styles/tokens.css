@@ -1,0 +1,173 @@
+/*
+ * Tapecut design tokens + shared primitives.
+ * Direction: a calm, dark studio tool. Deep ink surfaces, one warm accent,
+ * track colors carry the personality. Dense but never cramped. No gradients-
+ * for-decoration, no glow soup: depth comes from 1px hairlines and layered
+ * surfaces. Motion is short (120-200ms) and only where it explains something.
+ */
+:root {
+  color-scheme: dark;
+
+  /* surfaces, darkest -> lightest */
+  --bg-0: #0b0c0f;   /* app backdrop, timeline lanes */
+  --bg-1: #111318;   /* panels */
+  --bg-2: #181b22;   /* raised: cards, inputs, track headers */
+  --bg-3: #20242d;   /* hover */
+  --bg-4: #2a2f3a;   /* pressed / active */
+
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+
+  --text: #eceef2;
+  --text-dim: #a2a8b4;
+  --text-faint: #6a7080;
+
+  --accent: #ffb84d;           /* playhead, primary actions, selection */
+  --accent-strong: #ffc670;
+  --accent-ink: #1a1204;       /* text on accent */
+  --accent-soft: rgba(255, 184, 77, 0.14);
+  --danger: #ff5d6c;
+  --success: #5fd38d;
+
+  --font-ui: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-full: 999px;
+
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line-strong);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 200ms;
+
+  /* layout */
+  --topbar-h: 48px;
+  --track-h: 96px;
+  --track-header-w: 208px;
+  --ruler-h: 30px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--bg-2); color: var(--text);
+  font-size: var(--fs-sm); font-weight: 550; white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+.btn:hover { background: var(--bg-3); }
+.btn:active { background: var(--bg-4); transform: translateY(0.5px); }
+.btn:disabled { opacity: 0.4; pointer-events: none; }
+.btn svg { width: 15px; height: 15px; flex: none; }
+
+.btn--primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); font-weight: 650; }
+.btn--primary:hover { background: var(--accent-strong); }
+.btn--primary:active { background: var(--accent); }
+.btn--ghost { background: transparent; border-color: transparent; color: var(--text-dim); }
+.btn--ghost:hover { background: var(--bg-3); color: var(--text); }
+.btn--danger:hover { color: var(--danger); }
+.btn--lg { height: 38px; padding: 0 18px; font-size: var(--fs-md); }
+
+/* square icon button */
+.icon-btn {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--text-dim);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.icon-btn:hover { background: var(--bg-3); color: var(--text); }
+.icon-btn:active { background: var(--bg-4); }
+.icon-btn:disabled { opacity: 0.35; pointer-events: none; }
+.icon-btn[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+/* --------------------------------------------------------------- slider
+ * <input type="range" class="slider" style="--fill: 66%; --slider-color: ...">
+ * Set --fill (0%..100%) from JS so the filled part tracks the value.
+ */
+.slider {
+  -webkit-appearance: none; appearance: none;
+  --fill: 50%;
+  --slider-color: var(--text-dim);
+  height: 16px; width: 100%; margin: 0; background: transparent; cursor: pointer;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px; border-radius: var(--r-full);
+  background: linear-gradient(to right, var(--slider-color) var(--fill), var(--bg-4) var(--fill));
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px; margin-top: -4px; border-radius: 50%;
+  background: var(--text); border: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: transform var(--t-fast);
+}
+.slider:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.slider::-moz-range-track { height: 4px; border-radius: var(--r-full); background: var(--bg-4); }
+.slider::-moz-range-progress { height: 4px; border-radius: var(--r-full); background: var(--slider-color); }
+.slider::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--text); }
+
+/* ------------------------------------------------------------------ misc */
+.kbd {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 4px; border: 1px solid var(--line-strong); background: var(--bg-2);
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);
+}
+
+.label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
+
+/* Tooltips: <button data-tip="Split  S"> */
+[data-tip] { position: relative; }
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  padding: 4px 8px; border-radius: var(--r-sm);
+  background: #000; color: var(--text); border: 1px solid var(--line-strong);
+  font-size: var(--fs-xs); font-weight: 500; white-space: nowrap; pointer-events: none; z-index: 100;
+  animation: tip-in var(--t-fast) var(--ease) 400ms both;
+}
+[data-tip][data-tip-pos='top']:hover::after { top: auto; bottom: calc(100% + 6px); }
+@keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-4); border-radius: var(--r-full); border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #3a404e; background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
