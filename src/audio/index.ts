@@ -59,6 +59,8 @@ export interface DrawWaveformOptions {
 export { engine } from './engine'
 /** Decode files (audio or video), build peaks, add them to the store. Reports progress via store.importJobs and failures via store.toast. Never throws. */
 export { importFiles, ACCEPTED_EXTENSIONS, ACCEPT_ATTR } from './import'
+/** Import one file under an existing import job id, reporting the outcome instead of toasting. Never throws. */
+export { importFileAsJob, type ImportOutcome } from './import'
 /** Render the timeline offline and encode it. `onProgress` gets 0..1. Rejects with a user-readable Error message; rejects with name 'AbortError' when the signal aborts. */
 export { exportProject, downloadBlob } from './export'
 /** Draw a min/max waveform for part of a source into a 2D canvas context. */

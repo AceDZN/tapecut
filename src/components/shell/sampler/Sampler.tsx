@@ -4,6 +4,7 @@ import {
   Check,
   Film,
   GripVertical,
+  Link2,
   LoaderCircle,
   Maximize2,
   Music,
@@ -25,7 +26,7 @@ import { beginSourceDrag, endSourceDrag } from '../dnd'
 import { openFilePicker } from '../files'
 import { MOD, SHIFT, readLocal, writeLocal } from '../platform'
 import { loadDemoProject } from '../demo'
-import { samplerActions } from '../shellStore'
+import { samplerActions, useShell } from '../shellStore'
 import { Minimap } from './Minimap'
 import { WaveStage } from './WaveStage'
 import { clampView, fitRange, readoutPrecision, sameView, zoomAround, type View } from './view'
@@ -92,15 +93,37 @@ function SamplerEmpty() {
   }
   return (
     <div className="sh-sampler__center sh-sampler__welcome">
-      <button type="button" className="sh-dropzone" onClick={openFilePicker}>
+      {/* The whole zone opens the file picker; its two buttons are the keyboard-reachable actions. */}
+      <div className="sh-dropzone" onClick={openFilePicker}>
         <span className="sh-dropzone__icon">
           <Upload aria-hidden="true" />
         </span>
         <span className="sh-dropzone__title">Drop audio or video files</span>
         <span className="sh-dropzone__formats">MP3, WAV, M4A, AAC, OGG, FLAC, MP4, MOV, WebM…</span>
-        <span className="btn btn--primary btn--lg sh-dropzone__cta">
-          Browse files
-          <kbd className="kbd sh-kbd--on-accent">{MOD}O</kbd>
+        <span className="sh-dropzone__actions">
+          <button
+            type="button"
+            className="btn btn--primary btn--lg sh-dropzone__cta"
+            onClick={(e) => {
+              e.stopPropagation()
+              openFilePicker()
+            }}
+          >
+            Browse files
+            <kbd className="kbd sh-kbd--on-accent">{MOD}O</kbd>
+          </button>
+          <button
+            type="button"
+            className="btn btn--lg sh-dropzone__link"
+            onClick={(e) => {
+              e.stopPropagation()
+              useShell.getState().openLinkImport()
+            }}
+          >
+            <Link2 aria-hidden="true" />
+            Import from link
+            <kbd className="kbd">{SHIFT}{MOD}L</kbd>
+          </button>
         </span>
         <span className="sh-steps" aria-label="How it works">
           <span className="sh-steps__item">
@@ -115,7 +138,7 @@ function SamplerEmpty() {
             <span className="sh-steps__n">3</span>Add it to the timeline
           </span>
         </span>
-      </button>
+      </div>
       <button type="button" className="sh-demo-btn" onClick={() => void tryDemo()} disabled={loadingDemo}>
         {loadingDemo ? <LoaderCircle className="sh-spin" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
         {loadingDemo ? 'Making your demo…' : 'No file handy? Try a demo project'}

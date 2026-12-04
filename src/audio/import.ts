@@ -128,11 +128,45 @@ export async function decodeToSource(blob: Blob, meta: SourceMeta, jobId: string
 // One import at a time across calls: decoding is the memory peak.
 let queue: Promise<unknown> = Promise.resolve()
 
+function enqueue<T>(task: () => Promise<T>): Promise<T> {
+  const run = queue.then(task)
+  queue = run.catch(() => {})
+  return run
+}
+
 export function importFiles(files: File[] | FileList): Promise<Source[]> {
   const list = Array.from(files ?? [])
-  const run = queue.then(() => importSequential(list))
-  queue = run.catch(() => {})
-  return run.catch(() => [])
+  return enqueue(() => importSequential(list)).catch(() => [])
+}
+
+export type ImportOutcome =
+  | { ok: true; source: Source; existing: boolean }
+  | { ok: false; error: ImportError }
+
+/**
+ * Import one file under an existing import job (its row keeps its place in
+ * the Library), without toasting: the caller reports the outcome. Always
+ * removes the job when done. Never throws.
+ */
+export function importFileAsJob(file: File, jobId: string): Promise<ImportOutcome> {
+  const store = useEditor.getState
+  return enqueue(async (): Promise<ImportOutcome> => {
+    try {
+      const existing = Object.values(store().sources).find((s) => s.name === file.name && s.size === file.size)
+      if (existing) return { ok: true, source: existing, existing: true }
+      const source = await decodeToSource(
+        file,
+        { id: uid(), name: file.name, kind: kindOf(file), size: file.size, addedAt: Date.now() },
+        jobId,
+      )
+      store().addSource(source)
+      return { ok: true, source, existing: false }
+    } catch (err) {
+      return { ok: false, error: friendlyDecodeError(err, file.name, kindOf(file)) }
+    } finally {
+      store().removeImportJob(jobId)
+    }
+  }).catch((err: unknown) => ({ ok: false, error: friendlyDecodeError(err, file.name, kindOf(file)) }))
 }
 
 async function importSequential(files: File[]): Promise<Source[]> {

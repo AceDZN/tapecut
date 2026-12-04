@@ -68,7 +68,14 @@ export interface ImportJob {
   name: string
   /** 0..1, or null when indeterminate (decoding gives no progress). */
   progress: number | null
-  stage: 'reading' | 'decoding' | 'analyzing'
+  /**
+   * File stages: reading → decoding → analyzing. A link import goes through
+   * waiting → resolving → downloading → converting (on the download service)
+   * and fetching (to the browser) first, under the same job id.
+   */
+  stage: 'reading' | 'decoding' | 'analyzing' | 'waiting' | 'resolving' | 'downloading' | 'converting' | 'fetching'
+  /** The Library offers a cancel button on the row while this is set. */
+  cancelable?: boolean
 }
 
 export interface Toast {
