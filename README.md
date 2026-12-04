@@ -16,7 +16,7 @@ Nothing is uploaded anywhere. Files are decoded, edited and exported on your mac
 - **Export** — WAV (16-bit) or MP3 (128–320 kbps) of the whole project or the loop region, with optional normalisation. Exports never clip.
 - **Undo / redo** for every edit.
 - **Auto-save** — the project and its files are stored in the browser (IndexedDB) and restored on the next visit.
-- **Play before importing** — the homepage has an audible sample-and-timeline preview. In the editor, *Try a demo project* creates three local WAV sources that you can edit and export normally.
+- **Play before importing** — the homepage has an audible sample-and-timeline preview. In the editor, *Try a demo project* loads a 64-second arrangement of **Trust the Process** with five stems (vocals, drums, bass, guitar and keys), staggered entrances, a breakdown and fades. Edit, export and auto-save it like any other project.
 
 The public site uses a warm dark theme with locally bundled fonts. On screens smaller than 1100×650, the editor shows a desktop handoff with copy-link confirmation and an email-compose link. Sign-in pages retain Clerk's real authentication and verification flow; without keys they explain that accounts are unavailable and offer the guest editor.
 
@@ -45,6 +45,7 @@ Other scripts:
 | `npm start` | Serve the production build on port 5260 |
 | `npm run typecheck` | TypeScript check only |
 | `npm test` | Run the unit tests (Vitest) |
+| `npm run demo:stems` | Rebuild the five editor demo excerpts from `public/trust-the-process/` (requires ffmpeg) |
 
 ### Accounts (optional)
 
