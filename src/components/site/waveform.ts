@@ -63,7 +63,7 @@ export const hit: Envelope = (t) => (t < 0.06 ? t / 0.06 : Math.exp(-(t - 0.06) 
 const r1 = (n: number) => Math.round(n * 10) / 10
 
 export const BAR_STEP = 3
-export const BAR_WIDTH = 1.8
+export const BAR_WIDTH = 2.35
 
 /**
  * One path of vertically centred bars. Default geometry fits a

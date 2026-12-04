@@ -43,10 +43,9 @@ export function Toolbar() {
       <div className="tl-toolbar__sep" />
       <EditTools />
       <div className="tl-toolbar__sep" />
-      <ClipInspector />
       <ZoomControls />
       <div className="tl-toolbar__sep" />
-      <MasterSection />
+      <ClipInspector />
     </div>
   )
 }
@@ -65,6 +64,7 @@ function Transport() {
         data-tip={isPlaying ? 'Pause  Space' : 'Play  Space'}
       >
         {isPlaying ? <Pause fill="currentColor" strokeWidth={0} /> : <Play fill="currentColor" strokeWidth={0} />}
+        <span>{isPlaying ? 'Pause' : 'Play'}</span>
       </button>
       <button
         className="icon-btn"
@@ -85,7 +85,7 @@ function TimeReadout() {
   const duration = useEditor((s) => getProjectDuration(s))
   // Text is owned imperatively (never by React) so per-frame writes can't fight reconciliation.
   const write = () => {
-    const text = formatTime(engine.getTime())
+    const text = formatTime(engine.getTime(), { precision: 3 }).padStart(9, '0')
     if (text !== last.current && ref.current) {
       last.current = text
       ref.current.textContent = text
@@ -119,17 +119,17 @@ function EditTools() {
   return (
     <div className="tl-group">
       <button className="icon-btn" onClick={splitAtPlayhead} disabled={!canSplit} aria-label="Split at playhead" data-tip="Split at playhead  S">
-        <Scissors />
+        <Scissors /><span className="tl-tool-label">Split</span>
       </button>
       <button className="icon-btn" onClick={duplicateSelected} disabled={!selCount} aria-label="Duplicate" data-tip={`Duplicate  ${MOD}D`}>
-        <Copy />
+        <Copy /><span className="tl-tool-label">Duplicate</span>
       </button>
       <button className="icon-btn" onClick={deleteSelected} disabled={!selCount} aria-label="Delete" data-tip="Delete  ⌫">
-        <Trash />
+        <Trash /><span className="tl-tool-label">Delete</span>
       </button>
       <div className="tl-toolbar__gap" />
       <button className="icon-btn" onClick={toggleSnap} aria-pressed={snap} aria-label="Snap" data-tip={`Snap ${snap ? 'on' : 'off'}  N · hold ${MOD.replace('+', '')} to bypass`}>
-        <Magnet />
+        <Magnet /><span className="tl-tool-label">Snap</span>
       </button>
       <button className="icon-btn" onClick={toggleLoop} aria-pressed={loopOn} aria-label="Loop" data-tip="Loop  L · Shift-drag ruler to set">
         <Repeat />
@@ -163,7 +163,7 @@ function ZoomControls() {
         <ZoomIn />
       </button>
       <button className="icon-btn" onClick={zoomToFit} aria-label="Zoom to fit" data-tip="Zoom to fit  ⇧Z">
-        <Maximize2 />
+        <Maximize2 /><span className="tl-tool-label">Fit</span>
       </button>
     </div>
   )
@@ -171,7 +171,7 @@ function ZoomControls() {
 
 // ---------------------------------------------------------------- master
 
-function MasterSection() {
+export function MasterSection() {
   const vol = useEditor((s) => s.masterVolume)
   return (
     <div className="tl-master">

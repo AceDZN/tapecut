@@ -1,9 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { shallow } from 'zustand/shallow'
+import { ShieldCheck } from 'lucide-react'
+import { formatDb } from '../../lib/time'
+import { LevelMeter } from './LevelMeter'
+import { useFrame } from './frame'
 import { getProjectDuration, useEditor } from '../../store'
 import { engine } from '../../audio'
 import './timeline.css'
-import { Toolbar } from './Toolbar'
+import { MasterSection, Toolbar } from './Toolbar'
 import { Ruler } from './Ruler'
 import { TrackHeaders } from './TrackHeaders'
 import { Lanes } from './Lanes'
@@ -17,6 +21,7 @@ export function Timeline() {
     <div className="tl-root">
       <Toolbar />
       <TimelineViewport />
+      <WorkspaceStatus />
     </div>
   )
 }
@@ -53,8 +58,11 @@ function TimelineViewport() {
   useEffect(() => {
     const scroll = scrollRef.current!
     const ro = new ResizeObserver(() => {
-      const { headerW } = useView.getState()
-      useView.setState({ viewportW: Math.max(100, scroll.clientWidth - headerW) })
+      const css = getComputedStyle(rootRef.current!)
+      const headerW = parseFloat(css.getPropertyValue('--track-header-w')) || 208
+      const trackH = parseFloat(css.getPropertyValue('--track-h')) || 96
+      const rulerH = parseFloat(css.getPropertyValue('--ruler-h')) || 30
+      useView.setState({ headerW, trackH, rulerH, viewportW: Math.max(100, scroll.clientWidth - headerW) })
       applyContentWidth()
       updateWindow(true)
     })
@@ -200,5 +208,31 @@ function EmptyHint() {
         Drag a sample here, or press <span className="kbd">A</span> to add the sampler selection
       </div>
     </div>
+  )
+}
+
+
+const readMasterLevels = () => engine.getMasterLevels()
+
+function WorkspaceStatus() {
+  const left = useRef<HTMLSpanElement>(null)
+  const right = useRef<HTMLSpanElement>(null)
+  const playing = useEditor((s) => s.isPlaying)
+  useFrame(() => {
+    const levels = engine.getMasterLevels()
+    if (left.current) left.current.textContent = formatDb(levels.left)
+    if (right.current) right.current.textContent = formatDb(levels.right)
+  })
+  return (
+    <footer className="tl-status">
+      <span className="tl-status__privacy"><ShieldCheck aria-hidden="true" />Files stay on your device</span>
+      <span className="tl-status__transport" role="status">{playing ? 'Playing' : 'Ready when you are'}</span>
+      <MasterSection />
+      <div className="tl-status__output" aria-label="Stereo output level">
+        <span className="tl-status__channels" aria-hidden="true"><span>L</span><span>R</span></span>
+        <LevelMeter read={readMasterLevels} orientation="horizontal" className="tl-status__meter" />
+        <span className="tl-status__db mono" aria-hidden="true"><span ref={left}>−∞ dB</span><span ref={right}>−∞ dB</span></span>
+      </div>
+    </footer>
   )
 }

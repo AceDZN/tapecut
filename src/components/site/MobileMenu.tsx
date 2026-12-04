@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
+import Link from 'next/link'
 import { NavLinks } from './NavLinks'
 import { CloseIcon, MenuIcon } from './Icons'
 
@@ -56,7 +57,20 @@ export function MobileMenu({ children }: { children?: ReactNode }) {
         <nav aria-label="Main">
           <NavLinks className="st-menu__links" onNavigate={() => setOpen(false)} />
         </nav>
-        {children ? <div className="st-menu__account">{children}</div> : null}
+        <div className="st-menu__account">
+          {children}
+          <Link href="/app" className="btn btn--primary st-menu__editor" onClick={() => setOpen(false)}>
+            Open the editor
+          </Link>
+        </div>
+        <nav aria-label="Legal" className="st-menu__legal">
+          <Link href="/terms" onClick={() => setOpen(false)}>
+            Terms
+          </Link>
+          <Link href="/privacy" onClick={() => setOpen(false)}>
+            Privacy
+          </Link>
+        </nav>
       </div>
     </div>
   )

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { ClerkProvider } from '@clerk/nextjs'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
+import '@fontsource/anton/400.css'
 import '@/styles/tokens.css'
 import { authRoutes, clerkEnabled } from '@/lib/auth'
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b0c0f',
+  themeColor: '#100e12',
   colorScheme: 'dark',
 }
 
@@ -23,12 +24,12 @@ const clerkAppearance = {
   variables: {
     colorPrimary: '#ffb84d',
     colorPrimaryForeground: '#1a1204',
-    colorBackground: '#111318',
-    colorForeground: '#eceef2',
-    colorMutedForeground: '#a2a8b4',
-    colorMuted: '#181b22',
-    colorInput: '#181b22',
-    colorInputForeground: '#eceef2',
+    colorBackground: '#19161c',
+    colorForeground: '#fff6e5',
+    colorMutedForeground: '#b5aeb9',
+    colorMuted: '#211d25',
+    colorInput: '#211d25',
+    colorInputForeground: '#fff6e5',
     colorBorder: 'rgba(255, 255, 255, 0.13)',
     colorNeutral: '#ffffff',
     colorDanger: '#ff5d6c',

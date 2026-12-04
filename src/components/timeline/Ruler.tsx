@@ -9,7 +9,7 @@ import { seekTo } from './actions'
 /** Vertical layout of the ruler, px from its top. */
 const LOOP_TOP = 3
 const LOOP_H = 8
-const LABEL_BASELINE = 20
+const LABEL_BASELINE = 23
 const MINOR_TICK = 5
 
 export function Ruler() {
@@ -62,9 +62,8 @@ interface TileProps {
 let rulerColors: { label: string; major: string; minor: string } | null = null
 function colors() {
   if (!rulerColors) {
-    const cs = getComputedStyle(document.documentElement)
     rulerColors = {
-      label: cs.getPropertyValue('--text-faint').trim() || '#6a7080',
+      label: '#d6cbdc',
       major: 'rgba(255,255,255,0.20)',
       minor: 'rgba(255,255,255,0.09)',
     }
@@ -91,7 +90,7 @@ const RulerTile = memo(function RulerTile({ k, pps, height, dpr, fontRev }: Tile
     const iStart = Math.max(0, Math.ceil((x0 - 90) / pps / minor))
     const iEnd = Math.floor((x0 + TILE_W) / pps / minor)
     const c = colors()
-    ctx.font = '500 10px "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace'
+    ctx.font = '500 13px "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace'
     ctx.textBaseline = 'alphabetic'
     const snap = (x: number) => Math.round(x * dpr) / dpr + 0.5 / dpr
 

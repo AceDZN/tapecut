@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { engine } from '../../audio'
 import { initPersistence } from '../../persist'
 import { useEditor } from '../../store'
 import { Timeline } from '../timeline/Timeline'
@@ -57,6 +58,13 @@ export function App() {
   useBlurAfterMouseClick()
   usePasteImport()
   useShellShortcuts()
+
+  // A route change or a smaller viewport removes the workbench. Keep its
+  // position, but stop sound when there are no longer visible transport controls.
+  useEffect(() => () => {
+    engine.pause()
+    engine.stopPreview()
+  }, [])
 
   return (
     <div className="sh-app" ref={appRef} style={{ '--split': ratio } as React.CSSProperties}>

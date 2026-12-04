@@ -3,7 +3,7 @@ import { clamp } from '../../lib/time'
 import { readLocal, writeLocal } from './platform'
 
 const KEY = 'tapecut.layout.split'
-const DEFAULT_RATIO = 0.38
+const DEFAULT_RATIO = 0.43
 /** Keep in sync with the grid template in shell.css. */
 const MIN_UPPER = 230
 const MIN_LOWER = 200

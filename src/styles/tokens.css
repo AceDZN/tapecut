@@ -9,18 +9,18 @@
   color-scheme: dark;
 
   /* surfaces, darkest -> lightest */
-  --bg-0: #0b0c0f;   /* app backdrop, timeline lanes */
-  --bg-1: #111318;   /* panels */
-  --bg-2: #181b22;   /* raised: cards, inputs, track headers */
-  --bg-3: #20242d;   /* hover */
-  --bg-4: #2a2f3a;   /* pressed / active */
+  --bg-0: #100e12;   /* app backdrop, timeline lanes */
+  --bg-1: #17141a;   /* panels */
+  --bg-2: #211d25;   /* raised: cards, inputs, track headers */
+  --bg-3: #2c2731;   /* hover */
+  --bg-4: #3b3442;   /* pressed / active */
 
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 246, 229, 0.12);
+  --line-strong: rgba(255, 246, 229, 0.25);
 
-  --text: #eceef2;
-  --text-dim: #a2a8b4;
-  --text-faint: #6a7080;
+  --text: #fff6e5;
+  --text-dim: #b5aeb9;
+  --text-faint: #99909f;
 
   --accent: #ffb84d;           /* playhead, primary actions, selection */
   --accent-strong: #ffc670;
@@ -30,6 +30,7 @@
   --success: #5fd38d;
 
   --font-ui: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 
   --fs-xs: 11px;
@@ -66,6 +67,7 @@ body {
   font-size: var(--fs-md);
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
 }
 
 /* The editor is a full-window tool: it never scrolls as a page and its chrome

@@ -1,13 +1,32 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useSyncExternalStore } from 'react'
+import { MobileHandoff } from '@/components/shell/MobileHandoff'
 
 // The editor touches window, AudioContext, IndexedDB and Workers at module
 // scope, so it must never be imported on the server.
-export const Editor = dynamic(() => import('@/components/shell/App').then((m) => m.App), {
+const DesktopEditor = dynamic(() => import('@/components/shell/App').then((m) => m.App), {
   ssr: false,
   loading: EditorLoading,
 })
+
+const desktopQuery = '(min-width: 1100px) and (min-height: 650px)'
+function subscribeViewport(onChange: () => void) {
+  const media = window.matchMedia(desktopQuery)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+export function Editor() {
+  const desktop = useSyncExternalStore(
+    subscribeViewport,
+    () => window.matchMedia(desktopQuery).matches,
+    () => null,
+  )
+  if (desktop === null) return <EditorLoading />
+  return desktop ? <DesktopEditor /> : <MobileHandoff />
+}
 
 function EditorLoading() {
   return (

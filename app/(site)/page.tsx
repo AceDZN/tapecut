@@ -3,7 +3,6 @@ import { Hero } from '@/components/site/home/Hero'
 import { HowItWorks } from '@/components/site/home/HowItWorks'
 import { Features } from '@/components/site/home/Features'
 import { PrivacyBand } from '@/components/site/home/PrivacyBand'
-import { UseCases } from '@/components/site/home/UseCases'
 import { Formats } from '@/components/site/home/Formats'
 import { Faq } from '@/components/site/home/Faq'
 import { CtaPanel } from '@/components/site/CtaPanel'
@@ -21,7 +20,6 @@ export default function HomePage() {
       <HowItWorks />
       <Features />
       <PrivacyBand />
-      <UseCases />
       <Formats />
       <Faq />
       <CtaPanel

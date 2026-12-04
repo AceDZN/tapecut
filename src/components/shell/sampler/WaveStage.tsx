@@ -4,10 +4,10 @@ import type { Source, TimeRange } from '../../../types'
 import { clamp, formatTime } from '../../../lib/time'
 import { prepareCanvas, useDevicePixelRatio, useElementSize } from '../canvas'
 import { beginSourceDrag, endSourceDrag } from '../dnd'
-import { paintWaveform, WAVE_ACCENT, WAVE_COLOR } from '../wave'
+import { paintWaveform, WAVE_ACCENT } from '../wave'
 import { clampView, readoutPrecision, sameView, stepPrecision, tickStep, zoomAround, type View } from './view'
 
-export const RULER_H = 22
+export const RULER_H = 30
 const DRAG_THRESHOLD = 3
 const EDGE_ZONE = 36
 const MIN_SELECTION = 0.005
@@ -81,13 +81,13 @@ export function WaveStage({
     const pxPerSec = width / view.dur
     const xOf = (t: number) => (t - view.start) * pxPerSec
     const waveTop = RULER_H + 6
-    const waveH = height - waveTop - 6
+    const waveH = height - waveTop - (height > 190 ? 54 : 6)
 
     // ruler + grid
     const step = tickStep(pxPerSec)
     const minor = step / 5
     const precision = stepPrecision(step)
-    ctx.font = '500 10px "JetBrains Mono Variable", ui-monospace, monospace'
+    ctx.font = '500 14px "JetBrains Mono Variable", ui-monospace, monospace'
     ctx.textBaseline = 'middle'
     const first = Math.floor(view.start / minor) * minor
     for (let i = 0; ; i++) {
@@ -101,7 +101,7 @@ export function WaveStage({
         ctx.fillRect(x - 0.5, RULER_H, 1, height - RULER_H)
         ctx.fillStyle = 'rgba(255,255,255,0.22)'
         ctx.fillRect(x - 0.5, RULER_H - 8, 1, 8)
-        ctx.fillStyle = 'rgba(162,168,180,0.85)'
+        ctx.fillStyle = 'rgba(241,228,240,0.9)'
         ctx.fillText(formatTime(t, { precision }), x + 4, RULER_H / 2 - 1)
       } else {
         ctx.fillStyle = 'rgba(255,255,255,0.12)'
@@ -116,13 +116,13 @@ export function WaveStage({
     ctx.fillRect(0, Math.round(waveTop + waveH / 2), width, 1)
 
     const waveOpts = { offset: view.start, duration: view.dur, x: 0, y: waveTop, width, height: waveH }
-    paintWaveform(ctx, source, { ...waveOpts, color: WAVE_COLOR })
+    paintWaveform(ctx, source, { ...waveOpts, color: '#f2e5cf' })
 
     if (selection) {
       const x0 = clamp(xOf(selection.start), 0, width)
       const x1 = clamp(xOf(selection.end), 0, width)
       // Dim the outside, then repaint the inside in the accent colour.
-      ctx.fillStyle = 'rgba(11,12,15,0.42)'
+      ctx.fillStyle = 'rgba(16,14,18,0.18)'
       if (x0 > 0) ctx.fillRect(0, RULER_H, x0, height - RULER_H)
       if (x1 < width) ctx.fillRect(x1, RULER_H, width - x1, height - RULER_H)
       if (x1 - x0 > 0.5) {
@@ -319,6 +319,7 @@ export function WaveStage({
     <div
       ref={wrapRef}
       className="sh-stage"
+      data-roomy={size.height > 190 || undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={(e) => finish(e, false)}
