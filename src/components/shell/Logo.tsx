@@ -1,3 +1,5 @@
+import './logo.css'
+
 /** Tapecut mark: a row of waveform bars split by a diagonal cut. */
 export function LogoMark({ size = 22 }: { size?: number }) {
   return (
@@ -14,11 +16,20 @@ export function LogoMark({ size = 22 }: { size?: number }) {
   )
 }
 
-export function Logo() {
-  return (
-    <div className="sh-logo">
+/** With `href` the logo is a link (e.g. home); without it, a plain label. */
+export function Logo({ href }: { href?: string }) {
+  const content = (
+    <>
       <LogoMark />
       <span className="sh-logo__word">Tapecut</span>
-    </div>
+    </>
   )
+  if (href) {
+    return (
+      <a className="sh-logo" href={href} aria-label="Tapecut home">
+        {content}
+      </a>
+    )
+  }
+  return <div className="sh-logo">{content}</div>
 }

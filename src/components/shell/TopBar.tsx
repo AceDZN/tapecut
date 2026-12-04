@@ -2,6 +2,7 @@ import { CircleHelp, Download, FilePlus, Redo2, Undo2 } from 'lucide-react'
 import { engine } from '../../audio'
 import { getProjectDuration, useEditor } from '../../store'
 import { formatTime } from '../../lib/time'
+import { AccountButton } from '../auth/AccountButton'
 import { Logo } from './Logo'
 import { askConfirm, useShell } from './shellStore'
 import { MOD, SHIFT } from './platform'
@@ -71,7 +72,7 @@ export function TopBar() {
   return (
     <header className="sh-topbar">
       <div className="sh-topbar__left">
-        <Logo />
+        <Logo href="/" />
         <span className="sh-topbar__sep" aria-hidden="true" />
         <div className="sh-topbar__group">
           <button type="button" className="icon-btn" onClick={undo} disabled={!canUndo} aria-label="Undo" data-tip={`Undo  ${MOD}Z`}>
@@ -99,6 +100,7 @@ export function TopBar() {
         >
           <CircleHelp />
         </button>
+        <AccountButton />
         {canExport ? (
           exportButton
         ) : (

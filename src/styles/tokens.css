@@ -57,7 +57,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body, #root { height: 100%; margin: 0; }
+html, body { margin: 0; }
 
 body {
   background: var(--bg-0);
@@ -66,6 +66,13 @@ body {
   font-size: var(--fs-md);
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
+}
+
+/* The editor is a full-window tool: it never scrolls as a page and its chrome
+ * is not selectable. Site pages (home, about, legal) scroll normally. */
+.editor-viewport {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -87,6 +94,7 @@ button { cursor: pointer; }
   font-size: var(--fs-sm); font-weight: 550; white-space: nowrap;
   transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
 }
+a.btn { text-decoration: none; }
 .btn:hover { background: var(--bg-3); }
 .btn:active { background: var(--bg-4); transform: translateY(0.5px); }
 .btn:disabled { opacity: 0.4; pointer-events: none; }
