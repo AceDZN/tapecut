@@ -1,24 +1,33 @@
 import { memo, useEffect, useRef, useState } from 'react'
-import { AudioLines, Film, LoaderCircle, Music, Plus, Search, Trash2, Upload } from 'lucide-react'
+import { AudioLines, Film, Link2, LoaderCircle, Music, Plus, Search, Trash2, Upload, X } from 'lucide-react'
 import { useEditor } from '../../store'
 import { engine as engine } from '../../audio'
 import type { ImportJob, Source } from '../../types'
 import { formatBytes, formatTime } from '../../lib/time'
+import { isLinkStage, stageParts } from '../../lib/linkImport'
 import { prepareCanvas, useDevicePixelRatio } from './canvas'
 import { beginSourceDrag, endSourceDrag } from './dnd'
 import { openFilePicker } from './files'
-import { MOD } from './platform'
-import { askConfirm } from './shellStore'
+import { cancelLinkJob } from './linkImport'
+import { MOD, SHIFT } from './platform'
+import { askConfirm, useShell } from './shellStore'
 import { paintWaveform, WAVE_ACCENT, WAVE_COLOR_DIM } from './wave'
 
 const THUMB_W = 220
 const THUMB_H = 22
 
-const STAGE_TEXT: Record<ImportJob['stage'], string> = {
+const FILE_STAGE_TEXT: Record<'reading' | 'decoding' | 'analyzing', string> = {
   reading: 'Reading file…',
   decoding: 'Decoding audio…',
   analyzing: 'Drawing waveform…',
 }
+
+function jobStageParts(job: ImportJob): { text: string; pct: number | null } {
+  if (isLinkStage(job.stage)) return stageParts(job.stage, job.progress)
+  return { text: FILE_STAGE_TEXT[job.stage], pct: job.progress == null ? null : Math.round(job.progress * 100) }
+}
+
+const openLinkImport = () => useShell.getState().openLinkImport()
 
 export function addWholeSource(id: string) {
   const st = useEditor.getState()
@@ -143,9 +152,10 @@ const SourceRow = memo(function SourceRow({ id }: { id: string }) {
 })
 
 function JobRow({ job }: { job: ImportJob }) {
-  const pct = job.progress == null ? null : Math.round(job.progress * 100)
+  const { text, pct } = jobStageParts(job)
+  const link = isLinkStage(job.stage)
   return (
-    <li className="sh-lib__item sh-lib__job" aria-busy="true">
+    <li className="sh-lib__item sh-lib__job" aria-busy="true" data-link={link || undefined}>
       <span className="sh-lib__job-icon">
         <LoaderCircle className="sh-spin" aria-hidden="true" />
       </span>
@@ -154,7 +164,7 @@ function JobRow({ job }: { job: ImportJob }) {
           {job.name}
         </span>
         <span className="sh-lib__meta">
-          <span>{STAGE_TEXT[job.stage]}</span>
+          <span>{text}</span>
           {pct != null && <span className="mono">{pct}%</span>}
         </span>
         <span
@@ -166,9 +176,20 @@ function JobRow({ job }: { job: ImportJob }) {
           aria-valuemax={100}
           aria-valuenow={pct ?? undefined}
         >
-          <span className="sh-progress__fill" style={pct == null ? undefined : { transform: `scaleX(${job.progress})` }} />
+          <span className="sh-progress__fill" style={pct == null ? undefined : { transform: `scaleX(${pct / 100})` }} />
         </span>
       </span>
+      {job.cancelable && (
+        <button
+          type="button"
+          className="icon-btn sh-lib__job-cancel"
+          aria-label={`Cancel importing ${job.name}`}
+          data-tip="Cancel" data-tip-pos="left"
+          onClick={() => cancelLinkJob(job.id)}
+        >
+          <X />
+        </button>
+      )}
     </li>
   )
 }
@@ -187,6 +208,16 @@ export function Library() {
       <header className="sh-panel-head">
         <span className="label">Media</span>
         {order.length > 0 && <span className="sh-lib__count mono">{order.length}</span>}
+        <button
+          type="button"
+          className="btn sh-lib__link"
+          onClick={openLinkImport}
+          aria-label="Import from link"
+          data-tip={`Import from link  ${SHIFT}${MOD}L`}
+        >
+          <Link2 />
+          Link
+        </button>
         <button
           type="button"
           className="btn btn--primary sh-lib__import"
@@ -231,7 +262,7 @@ export function Library() {
           <span>
             Drop files or <span className="sh-lib__drop-link">browse</span>
           </span>
-          <span className="sh-lib__drop-sub">You can also paste with {MOD}V</span>
+          <span className="sh-lib__drop-sub">Paste files or a link with {MOD}V</span>
         </button>
       </div>
     </aside>

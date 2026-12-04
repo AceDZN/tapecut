@@ -71,8 +71,12 @@ function ModalInner({
     }
     return () => {
       const target = returnFocus?.() ?? previous
-      // Defer: the element may be re-enabled in the same commit.
-      requestAnimationFrame(() => target?.isConnected && target.focus({ preventScroll: true }))
+      // Defer: the element may be re-enabled in the same commit. Skip it when the
+      // panel is still mounted and focused (React StrictMode re-runs this effect in dev).
+      requestAnimationFrame(() => {
+        if (panel?.isConnected && panel.contains(document.activeElement)) return
+        if (target?.isConnected) target.focus({ preventScroll: true })
+      })
     }
   }, [])
 

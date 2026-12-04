@@ -2,6 +2,7 @@ import { CircleHelp, Download, FilePlus, Redo2, Undo2 } from 'lucide-react'
 import { engine } from '../../audio'
 import { getProjectDuration, useEditor } from '../../store'
 import { AccountButton } from '../auth/AccountButton'
+import { cancelAllLinkImports } from './linkImport'
 import { Logo } from './Logo'
 import { askConfirm, useShell } from './shellStore'
 import { MOD, SHIFT } from './platform'
@@ -20,6 +21,7 @@ export async function newProject() {
   }
   engine.stopPreview()
   if (useEditor.getState().isPlaying) engine.stop()
+  cancelAllLinkImports()
   useEditor.getState().resetProject()
 }
 

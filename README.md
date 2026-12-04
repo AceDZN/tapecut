@@ -9,6 +9,7 @@ Nothing is uploaded anywhere. Files are decoded, edited and exported on your mac
 ## Features
 
 - **Import audio and video** — MP3, WAV, M4A, AAC, OGG, FLAC, MP4, MOV, WebM and more. For video files the audio track is extracted.
+- **Import from link** — paste a SoundCloud, YouTube, X or Facebook link and its audio lands in the media library and, for a single track, on the timeline at the playhead. Playlists and sets import up to 10 tracks into the library. Links are fetched by the owner's download service through Tapecut's own server, which holds the API key (see [Import from link](#import-from-link-optional)).
 - **Sampler** — open a file, drag across its waveform to select a range, audition it (optionally looped), and add it to the timeline. Zoom, pan and a minimap make long files workable.
 - **Multitrack timeline** — move clips between tracks, trim their edges, split at the playhead, duplicate, fade in and out, and set per-clip gain. Clips snap to each other, the playhead and the loop region.
 - **Mixing** — volume, mute and solo per track, a master volume, and level meters. Changes are heard immediately while playing.
@@ -53,9 +54,20 @@ Authentication uses [Clerk](https://clerk.com) and is off until keys are present
 2. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`.
 3. Restart `npm run dev`. All routes stay public; to require sign-in for the editor, add `'/app'` to `protectedPaths` in `proxy.ts`.
 
+### Import from link (optional)
+
+Link import goes through the owner's download service ([SoundCloud Saver](https://github.com/AceDZN/soundcloud-saver)). Tapecut's server calls it on the browser's behalf, so the key never reaches the browser.
+
+| Variable | What it is |
+| --- | --- |
+| `SAVER_API_KEY` | The service's API key. Server-only; never prefix it with `NEXT_PUBLIC_`. Without it, the Import from link dialog explains that the feature isn't set up. |
+| `SAVER_BASE_URL` | Optional. Defaults to `https://soundcloud-saver.fly.dev`. |
+
+Put them in `.env.local` (or the host's environment) and restart the server. When Clerk is configured, link import is only available to signed-in users; without Clerk (local development) it is open. The browser talks to `/api/link-import` (start and status), `/api/link-import/[id]` (poll, cancel) and `/api/link-import/file/[trackId]` (the audio, streamed through).
+
 ## How to use it
 
-1. **Import** — drop files anywhere in the window, click Browse, or paste files.
+1. **Import** — drop files anywhere in the window, click Browse, or paste files. To import from a link, click **Link** in the media panel (or press `⇧⌘L`, or just paste the link with `⌘V`), then press Import.
 2. **Select** — drag across the waveform in the sampler to pick the part you want. Press Play to hear it.
 3. **Add** — press `A`, click *Add to timeline*, or drag the selection onto a track. Clicking a track header chooses which track new samples land on.
 4. **Arrange and mix** — move, trim and split clips; set each track's volume.
@@ -84,6 +96,7 @@ Authentication uses [Clerk](https://clerk.com) and is off until keys are present
 | `L` | Toggle loop |
 | `N` | Toggle snap |
 | `⌘O` | Import files |
+| `⇧⌘L` | Import from link (pasting a link with `⌘V` works too) |
 | `⌘E` | Export |
 
 Mouse: drag a clip's edges to trim, drag its top corners to fade, double-click it to reveal it in the sampler, and Shift-drag the ruler to set a loop region.
@@ -107,6 +120,7 @@ app/
   (site)/         public marketing pages
   app/            the editor route (/app)
   (auth)/         sign-in and sign-up
+  api/link-import/ route handlers that proxy the download service (holds the API key)
 proxy.ts          Clerk middleware (a pass-through without keys)
 src/
   types.ts        data model (sources, tracks, clips)
@@ -114,6 +128,8 @@ src/
   audio/          import and decoding, playback engine, export, waveform drawing
   persist/        auto-save and restore (IndexedDB)
   lib/auth.ts     whether Clerk is configured, auth routes
+  lib/linkImport.ts  supported link hosts, response trimming, stage labels (shared by server and browser)
+  server/saver.ts    server-only client for the download service
   components/
     shell/        top bar, media library, sampler, export dialog
     timeline/     tracks, clips, ruler, transport

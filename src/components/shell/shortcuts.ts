@@ -19,6 +19,7 @@ export function useShellShortcuts() {
 
       if (mod && !e.shiftKey && !e.altKey && key === 'e') openExport()
       else if (mod && !e.shiftKey && !e.altKey && key === 'o') openFilePicker()
+      else if (mod && e.shiftKey && !e.altKey && key === 'l') useShell.getState().openLinkImport()
       else if (!mod && !e.altKey && e.shiftKey && e.code === 'Space' && samplerActions.togglePreview) {
         if (e.repeat) return e.preventDefault()
         samplerActions.togglePreview()

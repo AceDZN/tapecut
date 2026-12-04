@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Upload } from 'lucide-react'
+import { linkFromPastedText } from '../../lib/linkImport'
 import { importAndReveal } from './files'
-import { isTypingTarget } from './platform'
+import { isModalOpen, isTypingTarget } from './platform'
+import { useShell } from './shellStore'
 
 const hasFiles = (e: DragEvent) => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')
 
@@ -61,15 +63,25 @@ export function useGlobalFileDrop() {
   return active
 }
 
-/** Cmd/Ctrl+V with files on the clipboard imports them. */
+/**
+ * Cmd/Ctrl+V with files on the clipboard imports them; with a single supported
+ * link it opens Import from link, pre-filled.
+ */
 export function usePasteImport() {
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       if (isTypingTarget(e.target)) return
       const files = Array.from(e.clipboardData?.files ?? [])
-      if (!files.length) return
+      if (files.length) {
+        e.preventDefault()
+        void importAndReveal(files)
+        return
+      }
+      if (isModalOpen()) return
+      const link = linkFromPastedText(e.clipboardData?.getData('text/plain') ?? '')
+      if (!link) return
       e.preventDefault()
-      void importAndReveal(files)
+      useShell.getState().openLinkImport(link)
     }
     window.addEventListener('paste', onPaste)
     return () => window.removeEventListener('paste', onPaste)

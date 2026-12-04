@@ -7,6 +7,8 @@ import { ConfirmDialog } from './ConfirmDialog'
 import { ExportDialog } from './ExportDialog'
 import { FileDropOverlay, useGlobalFileDrop, usePasteImport } from './fileDrop'
 import { Library } from './Library'
+import { LinkImportDialog } from './LinkImportDialog'
+import { fetchLinkStatus } from './linkImport'
 import { Sampler } from './sampler/Sampler'
 import { ShortcutSheet } from './ShortcutSheet'
 import { Splitter, useSplitRatio } from './Splitter'
@@ -59,6 +61,11 @@ export function App() {
   usePasteImport()
   useShellShortcuts()
 
+  // So Import from link opens straight into the right state (set up, signed in).
+  useEffect(() => {
+    void fetchLinkStatus()
+  }, [])
+
   // A route change or a smaller viewport removes the workbench. Keep its
   // position, but stop sound when there are no longer visible transport controls.
   useEffect(() => () => {
@@ -79,6 +86,7 @@ export function App() {
       </main>
 
       <ExportDialog />
+      <LinkImportDialog />
       <ShortcutSheet />
       <ConfirmDialog />
       <Toasts />

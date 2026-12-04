@@ -44,7 +44,13 @@ const GROUPS: { title: string; rows: Row[] }[] = [
   },
   {
     title: 'File',
-    rows: [r('Import files', [MOD, 'O']), r('Export', [MOD, 'E']), r('Keyboard shortcuts', ['?'])],
+    rows: [
+      r('Import files', [MOD, 'O']),
+      r('Import from link', [SHIFT, MOD, 'L']),
+      r('…or paste a link', [MOD, 'V']),
+      r('Export', [MOD, 'E']),
+      r('Keyboard shortcuts', ['?']),
+    ],
   },
 ]
 
