@@ -1,0 +1,54 @@
+ Projects [34,110][160,236] true true
+ Night bus, project menu [165,110][408,236] true true
+Night bus  [165,135][408,211] false true
+ Undo [414,110][540,236] true false
+ Redo [545,110][671,236] true false
+ Export [676,110][858,236] true true
+Export  [704,144][828,201] false true
+Saved on device  [34,236][1046,287] false true
+ Playhead, 00:06.000 [226,313][1041,413] false true
+0s  [226,315][352,358] false true
+3s  [366,315][492,358] false true
+6s  [570,315][696,358] false true
+9s  [774,315][900,358] false true
+12s  [915,315][1041,358] false true
+ Track Voice [37,426][228,618] true true
+Voice  [92,496][217,547] false true
+ Track Music [37,620][228,812] true true
+Music  [92,690][217,741] false true
+ Track FX [37,815][228,1006] true true
+FX  [92,885][217,936] false true
+ Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.wav [228,439][908,602] true true
+Platform call  [231,442][903,495] false true
+ Trim clip start, 00:00.000 [228,492][354,618] false true
+ Move Platform call [505,439][631,565] true true
+ Trim clip end, 00:10.000 [781,492][907,618] false true
+ Underpass, Music, starts 00:00.500, duration 00:11.500, Underpass.wav [262,633][1044,795] true true
+Underpass  [264,635][1041,688] false true
+ Door, FX, starts 00:00.250, duration 00:03.000, Door.wav [245,828][449,991] true true
+Door  [247,830][447,883] false true
+ Track [34,1022][264,1148] true true
+Track  [128,1056][234,1113] false true
+Overview  [34,1182][1046,1239] false true
+ Arrangement overview, 00:06.000 [34,1255][1046,1412] true true
+ Split [34,1499][275,1654] true true
+Split  [119,1585][190,1632] false true
+ Duplicate [291,1499][532,1654] true true
+Duplicate  [337,1585][486,1632] false true
+ Edit [548,1499][789,1654] true true
+Edit  [638,1585][699,1632] false true
+ More [805,1499][1046,1654] true true
+More  [884,1585][967,1632] false true
+ Playhead, 00:06.000 [45,1707][308,1833] true true
+00:06.000  [60,1736][292,1803] false true
+ Previous clip boundary [392,1707][518,1833] true true
+ Play [518,1707][644,1833] true true
+ Next clip boundary [644,1707][770,1833] true true
+ Loop arrangement [859,1707][1030,1833] true true
+Loop  [935,1746][1014,1793] false true
+ Arrange [63,1877][353,2029] true true
+Arrange  [144,1959][272,2006] false true
+ Samples [395,1877][685,2029] true true
+Samples  [472,1959][608,2006] false true
+ Mix [727,1877][1017,2029] true true
+Mix  [843,1959][901,2006] false true

@@ -1,0 +1,24 @@
+mobile/android/app/build/outputs/handoff/TapeCut-0.1.0-offline-universal-2e0d83720a9a.apk SHA-256 2e0d83720a9a903b2ecd9e08ca026154b267a74c8b54466ce34073966b3f6cd2
+  com.tapecut: API 29/36, non-debuggable
+  manifest permissions: android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK, android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING, android.permission.POST_NOTIFICATIONS, com.tapecut.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+  Signer #1 certificate SHA-256 digest: c786b833714af7d89dfc7ba8def6317cf96e22ac49e25c08964579952dbf3be9
+  APK ZIP alignment verified with zipalign -P 16
+  Hermes bytecode version 98
+  arm64-v8a: 16 native libraries, minimum PT_LOAD alignments 16 × 16 KiB
+  armeabi-v7a: 16 native libraries, minimum PT_LOAD alignments 9 × 4 KiB, 7 × 16 KiB
+  x86: 16 native libraries, minimum PT_LOAD alignments 9 × 4 KiB, 7 × 16 KiB
+  x86_64: 16 native libraries, minimum PT_LOAD alignments 16 × 16 KiB
+  PASS
+mobile/android/app/build/outputs/handoff/TapeCut-0.1.0-release-unsigned-3f0b8947e657.aab SHA-256 3f0b8947e6577cbc38b1eb769701439972f0431130f5fcf59c5ff84f2d05c1bf
+  com.tapecut: API 29/36, non-debuggable
+  manifest permissions: android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK, android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING, android.permission.POST_NOTIFICATIONS, com.tapecut.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  unsigned local AAB, PAGE_ALIGNMENT_16K declared
+  Hermes bytecode version 98
+  arm64-v8a: 16 native libraries, minimum PT_LOAD alignments 16 × 16 KiB
+  armeabi-v7a: 16 native libraries, minimum PT_LOAD alignments 9 × 4 KiB, 7 × 16 KiB
+  x86: 16 native libraries, minimum PT_LOAD alignments 9 × 4 KiB, 7 × 16 KiB
+  x86_64: 16 native libraries, minimum PT_LOAD alignments 16 × 16 KiB
+  bundletool's four ABI APK splits preserve every ELF byte and pass zipalign -P 16
+  PASS
+APK and AAB contain identical Hermes bytecode and 64 identical native libraries

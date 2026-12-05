@@ -1,0 +1,17 @@
+- dialog:
+  - button "Cancel"
+  - heading "Export audio" [level=1]
+  - text: Filename
+  - textbox "Filename": Night bus
+  - text: Scope Whole project Duration 00:12.000
+  - button "MP3" [pressed]:
+    - img
+    - text: MP3
+  - button "WAV"
+  - button "Bitrate 192 kbps":
+    - text: Bitrate 192 kbps
+    - img
+  - text: Sample rate 48 kHz · stereo Normalize
+  - switch "Normalize" [checked]
+  - text: Estimated size ≈ 288 KB
+  - button "Render audio"

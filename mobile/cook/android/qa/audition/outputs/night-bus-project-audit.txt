@@ -1,0 +1,13 @@
+Night bus: v1, renderer v1; 3 sources, 3 tracks, 3 clips
+2595434 bytes, SHA256 a1b9bc1e8be01eca648b65a7c95fa433255633c53fb813524cb35bff2f778e90
+Original Station.wav: 1152044 bytes, 576000 frames, SHA256 5717b683b9cb08e0eb3026376e3048e80463efc1644ff1ae96f10a1e8de03471
+Original Underpass.wav: 1152044 bytes, 576000 frames, SHA256 a0b12f4ba27726620ccc884d130e383e26069948acb1d09bd702ba7f81cf13a2
+Original Door.wav: 288044 bytes, 144000 frames, SHA256 92747fcee74f322f4fbc3c9a848489391a40a0c2951bc125b0bfc2888ff4b92a
+Clip placements and selected original ranges (48 kHz frames, exclusive ends)
+Voice / Platform call: arrangement 0:480000, original 0:480000
+Music / Underpass: arrangement 24000:576000, original 0:552000
+FX / Door: arrangement 12000:156000, original 0:144000
+Arrangement ends at 576000 frames (12.000 s); loop null
+No playhead, viewport or sampler selection fields in portable manifest
+[226,266][1041,392] SeekBar Playhead, 00:06.000
+[45,1952][308,2078] Button Playhead, 00:06.000

@@ -1,0 +1,29 @@
+Performing Streamed Install
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 447 ms
+
+PASS prepare
+
+VBR MP3 project frames=144000
+
+MP3 impulse target=4800 actual=4800 peak=0.692414
+
+MP3 impulse target=72000 actual=72000 peak=0.688934
+
+MP3 impulse target=143520 actual=143520 peak=0.69876117
+
+128 kbps encoder bytes=11520 gapless project frames=31871 reused=true
+
+192 kbps encoder bytes=17280 gapless project frames=31871 reused=true
+
+256 kbps encoder bytes=23040 gapless project frames=31871 reused=true
+
+320 kbps encoder bytes=28800 gapless project frames=31871 reused=true
+
+PASS vbr
+
+PASS cleanup

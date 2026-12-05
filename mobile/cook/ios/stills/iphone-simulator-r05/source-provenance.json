@@ -1,0 +1,23 @@
+{
+  "commit": "e3d46c90e72e43877f528350cb173b2bed1da920",
+  "changedPaths": [
+    "mobile/src/editor/Timeline.tsx",
+    "mobile/src/library/presentation.tsx"
+  ],
+  "sourceFiles": 38,
+  "patchSha256": "664bf815c64329d8b5317bc6820019fc07a374e76e25fde61350172aed109244",
+  "originalHermes": "3aacd71f0629bf29dc3bf72bccf28d19055b761f94761c40f8312dd7b404abc5",
+  "updatedHermes": "a2204f5c49db9f7868094905169b3bcc77f5ebcde874ede64ed4ebf0010c5256",
+  "nativeExecutableBeforeResigning": "4eb16c1f1ea0dab137ed3f2add5b87344787a3ea21314b41bbde4e844526285a",
+  "nativeExecutableUnchangedAfterRemovingSignatures": "169cb703333d8ddf6a84869f41f197f584dccc6dad353b71d1a83b7657191575",
+  "equivalentFrameworkFiles": 35,
+  "frameworkTreeSHA256": "8c3f373644f706e94db6e390f54b7006e5ff5c0681b0643e0988d0fb562a0c9a",
+  "signing": "local ad hoc, codesign --verify --deep --strict passed",
+  "app": "/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/SimulatorVerification/r05-pinned-native/TapeCut.app",
+  "installedBundleVerifiedAfterUITest": true,
+  "installedNativeExecutableSHA256": "f8b20fd0b10b3db44fdeaf7347b43e9794dd765ecfb6adc6764f69c7f55ed9d1",
+  "identicalMetroSHA256": "2036bf271917927d732c767cc31167a694114e07f277be5964cd8b8ed5a54672",
+  "sameSimulatorUITestsSourceSHA256": "58497106fc6dd43346f6e092081cbb6484deab986781ac1d3ba5487d20e9634f",
+  "layoutCommit": "d1335ef5c6aac890a23115df2adefb92576c14ba",
+  "filesComparedWithLayoutCommit": 36
+}

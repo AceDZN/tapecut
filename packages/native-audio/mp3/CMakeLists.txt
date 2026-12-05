@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.22)
+project(tapecut_mp3 LANGUAGES C CXX)
+
+# Keep the original source release locally so offline builds use identical sources.
+include(FetchContent)
+FetchContent_Declare(lame_source URL "${CMAKE_CURRENT_SOURCE_DIR}/lame-4.0.tar.gz"
+    URL_HASH SHA256=3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb)
+FetchContent_MakeAvailable(lame_source)
+set(lame_dir "${lame_source_SOURCE_DIR}/libmp3lame")
+set(lame_sources VbrTag bitstream encoder fft gain_analysis id3tag lame newmdct presets
+    psymodel quantize quantize_pvt reservoir set_get tables takehiro util vbrquantize version)
+list(TRANSFORM lame_sources PREPEND "${lame_dir}/")
+list(TRANSFORM lame_sources APPEND ".c")
+add_library(mp3lame SHARED ${lame_sources})
+target_include_directories(mp3lame PUBLIC "${lame_source_SOURCE_DIR}/include" PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(mp3lame PRIVATE HAVE_CONFIG_H)
+target_link_libraries(mp3lame PRIVATE m)
+add_library(tapecut_mp3 SHARED encoder.cpp)
+target_compile_features(tapecut_mp3 PRIVATE cxx_std_17)
+target_link_libraries(tapecut_mp3 PRIVATE mp3lame)
+if(ANDROID)
+    target_sources(tapecut_mp3 PRIVATE jni.cpp)
+    target_link_options(mp3lame PRIVATE "-Wl,-z,max-page-size=16384")
+    target_link_options(tapecut_mp3 PRIVATE "-Wl,-z,max-page-size=16384")
+endif()

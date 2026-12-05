@@ -1,0 +1,774 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/SimulatorVerification/ui-replay-wfzkc9o4/TapeCut_iphonesimulator18.2-arm64.xctestrun -destination "platform=iOS Simulator,id=ED926A0D-6872-4E3D-BDD4-952FA91BBD70" -parallel-testing-enabled NO -resultBundlePath /Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/SimulatorVerification/journey-k3pfvccj/journey.xcresult
+
+User defaults from command line:
+    IDEBuildOperationResultBundlePath = /Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/SimulatorVerification/journey-k3pfvccj/journey.xcresult
+    IDEPackageSupportUseBuiltinSCM = YES
+
+Writing result bundle at path:
+	/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/SimulatorVerification/journey-k3pfvccj/journey.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, id:ED926A0D-6872-4E3D-BDD4-952FA91BBD70, OS:18.3.1, name:TapeCut iPhone 16 }
+{ platform:iOS Simulator, id:ED926A0D-6872-4E3D-BDD4-952FA91BBD70, OS:18.3.1, name:TapeCut iPhone 16 }
+2026-12-05 18:16:54.695945+0200 TapeCutSimulatorUITests-Runner[74952:170428515] [Default] Running tests...
+2026-12-05 18:16:54.838353+0200 TapeCutSimulatorUITests-Runner[74952:170429726] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+objc[74952]: Class AKAlertImageURLProvider is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22D8075/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11a289878) and /Library/Developer/CoreSimulator/Volumes/iOS_22D8075/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x33a6d9820). One of the two will be used. Which one is undefined.
+objc[74952]: Class AKBiometricRatchetUtility is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22D8075/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11a28b1f0) and /Library/Developer/CoreSimulator/Volumes/iOS_22D8075/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x33a6d9898). One of the two will be used. Which one is undefined.
+Test Suite 'All tests' started at 2026-12-05 18:17:11.615.
+Test Suite 'TapeCutSimulatorUITests.xctest' started at 2026-12-05 18:17:11.618.
+Test Suite 'TapeCutSimulatorUITests' started at 2026-12-05 18:17:11.623.
+Test Case '-[TapeCutSimulatorUITests.TapeCutSimulatorUITests testImportPlaceReopenAndExport]' started.
+    t =     0.00s Start Test at 2026-12-05 18:17:11.623
+2026-12-05 18:17:11.638843+0200 TapeCutSimulatorUITests-Runner[74952:170429733] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     0.16s Set Up
+    t =     0.17s Setting device orientation to Portrait
+    t =     0.30s     Wait for com.apple.springboard to idle
+    t =     0.36s Open org.tapecut.mobile
+    t =     0.36s     Launch org.tapecut.mobile
+objc[74952]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22D8075/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x341850310) and /Library/Developer/CoreSimulator/Volumes/iOS_22D8075/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x341b10398). One of the two will be used. Which one is undefined.
+    t =     7.98s         Setting up automation session
+    t =     9.40s         Wait for org.tapecut.mobile to idle
+    t =    11.60s Checking existence of `Button (First Match)`
+    t =    12.34s Find the Button (First Match)
+    t =    12.97s Find the "Import project" Button
+    t =    13.37s Tap "Import project" Button
+    t =    13.38s     Wait for org.tapecut.mobile to idle
+    t =    13.38s     Find the "Import project" Button
+    t =    13.91s     Check for interrupting elements affecting "Import project" Button
+    t =    14.02s     Synthesize event
+    t =    14.40s     Wait for org.tapecut.mobile to idle
+    t =    15.47s Checking existence of `Button (First Match)`
+    t =    16.52s Find the Button (First Match)
+    t =    18.20s Find the "Choose a .tapecut file" Button
+    t =    18.63s Tap "Choose a .tapecut file" Button
+    t =    18.63s     Wait for org.tapecut.mobile to idle
+    t =    18.65s     Find the "Choose a .tapecut file" Button
+    t =    18.95s     Check for interrupting elements affecting "Choose a .tapecut file" Button
+    t =    19.28s     Synthesize event
+    t =    19.63s     Wait for org.tapecut.mobile to idle
+    t =    19.64s Checking existence of `Cell (First Match)`
+    t =    20.29s Waiting 45.0s for "FullDocumentManagerViewControllerNavigationBar" NavigationBar to exist
+    t =    21.34s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    21.34s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    22.55s         Capturing element debug description
+    t =    23.29s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    23.29s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    28.09s         Capturing element debug description
+    t =    28.31s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    28.31s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    29.26s Checking existence of `"TapeCut, Actions Menu" Button`
+    t =    31.54s Checking existence of `Cell (First Match)`
+    t =    32.29s Find the Cell (First Match)
+    t =    33.46s Find the "Night bus.tapecut, tapecut" Cell
+    t =    34.69s Tap "Night bus.tapecut, tapecut" Cell
+    t =    34.69s     Wait for org.tapecut.mobile to idle
+    t =    34.70s     Find the "Night bus.tapecut, tapecut" Cell
+    t =    35.80s     Check for interrupting elements affecting "Night bus.tapecut, tapecut" Cell
+    t =    35.98s     Synthesize event
+    t =    36.38s     Wait for org.tapecut.mobile to idle
+    t =    36.52s Waiting 2.0s for "Open" Button to exist
+    t =    37.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =    37.57s         Checking existence of `"Open" Button`
+    t =    38.47s         Capturing element debug description
+    t =    38.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =    38.53s         Checking existence of `"Open" Button`
+    t =    38.84s         Capturing element debug description
+    t =    38.84s Checking existence of `"Open" Button`
+    t =    42.65s Collecting debug information to assist test failure triage
+    t =    42.65s     Requesting snapshot of accessibility hierarchy for app with pid 75718
+    t =    42.74s Waiting 12.0s for Button (First Match) to exist
+    t =    43.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    43.76s         Checking existence of `Button (First Match)`
+    t =    45.67s Checking existence of `Button (First Match)`
+    t =    46.11s Find the Button (First Match)
+    t =    46.32s Find the "Playhead, 00:00.000" Button
+    t =    46.40s Tap "Playhead, 00:00.000" Button
+    t =    46.40s     Wait for org.tapecut.mobile to idle
+    t =    46.40s     Find the "Playhead, 00:00.000" Button
+    t =    46.43s     Check for interrupting elements affecting "Playhead, 00:00.000" Button
+    t =    46.47s     Synthesize event
+    t =    46.77s     Wait for org.tapecut.mobile to idle
+    t =    46.77s Waiting 12.0s for "Time in minutes and seconds" TextField to exist
+    t =    47.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Time in minutes and seconds" TextField`
+    t =    47.80s         Checking existence of `"Time in minutes and seconds" TextField`
+    t =    47.83s Tap "Time in minutes and seconds" TextField
+    t =    47.83s     Wait for org.tapecut.mobile to idle
+    t =    47.83s     Find the "Time in minutes and seconds" TextField
+    t =    47.85s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =    47.86s     Synthesize event
+    t =    48.16s     Wait for org.tapecut.mobile to idle
+    t =    48.69s Type '6' into "Time in minutes and seconds" TextField
+    t =    48.69s     Wait for org.tapecut.mobile to idle
+    t =    49.39s     Find the "Time in minutes and seconds" TextField
+    t =    49.57s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =    49.66s     Synthesize event
+    t =    49.94s     Wait for org.tapecut.mobile to idle
+    t =    49.95s Find the "Time in minutes and seconds" TextField
+    t =    50.05s Type '
+' into "Time in minutes and seconds" TextField
+    t =    50.05s     Wait for org.tapecut.mobile to idle
+    t =    50.07s     Find the "Time in minutes and seconds" TextField
+    t =    50.13s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =    50.21s     Synthesize event
+    t =    50.46s     Wait for org.tapecut.mobile to idle
+    t =    50.79s Waiting 12.0s for Button (First Match) to exist
+    t =    51.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    51.82s         Checking existence of `Button (First Match)`
+    t =    53.19s Checking existence of `Button (First Match)`
+    t =    53.28s Find the Button (First Match)
+    t =    53.42s Find the "clip-mxab7pzq-6-h41qyacqdbn-r6exd9kjpy" Button
+    t =    53.53s Tap "clip-mxab7pzq-6-h41qyacqdbn-r6exd9kjpy" Button
+    t =    53.53s     Wait for org.tapecut.mobile to idle
+    t =    53.54s     Find the "clip-mxab7pzq-6-h41qyacqdbn-r6exd9kjpy" Button
+    t =    53.76s     Check for interrupting elements affecting "clip-mxab7pzq-6-h41qyacqdbn-r6exd9kjpy" Button
+    t =    53.80s     Synthesize event
+    t =    54.10s     Wait for org.tapecut.mobile to idle
+    t =    58.16s Checking existence of `Button (First Match)`
+    t =    58.20s Find the Button (First Match)
+    t =    58.23s Find the "Projects" Button
+    t =    58.25s Tap "Projects" Button
+    t =    58.25s     Wait for org.tapecut.mobile to idle
+    t =    58.25s     Find the "Projects" Button
+    t =    58.31s     Check for interrupting elements affecting "Projects" Button
+    t =    58.41s     Synthesize event
+    t =    58.71s     Wait for org.tapecut.mobile to idle
+    t =    58.72s Waiting 12.0s for Button (First Match) to exist
+    t =    59.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    59.75s         Checking existence of `Button (First Match)`
+    t =    61.02s Checking existence of `Button (First Match)`
+    t =    61.07s Find the Button (First Match)
+    t =    61.14s Find the "New project" Button
+    t =    61.24s Tap "New project" Button
+    t =    61.24s     Wait for org.tapecut.mobile to idle
+    t =    61.24s     Find the "New project" Button
+    t =    61.47s     Check for interrupting elements affecting "New project" Button
+    t =    61.56s     Synthesize event
+    t =    61.94s     Wait for org.tapecut.mobile to idle
+    t =    62.96s Checking existence of `Button (First Match)`
+    t =    63.09s Find the Button (First Match)
+    t =    63.33s Find the "Files" Button
+    t =    63.43s Tap "Files" Button
+    t =    63.43s     Wait for org.tapecut.mobile to idle
+    t =    63.44s     Find the "Files" Button
+    t =    63.57s     Check for interrupting elements affecting "Files" Button
+    t =    63.65s     Synthesize event
+    t =    64.00s     Wait for org.tapecut.mobile to idle
+    t =    64.00s Checking existence of `Cell (First Match)`
+    t =    64.31s Waiting 45.0s for "FullDocumentManagerViewControllerNavigationBar" NavigationBar to exist
+    t =    65.33s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    65.33s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =    66.18s Checking existence of `"TapeCut, Actions Menu" Button`
+    t =    67.59s Checking existence of `Cell (First Match)`
+    t =    67.86s Find the Cell (First Match)
+    t =    68.20s Find the "Station, wav" Cell
+    t =    68.40s Tap "Station, wav" Cell
+    t =    68.40s     Wait for org.tapecut.mobile to idle
+    t =    68.41s     Find the "Station, wav" Cell
+    t =    68.94s     Check for interrupting elements affecting "Station, wav" Cell
+    t =    69.01s     Synthesize event
+    t =    69.32s     Wait for org.tapecut.mobile to idle
+    t =    69.32s Waiting 2.0s for "Open" Button to exist
+    t =    70.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =    70.35s         Checking existence of `"Open" Button`
+    t =    70.50s Find the "Open" Button
+    t =    70.72s Find the "Open" Button
+    t =    71.25s Tap "Open" Button
+    t =    71.25s     Wait for org.tapecut.mobile to idle
+    t =    71.25s     Find the "Open" Button
+    t =    71.40s     Check for interrupting elements affecting "Open" Button
+    t =    71.55s     Synthesize event
+    t =    71.85s     Wait for org.tapecut.mobile to idle
+    t =    71.86s Waiting 40.0s for Button (First Match) to exist
+    t =    72.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    72.89s         Checking existence of `Button (First Match)`
+    t =    73.02s Waiting 12.0s for "Station.wav" StaticText to exist
+    t =    74.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Station.wav" StaticText`
+    t =    74.05s         Checking existence of `"Station.wav" StaticText`
+    t =    75.16s Checking existence of `Button (First Match)`
+    t =    75.25s Find the Button (First Match)
+    t =    75.28s Find the "Samples" Button
+    t =    75.30s Tap "Samples" Button
+    t =    75.30s     Wait for org.tapecut.mobile to idle
+    t =    75.30s     Find the "Samples" Button
+    t =    75.33s     Check for interrupting elements affecting "Samples" Button
+    t =    75.38s     Synthesize event
+    t =    75.68s     Wait for org.tapecut.mobile to idle
+    t =    76.70s Checking existence of `Button (First Match)`
+    t =    76.94s Find the Button (First Match)
+    t =    77.02s Find the "New project · 05/12/2026, 18:18:13" Button
+    t =    77.07s Tap "New project · 05/12/2026, 18:18:13" Button
+    t =    77.07s     Wait for org.tapecut.mobile to idle
+    t =    77.18s     Find the "New project · 05/12/2026, 18:18:13" Button
+    t =    77.24s     Check for interrupting elements affecting "New project · 05/12/2026, 18:18:13" Button
+    t =    77.27s     Synthesize event
+    t =    77.58s     Wait for org.tapecut.mobile to idle
+    t =    78.60s Checking existence of `Button (First Match)`
+    t =    78.63s Find the Button (First Match)
+    t =    78.71s Find the "New project · 05/12/2026, 18:18:13, project menu" Button
+    t =    78.79s Tap "New project · 05/12/2026, 18:18:13, project menu" Button
+    t =    78.79s     Wait for org.tapecut.mobile to idle
+    t =    78.79s     Find the "New project · 05/12/2026, 18:18:13, project menu" Button
+    t =    78.83s     Check for interrupting elements affecting "New project · 05/12/2026, 18:18:13, project menu" Button
+    t =    78.88s     Synthesize event
+    t =    79.19s     Wait for org.tapecut.mobile to idle
+    t =    80.21s Checking existence of `Button (First Match)`
+    t =    80.31s Find the Button (First Match)
+    t =    80.49s Find the "Rename" Button
+    t =    80.65s Tap "Rename" Button
+    t =    80.65s     Wait for org.tapecut.mobile to idle
+    t =    80.66s     Find the "Rename" Button
+    t =    80.74s     Check for interrupting elements affecting "Rename" Button
+    t =    80.85s     Synthesize event
+    t =    81.17s     Wait for org.tapecut.mobile to idle
+    t =    81.17s Waiting 12.0s for "Project name" TextField to exist
+    t =    82.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Project name" TextField`
+    t =    82.20s         Checking existence of `"Project name" TextField`
+    t =    82.48s Tap "Project name" TextField[0.96, 0.50]
+    t =    82.48s     Wait for org.tapecut.mobile to idle
+    t =    82.50s     Find the "Project name" TextField
+    t =    82.69s     Check for interrupting elements affecting "Project name" TextField
+    t =    82.74s     Synthesize event
+    t =    82.75s         Find the "Project name" TextField
+    t =    82.81s         Find the "Project name" TextField
+    t =    82.94s         Find the "Project name" TextField
+    t =    83.36s     Wait for org.tapecut.mobile to idle
+    t =    84.12s Find the "Project name" TextField
+    t =    84.17s Type '...' into "Project name" TextField
+    t =    84.17s     Wait for org.tapecut.mobile to idle
+    t =    84.17s     Find the "Project name" TextField
+    t =    84.24s     Check for interrupting elements affecting "Project name" TextField
+    t =    84.28s     Synthesize event
+    t =    85.05s     Wait for org.tapecut.mobile to idle
+    t =    85.05s Type 'First cut' into "Project name" TextField
+    t =    85.05s     Wait for org.tapecut.mobile to idle
+    t =    85.06s     Find the "Project name" TextField
+    t =    85.14s     Check for interrupting elements affecting "Project name" TextField
+    t =    85.21s     Synthesize event
+    t =    85.58s     Wait for org.tapecut.mobile to idle
+    t =    85.58s Find the "Project name" TextField
+    t =    86.69s Find the "Project name" TextField
+    t =    87.85s Checking existence of `Button (First Match)`
+    t =    87.98s Find the Button (First Match)
+    t =    88.33s Find the "Save name" Button
+    t =    88.83s Tap "Save name" Button
+    t =    88.83s     Wait for org.tapecut.mobile to idle
+    t =    88.83s     Find the "Save name" Button
+    t =    89.22s     Check for interrupting elements affecting "Save name" Button
+    t =    89.26s     Synthesize event
+    t =    89.56s     Wait for org.tapecut.mobile to idle
+    t =    89.99s Waiting 12.0s for Button (First Match) to exist
+    t =    91.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    91.02s         Checking existence of `Button (First Match)`
+    t =    92.09s Checking existence of `Button (First Match)`
+    t =    92.19s Find the Button (First Match)
+    t =    92.25s Find the "Playhead, 00:00.000" Button
+    t =    92.33s Tap "Playhead, 00:00.000" Button
+    t =    92.33s     Wait for org.tapecut.mobile to idle
+    t =    92.33s     Find the "Playhead, 00:00.000" Button
+    t =    92.46s     Check for interrupting elements affecting "Playhead, 00:00.000" Button
+    t =    92.66s     Synthesize event
+    t =    93.00s     Wait for org.tapecut.mobile to idle
+    t =    93.01s Waiting 12.0s for "Time in minutes and seconds" TextField to exist
+    t =    94.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Time in minutes and seconds" TextField`
+    t =    94.02s         Checking existence of `"Time in minutes and seconds" TextField`
+    t =    94.07s Tap "Time in minutes and seconds" TextField
+    t =    94.07s     Wait for org.tapecut.mobile to idle
+    t =    94.07s     Find the "Time in minutes and seconds" TextField
+    t =    94.10s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =    94.13s     Synthesize event
+    t =    94.47s     Wait for org.tapecut.mobile to idle
+    t =    94.86s Type '6' into "Time in minutes and seconds" TextField
+    t =    94.86s     Wait for org.tapecut.mobile to idle
+    t =    94.86s     Find the "Time in minutes and seconds" TextField
+    t =    94.94s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =    94.99s     Synthesize event
+    t =    95.24s     Wait for org.tapecut.mobile to idle
+    t =    95.24s Find the "Time in minutes and seconds" TextField
+    t =    95.29s Type '
+' into "Time in minutes and seconds" TextField
+    t =    95.29s     Wait for org.tapecut.mobile to idle
+    t =    95.29s     Find the "Time in minutes and seconds" TextField
+    t =    95.35s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =    95.40s     Synthesize event
+    t =    95.63s     Wait for org.tapecut.mobile to idle
+    t =    95.95s Waiting 12.0s for Button (First Match) to exist
+    t =    96.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    96.98s         Checking existence of `Button (First Match)`
+    t =    98.09s Checking existence of `"workspace-samples" Any`
+    t =    98.17s Find the "workspace-samples" Any
+    t =    98.30s Find the "workspace-samples" Other
+    t =    98.50s Tap "workspace-samples" Other
+    t =    98.50s     Wait for org.tapecut.mobile to idle
+    t =    98.50s     Find the "workspace-samples" Other
+    t =    98.58s     Check for interrupting elements affecting "workspace-samples" Other
+    t =    98.72s     Synthesize event
+    t =    99.05s     Wait for org.tapecut.mobile to idle
+    t =   100.06s Checking existence of `Button (First Match)`
+    t =   100.27s Find the Button (First Match)
+    t =   100.44s Find the "Open sampler for Station.wav" Button
+    t =   100.51s Tap "Open sampler for Station.wav" Button
+    t =   100.51s     Wait for org.tapecut.mobile to idle
+    t =   100.52s     Find the "Open sampler for Station.wav" Button
+    t =   100.71s     Check for interrupting elements affecting "Open sampler for Station.wav" Button
+    t =   100.82s     Synthesize event
+    t =   101.13s     Wait for org.tapecut.mobile to idle
+    t =   101.13s Waiting 12.0s for Button (First Match) to exist
+    t =   102.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   102.15s         Checking existence of `Button (First Match)`
+    t =   102.40s Waiting 12.0s for Button (First Match) to exist
+    t =   103.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   103.44s         Checking existence of `Button (First Match)`
+    t =   104.67s Checking existence of `Button (First Match)`
+    t =   104.74s Find the Button (First Match)
+    t =   104.81s Find the "Start, 00:00.000" Button
+    t =   104.88s Tap "Start, 00:00.000" Button
+    t =   104.88s     Wait for org.tapecut.mobile to idle
+    t =   104.88s     Find the "Start, 00:00.000" Button
+    t =   104.92s     Check for interrupting elements affecting "Start, 00:00.000" Button
+    t =   105.00s     Synthesize event
+    t =   105.31s     Wait for org.tapecut.mobile to idle
+    t =   105.35s Waiting 12.0s for "Time in minutes and seconds" TextField to exist
+    t =   106.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Time in minutes and seconds" TextField`
+    t =   106.39s         Checking existence of `"Time in minutes and seconds" TextField`
+    t =   106.43s Tap "Time in minutes and seconds" TextField
+    t =   106.43s     Wait for org.tapecut.mobile to idle
+    t =   106.43s     Find the "Time in minutes and seconds" TextField
+    t =   106.47s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =   106.55s     Synthesize event
+    t =   106.85s     Wait for org.tapecut.mobile to idle
+    t =   107.23s Type '3' into "Time in minutes and seconds" TextField
+    t =   107.23s     Wait for org.tapecut.mobile to idle
+    t =   107.24s     Find the "Time in minutes and seconds" TextField
+    t =   107.30s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =   107.39s     Synthesize event
+    t =   107.62s     Wait for org.tapecut.mobile to idle
+    t =   107.62s Find the "Time in minutes and seconds" TextField
+    t =   107.71s Type '
+' into "Time in minutes and seconds" TextField
+    t =   107.71s     Wait for org.tapecut.mobile to idle
+    t =   107.72s     Find the "Time in minutes and seconds" TextField
+    t =   107.75s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =   107.82s     Synthesize event
+    t =   108.04s     Wait for org.tapecut.mobile to idle
+    t =   109.38s Checking existence of `Button (First Match)`
+    t =   109.64s Find the Button (First Match)
+    t =   109.86s Find the "End, 00:10.000" Button
+    t =   109.97s Tap "End, 00:10.000" Button
+    t =   109.97s     Wait for org.tapecut.mobile to idle
+    t =   109.97s     Find the "End, 00:10.000" Button
+    t =   110.12s     Check for interrupting elements affecting "End, 00:10.000" Button
+    t =   110.18s     Synthesize event
+    t =   110.50s     Wait for org.tapecut.mobile to idle
+    t =   110.50s Waiting 12.0s for "Time in minutes and seconds" TextField to exist
+    t =   111.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Time in minutes and seconds" TextField`
+    t =   111.51s         Checking existence of `"Time in minutes and seconds" TextField`
+    t =   111.55s Tap "Time in minutes and seconds" TextField
+    t =   111.55s     Wait for org.tapecut.mobile to idle
+    t =   111.55s     Find the "Time in minutes and seconds" TextField
+    t =   111.58s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =   111.60s     Synthesize event
+    t =   111.96s     Wait for org.tapecut.mobile to idle
+    t =   112.28s Type '6' into "Time in minutes and seconds" TextField
+    t =   112.28s     Wait for org.tapecut.mobile to idle
+    t =   112.28s     Find the "Time in minutes and seconds" TextField
+    t =   112.42s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =   112.48s     Synthesize event
+    t =   112.71s     Wait for org.tapecut.mobile to idle
+    t =   112.71s Find the "Time in minutes and seconds" TextField
+    t =   112.83s Type '
+' into "Time in minutes and seconds" TextField
+    t =   112.83s     Wait for org.tapecut.mobile to idle
+    t =   112.84s     Find the "Time in minutes and seconds" TextField
+    t =   112.90s     Check for interrupting elements affecting "Time in minutes and seconds" TextField
+    t =   113.00s     Synthesize event
+    t =   113.25s     Wait for org.tapecut.mobile to idle
+    t =   113.58s Waiting 12.0s for Button (First Match) to exist
+    t =   114.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   114.59s         Checking existence of `Button (First Match)`
+    t =   114.77s Waiting 12.0s for Button (First Match) to exist
+    t =   115.79s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   115.79s         Checking existence of `Button (First Match)`
+    t =   117.08s Checking existence of `Button (First Match)`
+    t =   117.40s Find the Button (First Match)
+    t =   117.75s Find the "Loop selection" Button
+    t =   117.85s Tap "Loop selection" Button
+    t =   117.85s     Wait for org.tapecut.mobile to idle
+    t =   117.85s     Find the "Loop selection" Button
+    t =   117.95s     Check for interrupting elements affecting "Loop selection" Button
+    t =   118.00s     Synthesize event
+    t =   118.30s     Wait for org.tapecut.mobile to idle
+    t =   119.32s Checking existence of `Button (First Match)`
+    t =   119.54s Find the Button (First Match)
+    t =   119.66s Find the "Preview" Button
+    t =   119.72s Tap "Preview" Button
+    t =   119.72s     Wait for org.tapecut.mobile to idle
+    t =   119.72s     Find the "Preview" Button
+    t =   119.86s     Check for interrupting elements affecting "Preview" Button
+    t =   119.90s     Synthesize event
+    t =   120.21s     Wait for org.tapecut.mobile to idle
+    t =   121.25s Checking existence of `Button (First Match)`
+    t =   121.32s Find the Button (First Match)
+    t =   121.39s Find the "Pause preview" Button
+    t =   121.69s Tap "Pause preview" Button
+    t =   121.69s     Wait for org.tapecut.mobile to idle
+    t =   121.70s     Find the "Pause preview" Button
+    t =   122.05s     Check for interrupting elements affecting "Pause preview" Button
+    t =   122.17s     Synthesize event
+    t =   122.50s     Wait for org.tapecut.mobile to idle
+    t =   123.52s Checking existence of `Button (First Match)`
+    t =   123.74s Find the Button (First Match)
+    t =   123.88s Find the "Loop selection" Button
+    t =   123.94s Tap "Loop selection" Button
+    t =   123.94s     Wait for org.tapecut.mobile to idle
+    t =   123.95s     Find the "Loop selection" Button
+    t =   124.02s     Check for interrupting elements affecting "Loop selection" Button
+    t =   124.13s     Synthesize event
+    t =   124.47s     Wait for org.tapecut.mobile to idle
+    t =   124.48s Waiting 12.0s for Button (First Match) to exist
+    t =   125.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   125.50s         Checking existence of `Button (First Match)`
+    t =   132.85s Checking existence of `Button (First Match)`
+    t =   132.95s Find the Button (First Match)
+    t =   133.08s Find the "Add to arrangement" Button
+    t =   133.26s Tap "Add to arrangement" Button
+    t =   133.26s     Wait for org.tapecut.mobile to idle
+    t =   133.27s     Find the "Add to arrangement" Button
+    t =   133.31s     Check for interrupting elements affecting "Add to arrangement" Button
+    t =   133.36s     Synthesize event
+    t =   133.67s     Wait for org.tapecut.mobile to idle
+    t =   133.68s Waiting 12.0s for Button (First Match) to exist
+    t =   134.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   134.70s         Checking existence of `Button (First Match)`
+    t =   134.99s Waiting 12.0s for "00:06.000" StaticText to exist
+    t =   136.00s     Checking `Expect predicate `existsNoRetry == 1` for object "00:06.000" StaticText`
+    t =   136.01s         Checking existence of `"00:06.000" StaticText`
+    t =   136.26s Waiting 12.0s for "00:03.000" StaticText to exist
+    t =   137.27s     Checking `Expect predicate `existsNoRetry == 1` for object "00:03.000" StaticText`
+    t =   137.27s         Checking existence of `"00:03.000" StaticText`
+    t =   138.51s Checking existence of `Button (First Match)`
+    t =   138.69s Find the Button (First Match)
+    t =   138.87s Find the "Add clip" Button
+    t =   139.00s Tap "Add clip" Button
+    t =   139.00s     Wait for org.tapecut.mobile to idle
+    t =   139.00s     Find the "Add clip" Button
+    t =   139.05s     Check for interrupting elements affecting "Add clip" Button
+    t =   139.07s     Synthesize event
+    t =   139.40s     Wait for org.tapecut.mobile to idle
+    t =   139.40s Waiting 12.0s for Button (First Match) to exist
+    t =   140.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   140.42s         Checking existence of `Button (First Match)`
+    t =   141.53s Find the Button (First Match)
+    t =   144.68s Checking existence of `Button (First Match)`
+    t =   144.79s Find the Button (First Match)
+    t =   145.38s Find the "Undo" Button
+    t =   145.46s Tap "Undo" Button
+    t =   145.46s     Wait for org.tapecut.mobile to idle
+    t =   145.46s     Find the "Undo" Button
+    t =   145.54s     Check for interrupting elements affecting "Undo" Button
+    t =   145.57s     Synthesize event
+    t =   145.90s     Wait for org.tapecut.mobile to idle
+    t =   146.95s Checking existence of `"clip-mxambd74-5-xkossjorzcj-zput0mqx7vp" Button`
+    t =   148.10s Checking existence of `Button (First Match)`
+    t =   148.19s Find the Button (First Match)
+    t =   148.27s Find the "Redo" Button
+    t =   148.32s Tap "Redo" Button
+    t =   148.32s     Wait for org.tapecut.mobile to idle
+    t =   148.32s     Find the "Redo" Button
+    t =   148.38s     Check for interrupting elements affecting "Redo" Button
+    t =   148.58s     Synthesize event
+    t =   148.90s     Wait for org.tapecut.mobile to idle
+    t =   148.90s Waiting 12.0s for "clip-mxambd74-5-xkossjorzcj-zput0mqx7vp" Button to exist
+    t =   149.92s     Checking `Expect predicate `existsNoRetry == 1` for object "clip-mxambd74-5-xkossjorzcj-zput0mqx7vp" Button`
+    t =   149.92s         Checking existence of `"clip-mxambd74-5-xkossjorzcj-zput0mqx7vp" Button`
+    t =   150.41s Waiting 12.0s for "Saved on device" StaticText to exist
+    t =   151.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Saved on device" StaticText`
+    t =   151.45s         Checking existence of `"Saved on device" StaticText`
+    t =   151.52s Terminate org.tapecut.mobile:75718
+    t =   152.62s Open org.tapecut.mobile
+    t =   152.62s     Launch org.tapecut.mobile
+    t =   153.49s         Setting up automation session
+    t =   155.51s         Wait for org.tapecut.mobile to idle
+    t =   157.74s Checking existence of `Button (First Match)`
+    t =   158.14s Find the Button (First Match)
+    t =   158.86s Find the "Continue editing First cut" Button
+    t =   159.23s Tap "Continue editing First cut" Button
+    t =   159.23s     Wait for org.tapecut.mobile to idle
+    t =   159.23s     Find the "Continue editing First cut" Button
+    t =   159.70s     Check for interrupting elements affecting "Continue editing First cut" Button
+    t =   159.79s     Synthesize event
+    t =   160.10s     Wait for org.tapecut.mobile to idle
+    t =   160.10s Waiting 12.0s for Button (First Match) to exist
+    t =   161.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   161.13s         Checking existence of `Button (First Match)`
+    t =   161.43s Waiting 12.0s for Button (First Match) to exist
+    t =   162.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   162.47s         Checking existence of `Button (First Match)`
+    t =   162.55s Waiting 12.0s for Button (First Match) to exist
+    t =   163.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   163.58s         Checking existence of `Button (First Match)`
+    t =   164.85s Checking existence of `Button (First Match)`
+    t =   164.91s Find the Button (First Match)
+    t =   165.17s Find the "project-export" Button
+    t =   165.34s Tap "project-export" Button
+    t =   165.34s     Wait for org.tapecut.mobile to idle
+    t =   165.34s     Find the "project-export" Button
+    t =   165.51s     Check for interrupting elements affecting "project-export" Button
+    t =   165.57s     Synthesize event
+    t =   165.93s     Wait for org.tapecut.mobile to idle
+    t =   166.99s Checking existence of `Button (First Match)`
+    t =   167.27s Find the Button (First Match)
+    t =   167.54s Find the "WAV" Button
+    t =   168.03s Tap "WAV" Button
+    t =   168.03s     Wait for org.tapecut.mobile to idle
+    t =   168.03s     Find the "WAV" Button
+    t =   168.37s     Check for interrupting elements affecting "WAV" Button
+    t =   168.68s     Synthesize event
+    t =   169.11s     Wait for org.tapecut.mobile to idle
+    t =   169.12s Waiting 12.0s for "Normalize" Switch to exist
+    t =   170.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Normalize" Switch`
+    t =   170.18s         Checking existence of `"Normalize" Switch`
+    t =   170.55s Find the "Normalize" Switch
+    t =   171.87s Checking existence of `"Normalize" Switch`
+    t =   172.92s Find the "Normalize" Switch
+    t =   173.12s Find the "Normalize" Switch
+    t =   173.31s Tap "Normalize" Switch
+    t =   173.31s     Wait for org.tapecut.mobile to idle
+    t =   173.32s     Find the "Normalize" Switch
+    t =   173.51s     Check for interrupting elements affecting "Normalize" Switch
+    t =   173.78s     Synthesize event
+    t =   174.15s     Wait for org.tapecut.mobile to idle
+    t =   175.18s Find the "Normalize" Switch
+    t =   175.33s Checking existence of `Button (First Match)`
+    t =   175.70s Find the Button (First Match)
+    t =   177.60s Checking existence of `"Render audio" Button`
+    t =   177.87s Find the "Render audio" Button
+    t =   178.50s Find the "Render audio" Button
+    t =   179.13s Tap "Render audio" Button
+    t =   179.13s     Wait for org.tapecut.mobile to idle
+    t =   179.14s     Find the "Render audio" Button
+    t =   180.40s     Check for interrupting elements affecting "Render audio" Button
+    t =   180.61s     Synthesize event
+    t =   181.05s     Wait for org.tapecut.mobile to idle
+    t =   181.05s Waiting 60.0s for "Export ready" StaticText to exist
+    t =   182.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Export ready" StaticText`
+    t =   182.09s         Checking existence of `"Export ready" StaticText`
+    t =   182.28s Waiting 12.0s for "First cut.wav" StaticText to exist
+    t =   183.30s     Checking `Expect predicate `existsNoRetry == 1` for object "First cut.wav" StaticText`
+    t =   183.30s         Checking existence of `"First cut.wav" StaticText`
+    t =   184.61s Checking existence of `Button (First Match)`
+    t =   185.81s Find the Button (First Match)
+    t =   186.60s Find the "Save to Files" Button
+    t =   187.61s Tap "Save to Files" Button
+    t =   187.61s     Wait for org.tapecut.mobile to idle
+    t =   187.64s     Find the "Save to Files" Button
+    t =   188.05s     Check for interrupting elements affecting "Save to Files" Button
+    t =   188.18s     Synthesize event
+    t =   188.61s     Wait for org.tapecut.mobile to idle
+    t =   188.72s Waiting 45.0s for "FullDocumentManagerViewControllerNavigationBar" NavigationBar to exist
+    t =   189.77s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   189.78s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   190.91s         Capturing element debug description
+    t =   191.79s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   191.79s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   192.61s         Capturing element debug description
+    t =   192.81s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   192.81s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   196.84s         Capturing element debug description
+    t =   197.78s     Checking `Expect predicate `existsNoRetry == 1` for object "FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   197.78s         Checking existence of `"FullDocumentManagerViewControllerNavigationBar" NavigationBar`
+    t =   199.54s Checking existence of `"TapeCut, Actions Menu" Button`
+    t =   201.51s Checking existence of `"Save" Button`
+    t =   202.82s Find the "Save" Button
+    t =   204.11s Find the "Save" Button
+    t =   205.55s Tap "Save" Button
+    t =   205.56s     Wait for org.tapecut.mobile to idle
+    t =   205.69s     Find the "Save" Button
+    t =   207.46s     Check for interrupting elements affecting "Save" Button
+    t =   208.32s     Synthesize event
+    t =   209.13s     Wait for org.tapecut.mobile to idle
+    t =   209.15s Waiting 20.0s for "Saved" StaticText to exist
+    t =   210.24s     Checking `Expect predicate `existsNoRetry == 1` for object "Saved" StaticText`
+    t =   210.25s         Checking existence of `"Saved" StaticText`
+    t =   211.16s         Capturing element debug description
+    t =   212.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Saved" StaticText`
+    t =   212.17s         Checking existence of `"Saved" StaticText`
+    t =   213.37s Checking existence of `Button (First Match)`
+    t =   214.02s Find the Button (First Match)
+    t =   214.98s Find the "Done" Button
+    t =   215.56s Tap "Done" Button
+    t =   215.56s     Wait for org.tapecut.mobile to idle
+    t =   215.60s     Find the "Done" Button
+    t =   216.50s     Check for interrupting elements affecting "Done" Button
+    t =   216.69s     Synthesize event
+    t =   217.22s     Wait for org.tapecut.mobile to idle
+    t =   218.24s Checking existence of `Button (First Match)`
+    t =   218.83s Find the Button (First Match)
+    t =   219.76s Find the "Projects" Button
+    t =   220.32s Tap "Projects" Button
+    t =   220.33s     Wait for org.tapecut.mobile to idle
+    t =   220.38s     Find the "Projects" Button
+    t =   221.09s     Check for interrupting elements affecting "Projects" Button
+    t =   221.33s     Synthesize event
+    t =   221.96s     Wait for org.tapecut.mobile to idle
+    t =   222.02s Checking existence of `Button (First Match)`
+    t =   223.81s Find the Button (First Match)
+    t =   226.38s Checking existence of `"Night bus, 12 s · 3 tracks · Edited 18:17" Button`
+    t =   228.07s Find the "Night bus, 12 s · 3 tracks · Edited 18:17" Button
+    t =   230.40s Find the "Night bus, 12 s · 3 tracks · Edited 18:17" Button
+    t =   232.19s Tap "Night bus, 12 s · 3 tracks · Edited 18:17" Button
+    t =   232.19s     Wait for org.tapecut.mobile to idle
+    t =   232.24s     Find the "Night bus, 12 s · 3 tracks · Edited 18:17" Button
+    t =   234.37s     Check for interrupting elements affecting "Night bus, 12 s · 3 tracks · Edited 18:17" Button
+    t =   234.83s     Synthesize event
+    t =   235.54s     Wait for org.tapecut.mobile to idle
+    t =   235.55s Waiting 12.0s for Button (First Match) to exist
+    t =   236.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   236.59s         Checking existence of `Button (First Match)`
+    t =   237.72s Checking existence of `"workspace-mix" Any`
+    t =   239.78s Find the "workspace-mix" Any
+    t =   242.31s Find the "workspace-mix" Other
+    t =   243.62s Tap "workspace-mix" Other
+    t =   243.62s     Wait for org.tapecut.mobile to idle
+    t =   243.64s     Find the "workspace-mix" Other
+    t =   244.98s     Check for interrupting elements affecting "workspace-mix" Other
+    t =   245.51s     Synthesize event
+    t =   245.99s     Wait for org.tapecut.mobile to idle
+    t =   245.99s Waiting 12.0s for Button (First Match) to exist
+    t =   247.03s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   247.03s         Checking existence of `Button (First Match)`
+    t =   263.28s Checking existence of `Button (First Match)`
+    t =   264.45s Find the Button (First Match)
+    t =   266.10s Find the "Mute Voice" Button
+    t =   267.37s Tap "Mute Voice" Button
+    t =   267.37s     Wait for org.tapecut.mobile to idle
+    t =   267.38s     Find the "Mute Voice" Button
+    t =   268.69s     Check for interrupting elements affecting "Mute Voice" Button
+    t =   268.83s     Synthesize event
+    t =   269.23s     Wait for org.tapecut.mobile to idle
+    t =   270.26s Find the "Mute Voice" Button
+    t =   272.42s Checking existence of `Button (First Match)`
+    t =   273.02s Find the Button (First Match)
+    t =   273.86s Find the "Undo" Button
+    t =   274.59s Tap "Undo" Button
+    t =   274.59s     Wait for org.tapecut.mobile to idle
+    t =   274.62s     Find the "Undo" Button
+    t =   275.57s     Check for interrupting elements affecting "Undo" Button
+    t =   276.03s     Synthesize event
+    t =   276.45s     Wait for org.tapecut.mobile to idle
+    t =   277.68s Checking existence of `"Mute Voice" Button`
+    t =   279.01s Find the "Mute Voice" Button
+    t =   281.88s Checking existence of `"workspace-arrange" Any`
+    t =   283.39s Find the "workspace-arrange" Any
+    t =   284.55s Find the "workspace-arrange" Other
+    t =   286.74s Tap "workspace-arrange" Other
+    t =   286.74s     Wait for org.tapecut.mobile to idle
+    t =   286.78s     Find the "workspace-arrange" Other
+    t =   289.68s     Check for interrupting elements affecting "workspace-arrange" Other
+    t =   290.55s     Synthesize event
+    t =   291.19s     Wait for org.tapecut.mobile to idle
+    t =   292.23s Checking existence of `Button (First Match)`
+    t =   293.41s Find the Button (First Match)
+    t =   294.47s Find the "project-export" Button
+    t =   295.01s Tap "project-export" Button
+    t =   295.01s     Wait for org.tapecut.mobile to idle
+    t =   295.10s     Find the "project-export" Button
+    t =   296.19s     Check for interrupting elements affecting "project-export" Button
+    t =   296.48s     Synthesize event
+    t =   296.91s     Wait for org.tapecut.mobile to idle
+    t =   298.01s Checking existence of `Button (First Match)`
+    t =   298.91s Find the Button (First Match)
+    t =   300.03s Find the "MP3" Button
+    t =   300.83s Tap "MP3" Button
+    t =   300.83s     Wait for org.tapecut.mobile to idle
+    t =   300.84s     Find the "MP3" Button
+    t =   301.82s     Check for interrupting elements affecting "MP3" Button
+    t =   301.98s     Synthesize event
+    t =   302.32s     Wait for org.tapecut.mobile to idle
+    t =   302.33s Checking existence of `Button (First Match)`
+    t =   303.60s Find the Button (First Match)
+    t =   305.72s Checking existence of `"Render audio" Button`
+    t =   306.40s Find the "Render audio" Button
+    t =   307.65s Find the "Render audio" Button
+    t =   308.78s Tap "Render audio" Button
+    t =   308.82s     Wait for org.tapecut.mobile to idle
+    t =   308.84s     Find the "Render audio" Button
+    t =   309.72s     Check for interrupting elements affecting "Render audio" Button
+    t =   309.89s     Synthesize event
+    t =   310.25s     Wait for org.tapecut.mobile to idle
+    t =   310.26s Waiting 60.0s for "Export ready" StaticText to exist
+    t =   311.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Export ready" StaticText`
+    t =   311.30s         Checking existence of `"Export ready" StaticText`
+    t =   311.49s         Capturing element debug description
+    t =   312.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Export ready" StaticText`
+    t =   312.40s         Checking existence of `"Export ready" StaticText`
+    t =   312.68s         Capturing element debug description
+    t =   313.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Export ready" StaticText`
+    t =   313.33s         Checking existence of `"Export ready" StaticText`
+    t =   313.41s Waiting 12.0s for "Night bus.mp3" StaticText to exist
+    t =   314.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Night bus.mp3" StaticText`
+    t =   314.48s         Checking existence of `"Night bus.mp3" StaticText`
+    t =   342.97s Checking existence of `Button (First Match)`
+    t =   344.66s Find the Button (First Match)
+    t =   345.57s Find the "Share" Button
+    t =   345.63s Tap "Share" Button
+    t =   345.63s     Wait for org.tapecut.mobile to idle
+    t =   345.64s     Find the "Share" Button
+    t =   345.72s     Check for interrupting elements affecting "Share" Button
+    t =   345.84s     Synthesize event
+    t =   346.15s     Wait for org.tapecut.mobile to idle
+    t =   347.85s Find the Button (First Match)
+    t =   349.02s     Find the Button (First Match) (retry 1)
+    t =   350.97s     Find the Button (First Match) (retry 2)
+    t =   351.54s Find the "Close" Button
+    t =   351.73s Tap "Close" Button
+    t =   351.73s     Wait for org.tapecut.mobile to idle
+    t =   351.73s     Find the "Close" Button
+    t =   352.63s     Check for interrupting elements affecting "Close" Button
+    t =   352.84s     Synthesize event
+    t =   353.16s     Wait for org.tapecut.mobile to idle
+    t =   353.55s Waiting 12.0s for "Export ready" StaticText to exist
+    t =   354.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Export ready" StaticText`
+    t =   354.59s         Checking existence of `"Export ready" StaticText`
+    t =   355.68s Checking existence of `Button (First Match)`
+    t =   355.71s Find the Button (First Match)
+    t =   355.74s Find the "Done" Button
+    t =   355.78s Tap "Done" Button
+    t =   355.78s     Wait for org.tapecut.mobile to idle
+    t =   355.78s     Find the "Done" Button
+    t =   355.81s     Check for interrupting elements affecting "Done" Button
+    t =   356.17s     Synthesize event
+    t =   356.47s     Wait for org.tapecut.mobile to idle
+    t =   357.51s Checking existence of `Button (First Match)`
+    t =   357.57s Find the Button (First Match)
+    t =   357.62s Find the "Projects" Button
+    t =   357.65s Tap "Projects" Button
+    t =   357.65s     Wait for org.tapecut.mobile to idle
+    t =   357.66s     Find the "Projects" Button
+    t =   357.73s     Check for interrupting elements affecting "Projects" Button
+    t =   357.80s     Synthesize event
+    t =   358.13s     Wait for org.tapecut.mobile to idle
+    t =   358.14s Waiting 12.0s for Button (First Match) to exist
+    t =   359.17s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   359.18s         Checking existence of `Button (First Match)`
+    t =   359.61s Waiting 12.0s for "Recent projects" StaticText to exist
+    t =   360.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Recent projects" StaticText`
+    t =   360.64s         Checking existence of `"Recent projects" StaticText`
+    t =   363.71s Tear Down
+Test Case '-[TapeCutSimulatorUITests.TapeCutSimulatorUITests testImportPlaceReopenAndExport]' passed (363.979 seconds).
+Test Suite 'TapeCutSimulatorUITests' passed at 2026-12-05 18:23:15.604.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.979 (363.981) seconds
+Test Suite 'TapeCutSimulatorUITests.xctest' passed at 2026-12-05 18:23:15.606.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.979 (363.988) seconds
+Test Suite 'All tests' passed at 2026-12-05 18:23:15.606.
+	 Executed 1 test, with 0 failures (0 unexpected) in 363.979 (363.992) seconds
+2026-12-05 18:23:19.877 xcodebuild[71613:170398772] [MT] IDETestOperationsObserverDebug: 473.584 elapsed -- Testing started completed.
+2026-12-05 18:23:19.880 xcodebuild[71613:170398772] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 18:23:19.881 xcodebuild[71613:170398772] [MT] IDETestOperationsObserverDebug: 473.584 sec, +473.584 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/SimulatorVerification/journey-k3pfvccj/journey.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

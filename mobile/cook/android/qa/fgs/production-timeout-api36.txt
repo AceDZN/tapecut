@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+
+Actual mediaProcessing service reached the foreground
+
+Actual mediaProcessing service foreground; WAV staging bytes 544812
+
+Android timeout rejected the real render. Recovered WAV frames 1251328
+
+Same-job foreground retry matched the uninterrupted 46080044-byte WAV, SHA256 b783b49c96067ab8d419aab785cbdaf72e8a3fdc2fa2ab073eec57e143c9c27e
+
+PASS actual TapeCut render, Android FGS quota timeout and WAV resume
+
+PASS actual TapeCut render, Android FGS quota timeout and WAV resume
+Successfully deleted media_processing_fgs_timeout_duration from activity_manager
+RESTORED media_processing_fgs_timeout_duration=null
+Success

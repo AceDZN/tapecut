@@ -1,0 +1,25 @@
+- dialog:
+  - heading "Fades" [level=1]
+  - button "Back":
+    - img
+  - text: Project Night bus
+  - img
+  - text: Platform call Duration 00:09.750
+  - img
+  - text: Fade in
+  - button "Decrease fade in":
+    - img
+  - button "Fade in, 00:00.250": 00:00.250
+  - button "Increase fade in":
+    - img
+  - text: Fade out
+  - button "Decrease fade out":
+    - img
+  - button "Fade out, 00:00.500": 00:00.500
+  - button "Increase fade out":
+    - img
+  - text: Step size
+  - button "1 ms"
+  - button "10 ms" [pressed]
+  - button "100 ms"
+  - button "Done"

@@ -1,0 +1,20 @@
+final-projects-display.png:
+TapeCut Catalyst | • | tapecut | Projects | Q Search projects | Continue editing | First cut | 9 s • 1 track | Recent projects | Night bus | 16.1 s • 3 tracks • Edited 12:58 | бо | Night bus | 12 s • 3 tracks • Edited 12:53 | New project | Try a demo | • •• | • •• | • ••
+final-projects-layer.png:
+"I tapecut | →* | Projects | Search projects | Continue editing | First cut | 9 s • 1 track | • • • | Recent projects | do | d d | Night bus | 16.1 s • 3 tracks • Edited 12:58 | Night bus | 12 s • 3 tracks • Edited 12:53 | • ••
+final-arrange-display.png:
+TapeCut Catalyst | ‹ Projects | Night bus | Saved on device | Os | 3s | 6s | 1 | Platform call | ::: | • Voice | Underpass | • Music | Door | O FX | + Track | Overview | Split | Duplicate | Edit | 00:06.000 | DI | Arrange | Samples | Export | 9s | 12s | • .• | More | 17 Loop | Mix
+final-arrange-layer.png:
+‹ Projects | Night bus | Saved on device | Os | 3s | 6s | 9s | 12s | Platform call | • Voice | Underpass | • Music | Door | O FX | Overview | 00:06.000 | D | L Loop | Ed | Arrange | Samples | tit | Mix
+final-sampler-display.png:
+TapeCut Catalyst | ‹ Samples | Station.m4a | Source 00:12.000 | 0s | 3s | 6s | 9s | 12s | 1 | Start | End | 00:00.000 | 00:10.000 | Duration | 00:10.000 | Preview | 17 Loop selection | Add to arrangement
+final-sampler-layer.png:
+Os | ‹ Samples | Station.m4a | Source 00:12.000 | 3s | ••• | 6s | 9s | 12s | Start | End | Duration | 00:10.000
+final-mix-display.png:
+TapeCut Catalyst | ‹ Projects | Night bus | Saved on device | Export | Mute | • Voice | 0 dB | 11111. | 0.0 dB | Solo | Mute | 0 dB | • Music | -6.0 dB | Solo | Mute | 0 dB | • FX | -12.0 dB | Solo | 0 dB | Master | 0.0 dB | 00:06.000 | DI | t) Loop | Ed | Arrange | Samples | Mix
+final-mix-layer.png:
+‹ Projects | Night bus | Saved on device | 0 dB | • Voice | 0.0 dB | 0 dB | • Music | -6.0 dB | 0 dB | FX | -12.0 dB | Master | 0.0 dB | 00:06.000 | Arrange | Samples | 0 dB | D | L Loop | Hit | Mix
+final-export-display.png:
+TapeCut Catalyst | Export ready | Night bus.mp3 | 00:12.000 • 192 kbps • 289.2 KB | Applied gain • 15.2 dB | Share | • Save to Files | Done | New export
+final-export-layer.png:
+Export ready | d | Night bus.mp3 | 00:12.000 • 192 kbps • 289.2 KB | Applied gain • 15.2 dB | New export

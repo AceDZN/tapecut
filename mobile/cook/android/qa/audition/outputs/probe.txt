@@ -1,0 +1,26 @@
+
+Preview requested at device uptime 1281932 ms; Pause preview appeared at 1282116 ms
+
+Output mixer client row: 5397  10234  com.tapecut
+
+Output mixer client row: 729    1    5397  10234  com.tapecut
+
+Output mixer client row: 58    yes    5397/  10234     729      18 A  0x000 00000005 00000003  48000  3   1  2   -33     0     0     0          -33      false 00001980   4360    4360 A         0        0      false        false  181.33 t
+
+Output mixer client row: 12-05 13:55:25.683 AT::add       (0xb400007373604e58)          57     no    5397/  10234     721      17 A  0x000 00000005 00000003  48000  3   1  2  -inf     0     0     0          -33      false 00000000   4360       0 f         0        0      false        false       new
+
+Output mixer client row: 12-05 13:55:28.890 AT::remove    (0xb400007373604e58)          57     no    5397/  10234     721      17 T  0x601 00000005 00000003  48000  3   1  2   -33     0     0     0          -33      false 00023280   4360       0 f      3968        0      false        false   78.76 k
+
+Output mixer client row: 12-05 13:55:28.891 removeTrack_l (0xb400007373604e58)          57     no    5397/  10234     721      17 T  0x601 00000005 00000003  48000  3   1  2   -33     0     0     0          -33      false 00023280   4360       0 f      3968        0      false        false   78.76 k
+
+Output mixer client row: 12-05 13:56:00.751 AT::add       (0xb400007373607698)          58     no    5397/  10234     729      18 A  0x000 00000005 00000003  48000  3   1  2  -inf     0     0     0          -33      false 00000000   4360       0 f         0        0      false        false       new
+
+Output mixer client row: Client-6:  start: 13:55:25.680 pid: 5397
+
+Output mixer client row: Track-26:  start: 13:56:00.751 (active) uid: 10234 com.tapecut  sessions: 3  actual_seconds: 908.778670 { 5397 }
+
+Output mixer client row: (active) uid: 10234 com.tapecut  sessions: 3  actual_seconds: 908.778699 { 5397 }{ { 13:38:47.000, ~:53:52.439} { ~:55:25.683, ~:28.891} { ~:56:00.751, ~} }
+
+Preview returned naturally at device uptime 1285268 ms; elapsed 3336 ms
+
+PASS sampler audition played to its natural end and preserved 03.000–06.000

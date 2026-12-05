@@ -1,0 +1,52 @@
+- button "Projects":
+  - img
+  - text: Projects
+- button "Undo" [disabled]:
+  - img
+- button "Redo" [disabled]:
+  - img
+- button "Export"
+- button "Night bus, project menu":
+  - heading "Night bus" [level=1]
+- text: Saved on device
+- button "Options for Voice": Voice
+- text: 0.0 dB
+- slider "Voice gain": 0 dB
+- button "Voice signal meter" [disabled]
+- button "Mute Voice": Mute
+- button "Solo Voice": Solo
+- button "Options for Music": Music
+- text: "-6.0 dB"
+- slider "Music gain": 0 dB
+- button "Music signal meter" [disabled]
+- button "Mute Music": Mute
+- button "Solo Music": Solo
+- button "Options for FX": FX
+- text: "-12.0 dB"
+- slider "FX gain": 0 dB
+- button "FX signal meter" [disabled]
+- button "Mute FX": Mute
+- button "Solo FX": Solo
+- text: Master 0.0 dB
+- slider "Master gain": 0 dB
+- button "Master signal meter" [disabled]
+- button "Playhead, 00:06.117": 00:06.117
+- button "Previous clip boundary":
+  - img
+- button "Play":
+  - img
+- button "Next clip boundary":
+  - img
+- button "Loop arrangement":
+  - img
+  - text: Loop
+- tablist:
+  - tab "Arrange":
+    - img
+    - text: Arrange
+  - tab "Samples":
+    - img
+    - text: Samples
+  - tab "Mix" [selected]:
+    - img
+    - text: Mix

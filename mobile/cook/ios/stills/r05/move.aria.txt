@@ -1,0 +1,20 @@
+- dialog:
+  - heading "Move clip" [level=1]
+  - button "Dismiss":
+    - img
+  - img
+  - text: Call Station.wav
+  - group "Current position, 00:06.000 to 00:09.000"
+  - text: Destination track
+  - button "Destination track, Voice":
+    - text: Voice
+    - img
+  - text: New position
+  - button "New position, 00:09.000": 00:09.000
+  - button "Decrease new position":
+    - img
+  - button "Increase new position":
+    - img
+  - text: Duration 00:03.000
+  - button "Move clip"
+  - button "Cancel"

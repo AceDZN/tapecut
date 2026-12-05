@@ -1,0 +1,241 @@
+{
+  "captured": true,
+  "presentations": [
+    "UIViewController"
+  ],
+  "sizeClass": 1,
+  "token": "2bcbbd7c-6d51-4eac-bf09-612dcae1a824",
+  "nodes": [
+    {
+      "traits": 0,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 46,
+        "x": 16,
+        "width": 124.5,
+        "height": 32
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "TapeCut",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 48,
+        "x": 55,
+        "width": 85.5,
+        "height": 28
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "tapecut",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 38,
+        "x": 278,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Import project",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 38,
+        "x": 326,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Settings",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 108,
+        "x": 16,
+        "width": 358,
+        "height": 40
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 278.5,
+        "x": 38.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "0s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 278.5,
+        "x": 93,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "3s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 278.5,
+        "x": 172,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "6s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 278.5,
+        "x": 250.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "9s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 278.5,
+        "x": 305.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "12s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 486.5,
+        "x": 44.5,
+        "width": 301,
+        "height": 20
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Cut and arrange audio on your device.",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 611,
+        "x": 16,
+        "width": 358,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "New project",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 625.5,
+        "x": 147.5,
+        "width": 94.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "New project",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 671,
+        "x": 16,
+        "width": 358,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Try a demo",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 685.5,
+        "x": 151.5,
+        "width": 87,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Try a demo",
+      "value": ""
+    }
+  ],
+  "window": {
+    "y": 0,
+    "x": 0,
+    "width": 390,
+    "height": 845
+  }
+}

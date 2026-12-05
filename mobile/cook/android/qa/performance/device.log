@@ -1,0 +1,18 @@
+Success: created user id 10
+Unknown command: is-user-unlocked
+Performing Streamed Install
+Success
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 1200 ms
+36
+arm64-v8a
+16384
+Physical size: 1080x2400
+Physical density: 420
+null
+1.0
+1.0
+2e0d83720a9a903b2ecd9e08ca026154b267a74c8b54466ce34073966b3f6cd2  /data/app/~~k8BMpBADgZpTyaZapQmHMw==/com.tapecut-K1gwnP4uFq7RgN6jWqk8Sg==/base.apk
+SHA256(/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/android/app/build/outputs/handoff/TapeCut-0.1.0-offline-universal-2e0d83720a9a.apk)= 2e0d83720a9a903b2ecd9e08ca026154b267a74c8b54466ce34073966b3f6cd2

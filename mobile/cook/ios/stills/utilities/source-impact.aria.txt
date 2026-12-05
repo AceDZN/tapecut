@@ -1,0 +1,7 @@
+- dialog:
+  - heading "Remove Platform fixture.wav?" [level=1]
+  - button "Dismiss":
+    - img
+  - text: This also removes 1 clip. You can undo this edit.
+  - button "Cancel"
+  - button "Remove source"

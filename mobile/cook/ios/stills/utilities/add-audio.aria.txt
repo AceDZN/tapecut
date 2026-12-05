@@ -1,0 +1,18 @@
+- status: Export ready
+- status: Saved
+- dialog:
+  - heading "Add audio" [level=1]
+  - button "Files":
+    - img
+    - text: Files
+    - img
+  - button "Videos":
+    - img
+    - text: Videos
+    - img
+  - button "Import project":
+    - img
+    - text: Import project
+    - img
+  - text: Audio stays on this device
+  - button "Cancel"

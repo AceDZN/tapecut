@@ -1,0 +1,6 @@
+[86,101][417,149] SeekBar Playhead, 00:10.000
+[87,159][179,221] Button ControlTen, Voice, starts 00:00.000, duration 00:03.353, ControlTen.wav
+[88,160][178,180] TextView ControlTen
+[131,159][179,207] Button Move ControlTen
+[17,467][117,515] Button Playhead, 00:10.000
+[209,467][257,515] Button Play

@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tapecut.auditionprobe">
+    <application android:label="TapeCut sampler audition QA" />
+    <instrumentation android:name=".AuditionProbe"
+        android:targetPackage="com.tapecut.auditionprobe" />
+</manifest>

@@ -1,0 +1,23 @@
+- dialog:
+  - heading "Position" [level=1]
+  - button "Back":
+    - img
+  - text: Project Night bus
+  - img
+  - text: Platform call Duration 00:10.000 Timeline start
+  - button "Decrease timeline start" [disabled]:
+    - img
+  - button "Timeline start, 00:00.000": 00:00.000
+  - button "Increase timeline start":
+    - img
+  - text: Step size
+  - button "1 ms"
+  - button "10 ms" [pressed]
+  - button "100 ms"
+  - text: Destination track
+  - button "Destination track, Voice":
+    - text: Voice
+    - img
+  - text: Snap
+  - switch "Snap clip movement" [checked]
+  - button "Done"

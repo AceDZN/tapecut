@@ -1,0 +1,14 @@
+Cold launch to Projects nodes: n=12 median=1477.50 ms p95=1965.00 ms
+Cold launch to captured Projects frame: n=12 median=1499.00 ms p95=1991.00 ms
+Open Night bus to arrangement nodes: n=12 median=263.00 ms p95=401.00 ms
+Open Night bus to captured arrangement frame: n=12 median=281.50 ms p95=444.00 ms
+pinch-0: ruler 0s,3s,6s,9s,12s → 4s,6s,8s, 20 frames, 12 deadlines missed, viewport_changed=True
+pinch-1: ruler 4s,6s,8s → 0s,3s,6s,9s,12s, 33 frames, 4 deadlines missed, viewport_changed=True
+pinch-2: ruler 0s,3s,6s,9s,12s → 4s,6s,8s, 36 frames, 2 deadlines missed, viewport_changed=True
+pinch-3: ruler 4s,6s,8s → 0s,3s,6s,9s,12s, 35 frames, 2 deadlines missed, viewport_changed=True
+pan-0: ruler 4s,6s,8s → 6s,8s,10s, 32 frames, 5 deadlines missed, viewport_changed=True
+pan-1: ruler 6s,8s,10s → 4s,6s,8s, 28 frames, 8 deadlines missed, viewport_changed=True
+pan-2: ruler 4s,6s,8s → 6s,8s,10s, 27 frames, 7 deadlines missed, viewport_changed=True
+pan-3: ruler 6s,8s,10s → 4s,6s,8s, 32 frames, 5 deadlines missed, viewport_changed=True
+pinch changed-viewport frames: n=124 median=27.18 ms p95=50.16 ms, missed=20/124 (16.1%)
+pan changed-viewport frames: n=119 median=18.22 ms p95=44.08 ms, missed=25/119 (21.0%)

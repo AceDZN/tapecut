@@ -1,0 +1,9 @@
+- img
+- text: tapecut
+- button "Settings":
+  - img
+- heading "Projects" [level=1]
+- text: 0s 3s 6s 9s 12s Cut and arrange audio on your device.
+- button "New project"
+- button "Try a demo"
+- button "Import project"

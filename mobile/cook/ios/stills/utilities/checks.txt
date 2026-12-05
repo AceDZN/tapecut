@@ -1,0 +1,9 @@
+PASS — Inspect, numerically move, trim, fade, and adjust/reset gain on the real demo clip
+PASS — Select two clips, duplicate, undo, and render the exact 2–5 s loop to real WAV bytes
+OBSERVATION — RN Web swatch uses {"pressed":null,"selected":null} on role button; verify VoiceOver selected trait natively.
+PASS — Track options expose named colors and persist a keyboard-activated swatch
+PASS — Add audio, explicitly reject host Photos, import actual WAV, rename a source, show loss impact, remove then undo
+PASS — Rename project and preview portable backup summary; host lacks bundle staging
+PASS — Settings, Help, Privacy, and diagnostics preview expose real controls with no send
+PASS — Trash and restore project through persistence and fresh page reload
+PASS — 200% host font branch retains named reachable bottom Settings action.

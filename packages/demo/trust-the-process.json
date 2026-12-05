@@ -1,0 +1,60 @@
+{
+  "name": "Trust the Process",
+  "stems": [
+    {
+      "file": "0 Lead Vocals.mp3",
+      "name": "Lead vocals",
+      "color": "#ff6b9a",
+      "volume": 1,
+      "clips": [
+        {"start": 8, "end": 24, "name": "Verse", "fadeIn": 0.08, "fadeOut": 0.3},
+        {"start": 32, "end": 48, "name": "Hook", "fadeIn": 0.08, "fadeOut": 0.4},
+        {"start": 52, "end": 60, "name": "Last phrase", "fadeIn": 0.08, "fadeOut": 1.2}
+      ]
+    },
+    {
+      "file": "1 Drums.mp3",
+      "name": "Drums",
+      "color": "#9be36b",
+      "volume": 0.85,
+      "clips": [
+        {"start": 4, "end": 24, "name": "Groove", "fadeIn": 0.04, "fadeOut": 0},
+        {"start": 24, "end": 32, "name": "Build", "fadeIn": 0, "fadeOut": 0.25},
+        {"start": 40, "end": 60, "name": "Drums return", "fadeIn": 0.04, "fadeOut": 1.2}
+      ]
+    },
+    {
+      "file": "2 Bass.mp3",
+      "name": "Bass",
+      "color": "#8b7cff",
+      "volume": 0.8,
+      "clips": [
+        {"start": 4, "end": 32, "name": "Bassline", "fadeIn": 0.12, "fadeOut": 0.4},
+        {"start": 40, "end": 60, "name": "Bass return", "fadeIn": 0.12, "fadeOut": 1.2}
+      ]
+    },
+    {
+      "file": "3 Guitar.mp3",
+      "name": "Guitar",
+      "color": "#5cb8ff",
+      "volume": 0.9,
+      "clips": [
+        {"start": 0, "end": 16, "name": "Guitar intro", "fadeIn": 1.2, "fadeOut": 0},
+        {"start": 16, "end": 32, "name": "Rhythm", "fadeIn": 0, "fadeOut": 0.3},
+        {"start": 32, "end": 40, "name": "Breakdown", "fadeIn": 0.3, "fadeOut": 0.4},
+        {"start": 40, "end": 56, "name": "Guitar return", "fadeIn": 0.15, "fadeOut": 1.5}
+      ]
+    },
+    {
+      "file": "4 Keyboard.mp3",
+      "name": "Keys",
+      "color": "#3dd6c6",
+      "volume": 0.85,
+      "clips": [
+        {"start": 0, "end": 24, "name": "Keys bed", "fadeIn": 1.8, "fadeOut": 1.2},
+        {"start": 28, "end": 40, "name": "Breakdown keys", "fadeIn": 1.2, "fadeOut": 0},
+        {"start": 40, "end": 64, "name": "Outro", "fadeIn": 0, "fadeOut": 4}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+- dialog:
+  - button "Settings":
+    - img
+    - text: Settings
+  - heading "Diagnostic report" [level=1]
+  - text: Preview the device and audio capability details before sharing. The report contains only the information below. Platform iOS host Export formats WAV, MP3 Background playback Unavailable Recorded event None
+  - button "Share report":
+    - img
+    - text: Share report
+  - button "Cancel"

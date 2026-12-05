@@ -1,0 +1,68 @@
+Sources  [24,104][202,169] false true
+ Search sources [939,74][1065,200] true true
+ Open sampler for Station.wav [42,232][907,358] true true
+Station.wav  [150,241][907,298] false true
+00:12.000  [150,298][907,349] false true
+ Actions for Station.wav [928,232][1054,358] true true
+ Open sampler for Underpass.wav [42,411][907,537] true true
+Underpass.wav  [150,420][907,477] false true
+00:12.000  [150,477][907,528] false true
+ Actions for Underpass.wav [928,411][1054,537] true true
+ Open sampler for Door.wav [42,589][907,715] true true
+Door.wav  [150,598][907,655] false true
+00:03.000  [150,655][907,706] false true
+ Actions for Door.wav [928,589][1054,715] true true
+ Add audio [24,752][1065,878] true true
+Add audio  [481,786][672,843] false true
+ Projects [1154,74][1280,200] true true
+ Night bus, project menu [1285,74][1528,200] true true
+Night bus  [1285,99][1528,175] false true
+ Undo [1534,74][1660,200] true false
+ Redo [1665,74][1791,200] true false
+ Export [1796,74][1978,200] true true
+Export  [1824,108][1948,165] false true
+Saved on device  [1154,200][2174,251] false true
+ Playhead, 00:06.000 [1424,277][2169,377] false true
+0s  [1424,279][1550,322] false true
+3s  [1547,279][1673,322] false true
+6s  [1733,279][1859,322] false true
+9s  [1919,279][2045,322] false true
+12s  [2042,279][2168,322] false true
+ Track Voice [1157,390][1427,521] true true
+Voice  [1212,430][1415,481] false true
+ Track Music [1157,524][1427,655] true true
+Music  [1212,564][1415,615] false true
+ Track FX [1157,658][1427,789] true true
+FX  [1212,698][1415,749] false true
+ Trim clip start, 00:00.000 [1427,401][1553,524] false true
+ Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.wav [1427,401][2047,511] true true
+Platform call  [1430,404][2044,457] false true
+ Move Platform call [1674,401][1800,524] true true
+ Trim clip end, 00:10.000 [1921,401][2047,524] false true
+ Underpass, Music, starts 00:00.500, duration 00:11.500, Underpass.wav [1458,535][2171,645] true true
+Underpass  [1460,537][2169,590] false true
+ Door, FX, starts 00:00.250, duration 00:03.000, Door.wav [1443,669][1629,780] true true
+Door  [1445,671][1626,724] false true
+Overview  [1154,829][2174,886] false true
+ Arrangement overview, 00:06.000 [1154,902][2174,1060] true true
+ Split [1154,1226][1397,1381] true true
+Split  [1240,1312][1311,1359] false true
+ Duplicate [1413,1226][1656,1381] true true
+Duplicate  [1460,1312][1609,1359] false true
+ Edit [1672,1226][1915,1381] true true
+Edit  [1763,1312][1824,1359] false true
+ More [1931,1226][2174,1381] true true
+More  [2011,1312][2094,1359] false true
+ Playhead, 00:06.000 [1165,1434][1429,1560] true true
+00:06.000  [1180,1463][1412,1530] false true
+ Previous clip boundary [1516,1434][1642,1560] true true
+ Play [1642,1434][1768,1560] true true
+ Next clip boundary [1768,1434][1894,1560] true true
+ Loop arrangement [1987,1434][2158,1560] true true
+Loop  [2063,1473][2142,1520] false true
+ Arrange [1183,1604][1476,1756] true true
+Arrange  [1265,1686][1393,1733] false true
+ Samples [1518,1604][1810,1756] true true
+Samples  [1596,1686][1732,1733] false true
+ Mix [1853,1604][2146,1756] true true
+Mix  [1970,1686][2028,1733] false true

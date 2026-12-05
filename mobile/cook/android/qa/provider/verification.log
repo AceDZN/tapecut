@@ -1,0 +1,9 @@
+--------- beginning of main
+12-05 13:03:03.361  7778  7801 I TapeCutProviderQA: CREATE_REUSED_EXISTING audio/mpeg Export study.mp3
+12-05 13:03:04.036  7778  7801 I TapeCutProviderQA: WRITE_DENIED wt
+12-05 13:04:10.097  7778  8119 I TapeCutProviderQA: SHARE_RECEIPT {"authority":"com.tapecut.exports","mimeType":"audio\/mpeg","bytes":1441152,"sha256":"410f526213565738b53396e1d682d5c4478d90cc0a239302d7019737095a591c","headerHex":"fffbb444","readGrant":true,"writeGrant":false}
+12-05 13:06:11.613  7778  8491 I TapeCutProviderQA: CREATE_REUSED_EXISTING audio/wav Export study.wav
+12-05 13:06:13.118  7778  8491 I TapeCutProviderQA: WRITE_DENIED wt
+12-05 13:06:48.851  7778  8651 I TapeCutProviderQA: SHARE_RECEIPT {"authority":"com.tapecut.exports","mimeType":"audio\/wav","bytes":11520044,"sha256":"4df84b6009e413c5a1cd2e45c42e512a8c27203b72fb7ea6edbd10f7b2b1aadf","headerHex":"52494646","readGrant":true,"writeGrant":false}
+PASS audio/wav 11520044 bytes SHA-256 4df84b6009e413c5a1cd2e45c42e512a8c27203b72fb7ea6edbd10f7b2b1aadf
+PASS audio/mpeg 1441152 bytes SHA-256 410f526213565738b53396e1d682d5c4478d90cc0a239302d7019737095a591c

@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tapecut.fgsrenderprobe">
+    <application android:label="TapeCut FGS renderer QA" />
+    <instrumentation android:name=".RenderTimeoutProbe" android:targetPackage="com.tapecut" />
+</manifest>

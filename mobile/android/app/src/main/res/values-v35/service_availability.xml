@@ -1,0 +1,3 @@
+<resources>
+    <bool name="enable_media_processing_service">true</bool>
+</resources>

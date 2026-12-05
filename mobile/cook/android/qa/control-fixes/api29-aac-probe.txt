@@ -1,0 +1,6 @@
+
+java.lang.AssertionError: AAC edit-list duration differs: 39010
+	at com.tapecut.audio.test.AudioFixtureInstrumentation.require(AudioFixtureInstrumentation.java:730)
+	at com.tapecut.audio.test.AudioFixtureInstrumentation.runFixture(AudioFixtureInstrumentation.java:72)
+	at com.tapecut.audio.test.AudioFixtureInstrumentation.onStart(AudioFixtureInstrumentation.java:44)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
