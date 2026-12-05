@@ -159,10 +159,14 @@ def capture_requests(udid, data_dir, evidence, child, started):
     return seen
 
 
-def test(udid, evidence, xctestrun=None):
+def test(udid, evidence, xctestrun=None, app_path=None):
     runtime, device = booted_iphone(udid)
     udid = device["udid"]
-    app = PRODUCTS / "Release-iphonesimulator/TapeCut.app"
+    app = (
+        app_path.resolve()
+        if app_path
+        else PRODUCTS / "Release-iphonesimulator/TapeCut.app"
+    )
     tests = [
         path
         for path in (
@@ -327,6 +331,11 @@ def main():
     verify = commands.add_parser("test")
     verify.add_argument("udid")
     verify.add_argument(
+        "--app",
+        type=Path,
+        help="install the signed app referenced by a custom xctestrun",
+    )
+    verify.add_argument(
         "--xctestrun", type=Path, help="use a specific XCTest build specification"
     )
     verify.add_argument(
@@ -340,7 +349,7 @@ def main():
     elif args.action == "build":
         build(args.ui_test_only)
     else:
-        test(args.udid, args.evidence, args.xctestrun)
+        test(args.udid, args.evidence, args.xctestrun, args.app)
 
 
 if __name__ == "__main__":
