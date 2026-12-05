@@ -71,6 +71,21 @@ final class TapeCutSimulatorUITests: XCTestCase {
         }
         try capture("demo-mix")
         try exportDemo()
+        try verifyPreviousExportAfterEdit()
+    }
+
+    private func verifyPreviousExportAfterEdit() throws {
+        try workspace("Mix")
+        try tap(button("Mute Lead vocals"))
+        try workspace("Arrange")
+        try tap(button("Export"))
+        try require(button("Render audio"))
+        try tap(button("Open previous export"), scrolling: true)
+        try require(app.staticTexts["Changes since this export"])
+        try require(app.staticTexts["\(demo).wav"])
+        try tap(button("Done"))
+        try tap(button("Undo"))
+        try require(app.staticTexts["Saved on device"])
     }
 
     private func startDemoFromProjects() throws {

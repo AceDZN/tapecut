@@ -58,12 +58,15 @@ export class Repository {
       this.recovering = recovered;
       delete lib.recoveredSave;
       this.publish({library: lib, ready: true, saved: true, failure: null, recovered});
-      if (live.length !== lib.projects.length)
-        await this.change({
-          ...lib,
-          projects: live,
-          views: Object.fromEntries(Object.entries(lib.views).filter(([id]) => ids.has(id))),
-        });
+      const referenced = [
+        ...lib.projects.map((p) => p.id),
+        ...Object.keys(lib.views),
+        ...Object.keys(lib.exportsByProject ?? {}),
+        lib.lastExport?.projectId,
+        lib.pendingExport?.project.id,
+      ];
+      const obsolete = new Set(referenced.filter((id): id is string => !!id && !ids.has(id)));
+      if (obsolete.size) await this.purgeProjects(obsolete);
     } catch (e) {
       this.publish({failure: reason(e)});
       throw e;
@@ -223,21 +226,28 @@ export class Repository {
   remove(id: string) {
     const p = this.project(id);
     if (!p.trashedAt) throw new Error('Move this project to Trash first.');
-    const lib = this.state.library;
-    const views = {...lib.views};
-    delete views[id];
-    this.histories.delete(id);
-    return this.change({...lib, projects: lib.projects.filter((x) => x.id !== id), views});
+    return this.purgeProjects(new Set([id]));
   }
   emptyTrash() {
+    return this.purgeProjects(new Set(this.state.library.projects.filter((p) => p.trashedAt).map((p) => p.id)));
+  }
+  private async purgeProjects(ids: Set<string>) {
+    const pending = this.state.library.pendingExport;
+    const cancel = pending && ids.has(pending.project.id);
+    if (cancel) await this.call('cancel', {jobId: pending.jobId});
+
+    // The native cancellation can yield to a restore or to edits in another project.
     const lib = this.state.library;
-    const projects = lib.projects.filter((p) => !p.trashedAt);
-    const keep = new Set(projects.map((p) => p.id));
-    for (const p of lib.projects) if (!keep.has(p.id)) this.histories.delete(p.id);
-    return this.change({
+    for (const project of lib.projects) if (!project.trashedAt) ids.delete(project.id);
+    for (const id of ids) this.histories.delete(id);
+    const kept = ([id]: [string, unknown]) => !ids.has(id);
+    await this.change({
       ...lib,
-      projects,
-      views: Object.fromEntries(Object.entries(lib.views).filter(([id]) => keep.has(id))),
+      projects: lib.projects.filter((p) => !ids.has(p.id)),
+      views: Object.fromEntries(Object.entries(lib.views).filter(kept)),
+      exportsByProject: Object.fromEntries(Object.entries(lib.exportsByProject ?? {}).filter(kept)),
+      lastExport: lib.lastExport?.projectId && ids.has(lib.lastExport.projectId) ? null : lib.lastExport,
+      pendingExport: cancel && lib.pendingExport?.jobId === pending.jobId ? null : lib.pendingExport,
     });
   }
   setView(id: string, patch: Partial<ViewState>) {

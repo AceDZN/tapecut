@@ -89,6 +89,12 @@ export type Output = {
   format?: 'wav' | 'mp3';
   kbps?: number;
 };
+/** Only a render of the requested mix can reopen directly on the ready screen. */
+export function currentExport(output: Output | null, project: Project | null, scope: Scope): Output | null {
+  if (!output || !project || scope === 'selection') return null;
+  return output.projectId === project.id && output.revision === project.revision && output.scope === scope
+    ? output : null;
+}
 export type ViewState = {
   workspace: Workspace;
   playhead: number;

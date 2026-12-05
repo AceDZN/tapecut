@@ -1,6 +1,6 @@
 import {splitClip} from '../src/editor/commands';
-import {createProject, createTrack, emptyLibrary, qualityLimit, RATE} from '../src/model';
-import type {Clip, Library, Project} from '../src/model';
+import {createProject, createTrack, currentExport, emptyLibrary, initialView, qualityLimit, RATE} from '../src/model';
+import type {Clip, ExportRequest, Library, Output, Project} from '../src/model';
 import {Repository} from '../src/repository';
 import type {NativeCall} from '../src/repository';
 
@@ -195,4 +195,75 @@ test('splitting preserves outside fades and refuses cuts through an active envel
   expect(right.fadeOut).toBe(24000);
   expect(left.outFrame).toBe(right.inFrame);
   expect(left.fadeOut + right.fadeIn).toBe(0);
+});
+
+test.each(['delete', 'empty', 'expire', 'legacy'])('%s releases an abandoned render and retains other projects', async (mode) => {
+  const keep = createProject('Keep');
+  const removed = createProject('Remove');
+  removed.trashedAt = Date.now() - (mode === 'expire' ? 8 * 86400000 : 1);
+  const file = {path: 'render.wav', name: 'render.wav', bytes: 168, revision: 1};
+  const otherFile = {...file, projectId: keep.id};
+  const deletedFile = {...file, projectId: removed.id};
+  const initial: Library = {
+    ...emptyLibrary(), projects: mode === 'legacy' ? [keep] : [keep, removed],
+    views: {[removed.id]: initialView(), [keep.id]: initialView()},
+    lastExport: deletedFile, exportsByProject: {[removed.id]: deletedFile, [keep.id]: otherFile},
+    pendingExport: {
+      project: removed, scope: 'project', start: 0, end: 48, format: 'wav',
+      kbps: 192, normalize: true, name: 'render', jobId: 'interrupted',
+    },
+  };
+  const storage = disk(initial);
+  const cancelled: object[] = [];
+  const repo = new Repository(async <T>(action: string, payload?: object) => {
+    if (action === 'cancel') { cancelled.push(payload!); return null as T; }
+    return storage.call<T>(action, payload);
+  });
+  await repo.load();
+  if (mode === 'delete') await repo.remove(removed.id);
+  if (mode === 'empty') await repo.emptyTrash();
+  expect(cancelled).toEqual([{jobId: 'interrupted'}]);
+  expect(storage.saves.at(-1)).toMatchObject({
+    projects: [keep], lastExport: null, pendingExport: null,
+  });
+  expect(storage.saves.at(-1)?.exportsByProject).toEqual({[keep.id]: otherFile});
+  expect(storage.saves.at(-1)?.views).toEqual({[keep.id]: initialView()});
+});
+
+test('the export sheet only reopens a file for the same project revision and mix scope', () => {
+  const project = createProject('Mix');
+  const output: Output = {projectId: project.id, revision: project.revision, scope: 'project',
+    path: 'mix.wav', name: 'mix.wav', bytes: 192044};
+  expect(currentExport(output, project, 'project')).toBe(output);
+  expect(currentExport(output, {...project, revision: project.revision + 1}, 'project')).toBeNull();
+  expect(currentExport(output, createProject('Another mix'), 'project')).toBeNull();
+  expect(currentExport({...output, scope: 'selection'}, project, 'project')).toBeNull();
+  expect(currentExport({...output, scope: 'loop'}, project, 'project')).toBeNull();
+  expect(currentExport({...output, scope: 'selection'}, project, 'selection')).toBeNull();
+  expect(currentExport({...output, scope: undefined}, project, 'project')).toBeNull();
+});
+
+test('a failed cancellation preserves the trashed project and its pending export for retry', async () => {
+  const project = {...createProject('Recoverable'), trashedAt: Date.now()};
+  const pending: ExportRequest = {
+    project, scope: 'project', start: 0, end: 48, format: 'wav',
+    kbps: 192, normalize: false, name: 'render', jobId: 'active',
+  };
+  const storage = disk({...emptyLibrary(), projects: [project], pendingExport: pending});
+  let fail = true;
+  const repo = new Repository(async <T>(action: string, payload?: object) => {
+    if (action === 'cancel') {
+      if (fail) throw new Error('Storage unavailable');
+      return null as T;
+    }
+    return storage.call<T>(action, payload);
+  });
+  await repo.load();
+  await expect(repo.remove(project.id)).rejects.toThrow('Storage unavailable');
+  expect(storage.saves).toHaveLength(0);
+  expect(repo.snapshot().library.pendingExport).toEqual(pending);
+  expect(repo.project(project.id)).toEqual(project);
+  fail = false;
+  await repo.remove(project.id);
+  expect(storage.saves.at(-1)).toMatchObject({projects: [], pendingExport: null});
 });

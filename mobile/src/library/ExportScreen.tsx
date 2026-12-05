@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, Switch, TextInput, View} from 'react-native';
 import Svg,{Path} from 'react-native-svg';
 import {waveformPath} from '../editor/frames';
-import type {ExportRequest, Output} from '../model';
+import {currentExport, type ExportRequest, type Output} from '../model';
 import {useTape} from '../session';
 import {Button, colors, Icon, Label} from '../ui';
 import {android, Card, ErrorBox, exactTime, formatBytes, FullScreenModal, Heading, messageFrom, Page, projectLength, Row, styles} from './presentation';
@@ -52,8 +52,8 @@ export function ExportScreen() {
   const [request, setRequest] = useState<ExportRequest | null>(null);
   const [checkpoint,setCheckpoint]=useState<JobInfo|null>(null);
   const [progress, setProgress] = useState<JobInfo | null>(null);
-  const initialOutput = tape.lastExport?.projectId === project?.id && tape.exportScope !== 'selection' ? tape.lastExport : null;
-  const [output, setOutput] = useState<Output | null>(initialOutput);
+  const previous = tape.lastExport;
+  const [output, setOutput] = useState<Output | null>(() => currentExport(previous, project, tape.exportScope));
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -228,7 +228,7 @@ export function ExportScreen() {
     }
   };
 
-  const discard = async () => {
+  const discard = async (stayInForm = false) => {
     if (handlingRecovery) {
       return;
     }
@@ -238,7 +238,7 @@ export function ExportScreen() {
       await tape.setPendingExport(null);
       setIgnoreRecovered(true);
       setError(null);
-      tape.closeSheet();
+      if (!stayInForm) tape.closeSheet();
     } catch (failure) {
       setError(messageFrom(failure, 'Could not clear the interrupted export.'));
     } finally {
@@ -477,7 +477,15 @@ export function ExportScreen() {
         {!length && <Label muted>{scope === 'selection' ? 'Choose a nonempty source selection.' : 'Add audio to the arrangement to export.'}</Label>}
         <View style={layout.footer}>
           <Button primary label="Render audio" onPress={begin} disabled={!canRender || !!availableRecovery} />
-          {availableRecovery && !recovered && <Label muted>Finish or discard the interrupted export in {availableRecovery.project.name} first.</Label>}
+          {previous && !availableRecovery && <Button label="Open previous export" onPress={() => {
+            setSaved(false);
+            setSaveFailed(false);
+            setOutput(previous);
+          }} />}
+          {availableRecovery && !recovered && <>
+            <Label muted>An interrupted export for {availableRecovery.project.name} is waiting.</Label>
+            <Button label="Discard interrupted export" disabled={handlingRecovery} onPress={() => void discard(true)} />
+          </>}
         </View>
       </Page>
     );
