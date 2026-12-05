@@ -1,0 +1,7 @@
+TapeCut-0.1.1-offline-arm64-df1c657acf35.apk
+APK SHA-256 df1c657acf35b502f141090b0cc3c7fe969bd81b6664b17547fc311b8b821099
+package: name='com.tapecut' versionCode='2' versionName='0.1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+ABIs ['arm64-v8a']
+Same signing certificate as 0.1.0: c786b833714af7d89dfc7ba8def6317cf96e22ac49e25c08964579952dbf3be9
+Hermes SHA-256 cd6a9b137164956c8a5281f8c43b55e535ffa6de0057934360a2d22e25d6013c
+ZIP alignment verified (16 KiB).

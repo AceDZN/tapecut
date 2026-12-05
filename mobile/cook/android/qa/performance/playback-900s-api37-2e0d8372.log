@@ -1,0 +1,49 @@
+Performing Streamed Install
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4122 ms
+
+PASS prepare
+
+Standard wav export ms=753 bytes=11520044
+
+Standard mp3 export ms=2132 bytes=1441152
+
+Playback checkpoint elapsedMs=60190 framesWritten=2898432 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=120400 framesWritten=5769472 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=180564 framesWritten=8673536 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=240901 framesWritten=11571968 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=301112 framesWritten=14467072 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=361290 framesWritten=17338368 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=421473 framesWritten=20236800 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=481701 framesWritten=23128576 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=541979 framesWritten=26020608 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=602178 framesWritten=28891648 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=662357 framesWritten=31790080 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=722529 framesWritten=34688512 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=782730 framesWritten=37559808 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=842917 framesWritten=40456192 underruns=0 maxSampledPssKiB=96928
+
+Playback checkpoint elapsedMs=903187 framesWritten=43353344 underruns=0 maxSampledPssKiB=96928
+
+Playback elapsedMs=903192 backend=AAudio framesWritten=43353344 initialUnderruns=0 lastUnderruns=0 maxSampledPssKiB=96928
+
+PASS playback
+
+PASS cleanup

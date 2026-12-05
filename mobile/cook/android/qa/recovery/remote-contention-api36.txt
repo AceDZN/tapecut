@@ -1,0 +1,20 @@
+Performing Streamed Install
+Success
+Serving...
+Performing Incremental Install
+Success
+Install command complete in 1206 ms
+
+PASS prepare
+
+Remote Play finished while the general I/O executor remained blocked.
+
+Real Android media keys paused and resumed a locked arrangement. Revision 3 and loop applied after resume.
+
+Timed-out source preparation left retryable controls and never resumed when the blocked source was released.
+
+Explicit Stop and project switch clear prior ownership. Sampler and non-opted arrangements stop on background.
+
+PASS remote
+
+PASS cleanup

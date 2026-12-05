@@ -1,0 +1,3 @@
+Android system-provider WAV: 2304044 bytes, PCM16 stereo, 48000 Hz, 576000 frames, SHA256 68c8322b47f26588ae573d081a6726e8612c45c1d94653112b2060fb08357221
+Apple production host WAV: 2304044 bytes, PCM16 stereo, 48000 Hz, 576000 frames, SHA256 68c8322b47f26588ae573d081a6726e8612c45c1d94653112b2060fb08357221
+Byte-for-byte parity passed.

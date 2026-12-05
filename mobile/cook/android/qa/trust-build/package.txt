@@ -1,0 +1,19 @@
+TapeCut-0.1.2-offline-universal-83e78fd04a2a.apk
+SHA-256 83e78fd04a2ab06895c6ed5b42d00ae38d0ceaa4b0da7922e21e8f238869ccdb
+package: name='com.tapecut' versionCode='3' versionName='0.1.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+  com.tapecut: API 29/36, non-debuggable
+  manifest permissions: android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK, android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING, android.permission.POST_NOTIFICATIONS, com.tapecut.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+  Signer #1 certificate SHA-256 digest: c786b833714af7d89dfc7ba8def6317cf96e22ac49e25c08964579952dbf3be9
+  APK ZIP alignment verified with zipalign -P 16
+  Hermes bytecode version 98
+  arm64-v8a: 16 native libraries, minimum PT_LOAD alignments 16 × 16 KiB
+  armeabi-v7a: 16 native libraries, minimum PT_LOAD alignments 9 × 4 KiB, 7 × 16 KiB
+  x86: 16 native libraries, minimum PT_LOAD alignments 9 × 4 KiB, 7 × 16 KiB
+  x86_64: 16 native libraries, minimum PT_LOAD alignments 16 × 16 KiB
+852759a22a6a5da4450e822f5daea40327e5bba15e678f460e73148ac5e79619  0 Lead Vocals.mp3  1281165 B
+440653f5c462de96263c165405a653bc8e2bf4f0b9c811a0d04f71a658f4a73e  1 Drums.mp3  1281165 B
+26b1898887704cfca16139fe633c17a5e00f2a45b22451230a0e911e168be399  2 Bass.mp3  1281165 B
+480d70d017a2b4a78f13ec995615c06d01646e244a133a75ef4049d02a22f0b9  3 Guitar.mp3  1281165 B
+813944a7f5328e8cc52531cf216a8e5832207c8e702b15861ee9dbe90f9a077b  4 Keyboard.mp3  1281165 B
+Hermes bundle SHA-256: 31ba453fa1dbeecc2f3b90c1c6a8c103c71a014092659aab594cfbf1f12f8f05

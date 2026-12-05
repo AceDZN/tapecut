@@ -1,0 +1,406 @@
+{
+  "captured": true,
+  "presentations": [
+    "UIViewController"
+  ],
+  "sizeClass": 1,
+  "token": "38ea7e52-cc11-489f-a6e2-a0a6dcb0199e",
+  "nodes": [
+    {
+      "traits": 0,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 46,
+        "x": 16,
+        "width": 124.5,
+        "height": 32
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "TapeCut",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 48,
+        "x": 55,
+        "width": 85.5,
+        "height": 28
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "tapecut",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 38,
+        "x": 278,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Import project",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 38,
+        "x": 326,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Settings",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 108,
+        "x": 16,
+        "width": 358,
+        "height": 40
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 262144,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 169,
+        "x": 57,
+        "width": 316,
+        "height": 48
+      },
+      "class": "RCTUITextField",
+      "hint": "",
+      "label": "Search projects",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 183,
+        "x": 57,
+        "width": 304,
+        "height": 20
+      },
+      "class": "UITextFieldLabel",
+      "hint": "",
+      "label": "Search projects",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 234,
+        "x": 16,
+        "width": 358,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Continue editing",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 275,
+        "x": 17,
+        "width": 306,
+        "height": 72
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "First cut, 9 s \u00b7 1 track",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 287,
+        "x": 29,
+        "width": 282,
+        "height": 27
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "First cut",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 316,
+        "x": 29,
+        "width": 282,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "9 s \u00b7 1 track",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 275,
+        "x": 323,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Actions for First cut",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 347,
+        "x": 17,
+        "width": 356,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Continue editing First cut",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 412,
+        "x": 16,
+        "width": 358,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Recent projects",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 453,
+        "x": 17,
+        "width": 306,
+        "height": 66
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Night bus, 16.1 s \u00b7 3 tracks \u00b7 Edited 12:58",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 466,
+        "x": 83,
+        "width": 228,
+        "height": 21
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Night bus",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 489,
+        "x": 83,
+        "width": 228,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "16.1 s \u00b7 3 tracks \u00b7 Edited 12:58",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 453,
+        "x": 323,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Actions for Night bus",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 529,
+        "x": 17,
+        "width": 306,
+        "height": 66
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Night bus, 12 s \u00b7 3 tracks \u00b7 Edited 12:53",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 542,
+        "x": 83,
+        "width": 228,
+        "height": 21
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Night bus",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 565,
+        "x": 83,
+        "width": 228,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "12 s \u00b7 3 tracks \u00b7 Edited 12:53",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 529,
+        "x": 323,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Actions for Night bus",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 624,
+        "x": 16,
+        "width": 358,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "New project",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 638.5,
+        "x": 147.5,
+        "width": 94.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "New project",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 684,
+        "x": 16,
+        "width": 358,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Try a demo",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 698.5,
+        "x": 151.5,
+        "width": 87,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Try a demo",
+      "value": ""
+    }
+  ],
+  "window": {
+    "y": 0,
+    "x": 0,
+    "width": 390,
+    "height": 845
+  }
+}

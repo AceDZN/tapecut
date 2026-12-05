@@ -1,0 +1,15 @@
+{
+  "file": "mobile/cook/android/artifacts/trust-demo/Trust the Process.wav",
+  "bytes": 12288044,
+  "sha256": "ce5dcc59715b48da87db345ed2b4509fd21147fee955e3a23ee72785f83b1a4f",
+  "frames": 3072000,
+  "sampleRate": 48000,
+  "channels": 2,
+  "seconds": 64.0,
+  "rmsDbfs": -18.10285467395991,
+  "peakDbfs": -1.000151903819357,
+  "normalize": true,
+  "expectedAppliedGain": 1.3956328154596975,
+  "ffmpegReferenceCorrelation": 0.999999992475071,
+  "ffmpegReferenceRelativeRmsError": 0.0001226774166218519
+}

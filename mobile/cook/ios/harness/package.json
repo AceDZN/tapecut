@@ -1,0 +1,12 @@
+{
+  "name": "tapecut-ios-host-check",
+  "private": true,
+  "type": "module",
+  "scripts": {"start":"node server.mjs","capture":"node capture.mjs"},
+  "dependencies": {
+    "esbuild":"0.27.4",
+    "react-dom":"19.2.3",
+    "react-native-web":"0.21.2",
+    "playwright-core":"1.56.1"
+  }
+}

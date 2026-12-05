@@ -1,0 +1,21 @@
+Performing Streamed Install
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 153 ms
+
+PASS prepare
+
+Import ms=2253 PSS before/after KiB=93896/96696
+
+Render ms=247 frames=144000 voices=32 maxInteriorErrorLsb=1.4749999999994543
+
+20s 32-voice playback backend=AAudio framesWritten=970496 initial/lastUnderruns=0/0 maxSampledPssKiB=119878
+
+PASS stress
+
+PASS cleanup
+
+Exit status: 0

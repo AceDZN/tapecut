@@ -1,0 +1,19 @@
+/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/cook/android/stills/trust-demo/04-placement.png
+[0,0][432,960] FrameLayout android:id/content true
+[15,499][363,533] View Add to arrangement true
+[369,492][417,540] Button Dismiss true
+[15,545][417,564] TextView Source true
+[67,584][205,606] TextView 0 Lead Vocals.mp3 true
+[15,631][417,650] TextView Sample name true
+[15,660][417,708] EditText Sample name true
+[15,718][417,737] TextView Track true
+[15,747][417,799] Button Destination track, Lead vocals true
+[49,762][376,784] TextView Lead vocals true
+[15,809][212,828] TextView At playhead true
+[220,809][417,828] TextView Duration true
+[77,846][150,868] TextView 00:15.237 true
+[282,846][355,868] TextView 00:03.000 true
+[15,899][212,947] Button Cancel true
+[89,912][138,934] TextView Cancel true
+[220,899][417,947] Button Add clip true
+[289,912][347,934] TextView Add clip true

@@ -1,0 +1,139 @@
+SHA256(mobile/android/app/build/outputs/apk/offline/app-offline.apk)= d48bf2c288bd3249b6ebffcc9da562f5e84371354ace32881a78f2d4dbfb5d22
+17
+37
+arm64-v8a
+4096
+Supported states: [
+  DeviceState{identifier=0, name='CLOSED', app_accessible=true, cancel_when_requester_not_on_top=false},
+  DeviceState{identifier=1, name='HALF_OPENED', app_accessible=true, cancel_when_requester_not_on_top=false},
+  DeviceState{identifier=2, name='OPENED', app_accessible=true, cancel_when_requester_not_on_top=false},
+  DeviceState{identifier=3, name='REAR_DISPLAY_MODE', app_accessible=true, cancel_when_requester_not_on_top=false},
+  DeviceState{identifier=4, name='CONCURRENT_INNER_DEFAULT', app_accessible=true, cancel_when_requester_not_on_top=true},
+]
+Committed state: DeviceState{identifier=2, name='OPENED', app_accessible=true, cancel_when_requester_not_on_top=false}
+Physical size: 2208x1840
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tapecut/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tapecut/.MainActivity
+TotalTime: 1563
+WaitTime: 1578
+Complete
+ TapeCut [264,100][569,185] false true
+tapecut  [366,100][569,185] false true
+ Import project [1692,79][1818,205] true true
+ Settings [1818,79][1944,205] true true
+Projects  [264,263][1944,384] false true
+0s  [516,544][642,587] false true
+3s  [748,544][874,587] false true
+6s  [1044,544][1170,587] false true
+9s  [1339,544][1465,587] false true
+12s  [1572,544][1695,587] false true
+Cut and arrange audio on your device.  [728,1090][1479,1151] false true
+ New project [264,1243][1944,1369] true true
+New project  [990,1277][1217,1334] false true
+ Try a demo [264,1401][1944,1527] true true
+Try a demo  [998,1435][1209,1492] false true
+ Night bus, project menu [287,74][1724,200] true true
+Night bus  [884,99][1127,175] false true
+Arrange  [63,1117][1823,1182] false true
+ Arrange options [2019,1087][2145,1213] true true
+ Playhead, 00:06.000 [341,1231][2132,1330] false true
+ Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.wav [344,1355][1836,1465] true true
+Platform call  [347,1358][1832,1412] false true
+ Move Platform call [1027,1355][1153,1478] true true
+ Playhead, 00:06.000 [45,1592][308,1718] true true
+ Arrange [1738,1576][1835,1735] true true
+Arrange  [1738,1641][1834,1729] false true
+ Samples [1876,1576][1972,1735] true true
+Samples  [1876,1641][1972,1729] false true
+Committed state: DeviceState{identifier=1, name='HALF_OPENED', app_accessible=true, cancel_when_requester_not_on_top=false}
+Physical size: 2208x1840
+free
+Committed state: DeviceState{identifier=1, name='HALF_OPENED', app_accessible=true, cancel_when_requester_not_on_top=false}
+ Night bus, project menu [165,74][408,200] true true
+Night bus  [165,99][408,175] false true
+ Export [676,74][858,200] true true
+Export  [704,108][828,165] false true
+ Playhead, 00:06.000 [226,277][1801,377] false true
+ Trim clip start, 00:00.000 [228,401][354,524] false true
+ Trim clip end, 00:10.000 [1415,401][1541,524] false true
+ Playhead, 00:06.000 [45,1349][308,1475] true true
+ Play [898,1349][1024,1475] true true
+ Arrange [63,1972][606,2124] true true
+Arrange  [270,2054][398,2101] false true
+ Samples [648,1972][1192,2124] true true
+Samples  [851,2054][987,2101] false true
+ Mix [1234,1972][1777,2124] true true
+Mix  [1476,2054][1534,2101] false true
+Committed state: DeviceState{identifier=0, name='CLOSED', app_accessible=true, cancel_when_requester_not_on_top=false}
+Physical size: 1080x2092
+ Night bus, project menu [165,74][408,200] true true
+Night bus  [165,99][408,175] false true
+ Export [676,74][858,200] true true
+Export  [704,108][828,165] false true
+ Playhead, 00:06.000 [226,277][1801,377] false true
+ Playhead, 00:06.000 [45,1349][308,1475] true true
+ Play [898,1349][1024,1475] true true
+ Arrange [63,1972][606,2124] true true
+Arrange  [270,2054][398,2101] false true
+ Samples [648,1972][1192,2124] true true
+Samples  [851,2054][987,2101] false true
+ Mix [1234,1972][1777,2124] true true
+Mix  [1476,2054][1534,2101] false true
+Starting: Intent { cmp=com.tapecut/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tapecut/.MainActivity
+TotalTime: 0
+WaitTime: 577
+Complete
+ Night bus, project menu [165,110][408,236] true true
+Night bus  [165,135][408,211] false true
+ Export [676,110][858,236] true true
+Export  [704,144][828,201] false true
+ Playhead, 00:06.000 [226,313][1041,413] false true
+ Arrangement overview, 00:06.000 [34,1255][1046,1412] true true
+ Playhead, 00:06.000 [45,1707][308,1833] true true
+ Play [518,1707][644,1833] true true
+ Arrange [63,1877][353,2029] true true
+Arrange  [144,1959][272,2006] false true
+ Samples [395,1877][685,2029] true true
+Samples  [472,1959][608,2006] false true
+ Mix [727,1877][1017,2029] true true
+Mix  [843,1959][901,2006] false true
+ Mute Voice [885,355][1025,481] true true
+Mute  [913,394][995,441] false true
+ Solo Voice [885,489][1025,615] true true
+Solo  [919,528][989,575] false true
+ Mute Music [885,678][1025,804] true true
+Mute  [913,717][995,764] false true
+ Solo Music [885,812][1025,938] true true
+Solo  [919,851][989,898] false true
+ Mute FX [885,1001][1025,1127] true true
+Mute  [913,1040][995,1087] false true
+ Solo FX [885,1135][1025,1261] true true
+Solo  [919,1174][989,1221] false true
+Committed state: DeviceState{identifier=0, name='CLOSED', app_accessible=true, cancel_when_requester_not_on_top=false}
+Physical size: 1080x2092
+ Sampler [10,74][291,200] true true
+Sampler  [104,108][262,165] false true
+Station.wav  [165,202][908,273] false true
+ Sampler options [928,200][1054,326] true true
+ Add to arrangement [34,1599][1054,1725] true true
+Add to arrangement  [356,1633][731,1690] false true
+ Night bus, project menu [1285,74][1528,200] true true
+Night bus  [1285,99][1528,175] false true
+ Export [1796,74][1978,200] true true
+Export  [1824,108][1948,165] false true
+ Playhead, 00:06.000 [1424,277][2169,377] false true
+ Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.wav [1427,401][2047,511] true true
+ Playhead, 00:06.000 [1165,1434][1429,1560] true true
+Committed state: DeviceState{identifier=1, name='HALF_OPENED', app_accessible=true, cancel_when_requester_not_on_top=false}
+Physical size: 2208x1840
+Committed state: DeviceState{identifier=2, name='OPENED', app_accessible=true, cancel_when_requester_not_on_top=false}
+free
+Physical size: 2208x1840

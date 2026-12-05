@@ -1,0 +1,31 @@
+- dialog:
+  - button "Projects":
+    - img
+    - text: Projects
+  - heading "Settings" [level=1]
+  - heading "Audio" [level=1]
+  - text: Continue playback outside the app Unavailable on this device
+  - switch "Continue playback outside the app" [disabled]
+  - text: Reduce motion System
+  - heading "Storage" [level=1]
+  - button "Storage":
+    - img
+    - text: Storage
+    - img
+  - button "Trash":
+    - img
+    - text: Trash
+    - img
+  - heading "Support" [level=1]
+  - button "Help":
+    - img
+    - text: Help
+    - img
+  - button "Privacy":
+    - img
+    - text: Privacy
+    - img
+  - button "Send diagnostics":
+    - img
+    - text: Send diagnostics
+    - img

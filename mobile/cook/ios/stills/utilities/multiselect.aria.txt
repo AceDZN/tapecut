@@ -1,0 +1,63 @@
+- button "Projects":
+  - img
+  - text: Projects
+- button "Undo":
+  - img
+- button "Redo" [disabled]:
+  - img
+- button "Export"
+- button "Night bus, project menu":
+  - heading "Night bus" [level=1]
+- text: Saved on device
+- slider "Playhead": 0s 3s 6s 9s 12s
+- button "Track Voice": Voice
+- button "Track Music" [pressed]: Music
+- button "Track FX": FX
+- button "Platform call, Voice, starts 00:04.000, duration 00:09.750, Station.wav" [pressed]:
+  - img
+  - text: Platform call
+  - img
+- button "Underpass, Music, starts 00:00.500, duration 00:11.500, Underpass.wav" [pressed]:
+  - img
+  - text: Underpass
+  - img
+- button "Door, FX, starts 00:00.250, duration 00:03.000, Door.wav":
+  - img
+  - text: Door
+- button "Track":
+  - img
+  - text: Track
+- heading "Overview" [level=1]
+- slider "Arrangement overview":
+  - img
+- text: 2 clips selected
+- button "Move":
+  - img
+  - text: Move
+- button "Duplicate":
+  - img
+  - text: Duplicate
+- button "Delete":
+  - img
+  - text: Delete
+- button "Done"
+- button "Playhead, 00:06.000": 00:06.000
+- button "Previous clip boundary":
+  - img
+- button "Play":
+  - img
+- button "Next clip boundary":
+  - img
+- button "Loop arrangement":
+  - img
+  - text: Loop
+- tablist:
+  - tab "Arrange" [selected]:
+    - img
+    - text: Arrange
+  - tab "Samples":
+    - img
+    - text: Samples
+  - tab "Mix":
+    - img
+    - text: Mix

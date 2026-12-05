@@ -1,0 +1,89 @@
+TapeCut iOS verification, 2026-12-05 UTC
+Host macOS 15.0.1 (24A348), arm64. macOS SDK 15.2, Apple Swift 6.0.3.
+
+Apple host tests
+Cancelled an outstanding Files read against a real macOS file presenter and cancelled a bounded copy without leftovers.
+Video import and exact-range AVAudioSourceNode playback passed.
+44.1 kHz PCM WAV, AAC/M4A and VBR MP3 import passed. No-audio and corrupt media were rejected.
+Original offline demo generated three playable assets.
+Shared archive imported (stored and deflate), exported, reopened and rejected traversal fixture.
+Two-track mix with fades, 144,000-frame WAV and gapless-tagged MP3 renders passed.
+Missing original and SHA-256-verified relink passed.
+Fresh process restored library, exports and playable original media.
+Seven-day GC quarantines unreachable owned files and preserves shared, prior, job and inbox references.
+Gapless LAME export decoded to 144,000 stereo frames.
+SIGKILL PCM checkpoint resumed byte-for-byte.
+Preserved 96256 durable PCM frames for host-interrupted-wav
+Mixed AAC checkpoint matched the shared writer within one PCM16 LSB.
+Preserved 96256 durable PCM frames for host-interrupted-aac-wav
+Corrupted PCM prefix detected and rebuilt byte-for-byte.
+
+One-hour AAC first range 1.653s, near-end seek 0.016s, full 512-peak overview 3.159s, cache 4620288 bytes.
+45236224  maximum resident set size
+
+Live Catalyst service
+Real Open In, portable import, repeat delivery, save and acknowledgment passed.
+Native AVAudioEngine audition, arrangement, playhead advance, plan swap and stop passed.
+Injected UIKit / AVAudioSession notifications exercised background policy, preview pause, old route loss, interruption and service reset.
+Shared renderer through UIKit service returned 144000 stereo frames.
+Storage categories count a shared original once. Trash, restore and cache clear preserved the export.
+Fresh Catalyst process restored SQLite state and locally owned media.
+Sparse two-hour source returned its true final sample. Two hours plus one frame was rejected.
+Live export cancelled and released its partial files in 0.009 s.
+Standard 4 tracks / 40 clips / 60 s, wav inclusive of normalization: 0.533 s, 11520044 bytes
+Standard 4 tracks / 40 clips / 60 s, mp3 inclusive of normalization: 1.621 s, 1441152 bytes
+Stress 8 tracks / 128 clips / 600 s with 1 h source: native last-slot play started in 0.029 s. Read all eight meters.
+        2.99 real         2.85 user         0.25 sys
+
+SQLite durability
+Verified acknowledged revision 2 after SIGKILL, source [144000,288000), placement 288000, previous snapshot and failed-write rollback.
+
+Waveform detail
+Waveform tiles passed: 12-minute sparse stereo WAV, exact coverage, resolution, checksum, cancellation, cache clear.
+
+Portable renderer with ASan and UBSan
+TapeCut mix, stereo track meters, frame windows, normalized/dithered WAV, cancellation, and resampling fixtures passed.
+
+Jest
+PASS __tests__/session.test.tsx
+PASS __tests__/repository.test.ts
+Test Suites: 2 passed, 2 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        0.58 s, estimated 1 s
+Ran all test suites.
+
+System Save to Files on Catalyst
+82cfaf9a6d5f5d1076ea0205e17bd93a159a22ee51cf660a92898c50569d2fec  catalyst-runtime-save.mp3
+stream|codec_name=mp3|sample_rate=48000|channels=2
+format|duration=12.000000|size=289152
+
+Independent portable exchange
+d93774133ab0dd9162f1c1189365897f80b33c645116cac6b04a83344df9aba6  First cut.wav
+d93774133ab0dd9162f1c1189365897f80b33c645116cac6b04a83344df9aba6  Apple host.wav
+
+Codesign verified the full application with --deep --strict. Mach-O LC_BUILD_VERSION reports MACCATALYST, minimum OS 17.0, SDK 18.2.
+
+Production iOS Metro bundle (before Hermes bytecode)
+2570611 bytes; SHA-256 cc05c52aaceed5241951cccda6a50d509351d9ac0431153908dbcb76bd9ef518
+
+Final checkout, 2026-12-05 11:25 UTC
+Catalyst build.sh exit 0; codesign --verify --deep --strict exit 0.
+Fresh Catalyst process 83236 responded to the UIKit probe; Projects, Settings, New project and First cut were present.
+xcrun --find simctl and xcrun --sdk iphoneos --show-sdk-path both reported unavailable.
+
+iPhone Simulator Release — 2026-12-05
+Xcode 16.2 (16C5032a), SDK 18.2, iPhone 16 iOS 18.3.1 (22D8075), arm64.
+First passing UI journey r03: 363.979 s, 0 failures. Corrected UI journey r05: 187.304 s, 0 failures.
+Post-test installed app verification, native and framework digests: stills/iphone-simulator-r05/source-provenance.json
+Both runs saved identical stereo 48 kHz PCM16 WAV (432000 frames, 1728044 bytes) and stereo 48 kHz MP3 (576000 decoded frames, 289152 bytes).
+WAV SHA-256 8745f843dbad59d540e142972baf718875e794f615173d892bc8a41363fab728
+MP3 SHA-256 709a12565009ec27341994862bb9da87b074df8a970a26c9a083a7dcd9f56918
+SQLite recovered First cut revision 6, one Station.wav clip, source [144000,288000), timeline frame 288000, Voice.
+Raw simulator screenshot hashes, build metadata and exact sample verification are under stills/iphone-simulator-r05/.
+
+Trust the Process Release with PR #7 — iPhone 16, iOS 18.3.1 (22D8075), Xcode 16.2.
+2 UI tests passed together, 377.832 s, 0 failures. Live native Master -10.9 dB.
+5 original MP3s, 5 persisted tracks, 15 clips, 3072000 stereo 48 kHz frames.
+WAV SHA-256 30a5d3a525eb6aeac28e09c0a07f03a8749feb612f86e7950ba163b93e458da0, independent mix correlation 0.9999999708640175.
+Production commit f744b19ac0426e2db1b8ee635f8ab089e932f53b. Receipts under stills/iphone-simulator-trust-r05/.

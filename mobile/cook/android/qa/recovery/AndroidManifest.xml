@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tapecut.recoveryprobe">
+    <application android:label="TapeCut recovery probe" />
+    <instrumentation android:name=".RecoveryProbe" android:targetPackage="com.tapecut" />
+</manifest>

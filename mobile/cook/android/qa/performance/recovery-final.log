@@ -1,0 +1,71 @@
+Performing Streamed Install
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 306 ms
+
+PASS prepare
+
+SQLite checksum fallback and explicit prior snapshot preserved verified state, including large UTF-8 data
+
+PASS storage
+
+Verified native zoom peaks for full and partial tiles, including the final frame
+
+PASS waveform
+
+Missing source and metadata detected, wrong size and wrong digest rejected, same source ID restored
+
+PASS relink
+
+Removed IDs recorded while all files remain available to in-memory undo
+
+PASS reclaim-seed
+
+Cold launch reclaimed only the explicit deletion and preserved shared, previous, pending and inbox media
+
+PASS reclaim-held
+
+A corrupt previous snapshot suppressed cleanup even with a valid current snapshot
+
+PASS reclaim-corrupt
+
+Subsequent cold launch removed released sources and preserved unknown files
+
+PASS reclaim-finish
+
+Killing target process at 1441836 bytes into mix.checkpoint.pcm.part
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+
+Recovered checkpoint: {"stage":"interrupted","progress":0.5022826666666667,"canResumeWav":true,"completedFrames":288768,"encodingRestarts":false}
+
+Resumed output uses new job ID and matches fresh 46080044-byte export. SHA-256 d424534fbb13eab90bd05a3a130ed424a402b47c16b1b4f6383ce998420849f2
+
+PASS resume-wav
+
+Killing target process at 36864 bytes into mix.mp3.part
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+
+Recovered checkpoint: {"stage":"interrupted","progress":0.75,"canResumeWav":true,"completedFrames":5760000,"encodingRestarts":true}
+
+Resumed output uses new job ID and matches fresh 2881152-byte export. SHA-256 b8f49afb3afe5a0ad08c6b478f364cd4d78d3c24d778ef002664b25e3b2c0602
+
+PASS resume-mp3
+
+Audition and cache clear responded while rendering, render source remained readable, alias received the same receipt, and alias cancellation stopped the single renderer
+
+PASS concurrency
+
+Real Android media keys paused and resumed a locked arrangement. Revision 3 and loop applied after resume.
+
+Explicit Stop and project switch clear prior ownership. Sampler and non-opted arrangements stop on background.
+
+PASS remote
+
+PASS cleanup
+
+Exit status: 0

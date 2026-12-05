@@ -1,0 +1,6 @@
+android/gradlew.bat text eol=crlf
+cook/**/stills/**/*.png linguist-generated=true
+cook/**/compare/**/*.jpg linguist-generated=true
+cook/**/qa/**/*.log linguist-generated=true
+# Keep the upstream CC0 license byte-for-byte.
+android/app/src/main/cpp/audio/third_party/minimp3/LICENSE whitespace=-blank-at-eof

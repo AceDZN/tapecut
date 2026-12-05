@@ -1,0 +1,6 @@
+- status: Platform fixture.wav removed
+- dialog:
+  - heading "Rename project" [level=1]
+  - textbox "Project name": Night bus
+  - button "Save name"
+  - button "Cancel"

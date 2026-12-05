@@ -1,0 +1,16 @@
+/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/cook/android/stills/trust-demo/06-export.png
+[0,0][432,960] FrameLayout android:id/content true
+[16,28][64,76] Button Back true
+[68,34][416,70] View Export audio true
+[118,200][314,246] View Export ready true
+[67,303][403,325] TextView Trust the Process.wav true
+[67,327][403,346] TextView 01:04.000 · 48 kHz · 12.3 MB true
+[17,354][415,386] TextView Applied gain · 2.9 dB true
+[16,477][416,525] Button Share true
+[208,490][250,512] TextView Share true
+[16,541][416,589] Button Save file true
+[198,554][260,576] TextView Save file true
+[16,830][416,878] Button Done true
+[197,843][234,865] TextView Done true
+[165,888][268,936] Button New export true
+[177,901][256,923] TextView New export true

@@ -1,0 +1,20 @@
+Host native fixtures, 5 December 2026
+C++17, -Wall -Wextra -Werror -fsanitize=address,undefined.
+Project sources and the renderer, checkpoint, and Android page-reader fixtures ran independently.
+
+TapeCut mix, stereo track meters, frame windows, normalized/dithered WAV, cancellation, and resampling fixtures passed.
+WAV checkpoint: real worker termination in both passes, bit-identical resumed PCM, stale identity rejection and corrupt output recovery passed.
+PCM paging fixtures passed, including exact page-boundary reads, eviction, and four WAV sample encodings.
+
+Shared JavaScript verification
+PASS __tests__/session.test.tsx
+PASS __tests__/repository.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       16 passed, 16 total
+The mobile TypeScript project passed tsc --noEmit.
+
+Gradle 9.3.1 with JDK 17 completed :app:assembleOffline, :app:bundleRelease and :app:lintOffline for the four-ABI candidate. Android lint reported 0 errors and 38 warnings. See final-audit.log for packaged ELF, permissions, code signing and Hermes checks.
+
+Final portable project and audio sample
+The Night bus archive, WAV and MP3 were each saved through the running Android app and system document provider. The Apple production host opened the archive. Its normalized 576,000-frame WAV matched the Android WAV file byte for byte. Night bus.mp3 gaplessly decoded to the same 12.000 s. See ../audition/outputs/night-bus-wav-parity.txt and night-bus-project-audit.txt.

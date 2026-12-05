@@ -1,0 +1,6 @@
+ControlTen.wav picker tap to enabled Preview: 5698 ms
+Sampler side drags selected 1383..8298 ms
+Clip durations after placement, end-in, end-out, start-in, start-out (ms): 6914, 4878, 6131, 5035, 5818
+One Undo restored the duration before the last edge drag
+Play/Pause held at 3499 ms and resumed beyond that position
+MEASUREMENT COMPLETE

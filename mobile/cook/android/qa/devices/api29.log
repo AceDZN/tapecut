@@ -1,0 +1,50 @@
+SHA256(mobile/android/app/build/outputs/apk/offline/app-offline.apk)= 46d4d2fa63a97b5edab006aeb9804c503c2267ebf3233912f6011a77d3566c50
+10
+29
+arm64-v8a
+4096
+1
+Performing Streamed Install
+Success
+/tmp/tapecut-android-scaffold/fixtures/TapeCut Reference.wav: 1 file pushed, 0 skipped. 263.4 MB/s (768078 bytes in 0.003s)
+Starting: Intent { cmp=com.tapecut/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.tapecut/.MainActivity
+TotalTime: 1071
+WaitTime: 1072
+Complete
+ TapeCut [44,94][362,182] false true
+tapecut  [151,94][362,182] false true
+ Import project [772,72][904,204] true true
+ Settings [904,72][1036,204] true true
+Projects  [44,264][1036,390] false true
+0s  [107,635][239,679] false true
+3s  [259,635][391,679] false true
+6s  [477,635][609,679] false true
+9s  [695,635][827,679] false true
+12s  [847,635][976,679] false true
+Cut and arrange audio on your device.  [144,1207][936,1270] false true
+ New project [44,1445][1036,1577] true true
+New project  [421,1481][658,1540] false true
+ Try a demo [44,1610][1036,1742] true true
+Try a demo  [430,1646][650,1705] false true
+ Pause preview [36,1500][529,1632] true true
+Pause preview  [173,1536][460,1595] false true
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2,
+            "duration_ts": 384000
+        }
+    ]
+}
+Exact 384000-frame export. Normalize enabled: gain 7.131868×, peak 29205 (-1.000 dBFS). Interior maximum error after compensating for this gain: 3 PCM16 steps. Left/right maximum difference: 2.

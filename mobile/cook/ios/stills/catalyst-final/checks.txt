@@ -1,0 +1,7 @@
+Composited Window Server screen captures of TapeCut's real macOS Catalyst verification window, width 390 × 845 UIKit points (600 × 1300 display pixels). macOS 15.0.1 arm64, macOS 15.2 SDK, Catalyst iOS 17 ABI target. Shipping Swift AppDelegate, Fabric/Hermes and native TapeCut service. The probe is confined to a verification-only bundle identifier.
+The five original final Window Server captures are projects-populated.png, arrange.png, sampler.png, mix.png and export-ready.png. Projects-empty, tablet, export-settings, and share-sheet are additional original system captures from the same host. labels.txt records Apple's Vision OCR on paired Window Server/layer captures.
+The real window displays the buttons and icons omitted by CALayer.renderInContext. Do not use *.layer.png to judge visible controls. No labels were added to any capture.
+
+A second original, sampler-3s-6s.png, shows Station.wav paused after entering exact frames 144000 and 288000 through the visible controls. Its corresponding UIKit view values are 00:03.000, 00:06.000, and the active action is Preview. The original default sampler.png is retained.
+
+The single-clip R22 session used the same Station.wav interval on Voice. Numeric Move committed 6.500 s and then restored 6.000 s. first-cut-sqlite.json records one clip, source [144000,288000), timeline start 288000. placement-result.png and move.png are original Window Server captures.

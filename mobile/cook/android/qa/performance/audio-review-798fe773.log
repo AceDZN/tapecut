@@ -1,0 +1,23 @@
+Performing Streamed Install
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 187 ms
+
+PASS prepare
+
+Cancelled cold 32-window AAC then advanced single voice: 327 ms
+
+Cancelled cold 32-window AAC then advanced single voice: 406 ms
+
+Cancelled cold 32-window AAC then advanced single voice: 705 ms
+
+Presented revision and track meter agreed across committed mute
+
+PASS audio-review
+
+PASS cleanup
+
+Exit status: 0

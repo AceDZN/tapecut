@@ -1,0 +1,4 @@
+Input Android archive SHA256 a1b9bc1e8be01eca648b65a7c95fa433255633c53fb813524cb35bff2f778e90
+Apple host imported the archive with production Swift bundle and AVFoundation code, then rendered normalized PCM using the shared C++ renderer.
+Both the Apple WAV and the Android gapless MP3 decode to 576000 stereo frames at 48000 Hz.
+Zero-lag per-channel correlation 0.999941, 0.999941. RMS sample error 392.92, 392.92 PCM16 steps (lossy MP3 vs WAV).

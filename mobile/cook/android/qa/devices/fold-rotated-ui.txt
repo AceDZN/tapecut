@@ -1,0 +1,52 @@
+ Projects [34,74][160,200] true true
+ Night bus, project menu [165,74][408,200] true true
+Night bus  [165,99][408,175] false true
+ Undo [414,74][540,200] true false
+ Redo [545,74][671,200] true false
+ Export [676,74][858,200] true true
+Export  [704,108][828,165] false true
+Saved on device  [34,200][1806,251] false true
+ Playhead, 00:06.000 [226,277][1801,377] false true
+0s  [226,279][352,322] false true
+2s  [425,279][551,322] false true
+4s  [688,279][814,322] false true
+6s  [950,279][1076,322] false true
+8s  [1213,279][1339,322] false true
+10s  [1475,279][1601,322] false true
+12s  [1675,279][1801,322] false true
+ Track Voice [37,390][228,521] true true
+Voice  [92,430][217,481] false true
+ Track Music [37,524][228,655] true true
+Music  [92,564][217,615] false true
+ Track FX [37,658][228,789] true true
+FX  [92,698][217,749] false true
+ Trim clip start, 00:00.000 [228,401][354,524] false true
+ Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.wav [228,401][1541,511] true true
+Platform call  [231,404][1537,457] false true
+ Move Platform call [821,401][947,524] true true
+ Trim clip end, 00:10.000 [1415,401][1541,524] false true
+ Underpass, Music, starts 00:00.500, duration 00:11.500, Underpass.wav [294,535][1804,645] true true
+Underpass  [296,537][1801,590] false true
+ Door, FX, starts 00:00.250, duration 00:03.000, Door.wav [261,669][655,780] true true
+Door  [263,671][653,724] false true
+ Split [34,1141][465,1295] true true
+Split  [214,1227][285,1274] false true
+ Duplicate [481,1141][912,1295] true true
+Duplicate  [622,1227][771,1274] false true
+ Edit [928,1141][1359,1295] true true
+Edit  [1113,1227][1174,1274] false true
+ More [1375,1141][1806,1295] true true
+More  [1549,1227][1632,1274] false true
+ Playhead, 00:06.000 [45,1349][308,1475] true true
+00:06.000  [60,1378][292,1445] false true
+ Previous clip boundary [772,1349][898,1475] true true
+ Play [898,1349][1024,1475] true true
+ Next clip boundary [1024,1349][1150,1475] true true
+ Loop arrangement [1619,1349][1790,1475] true true
+Loop  [1695,1388][1774,1435] false true
+ Arrange [63,1972][606,2124] true true
+Arrange  [270,2054][398,2101] false true
+ Samples [648,1972][1192,2124] true true
+Samples  [851,2054][987,2101] false true
+ Mix [1234,1972][1777,2124] true true
+Mix  [1476,2054][1534,2101] false true

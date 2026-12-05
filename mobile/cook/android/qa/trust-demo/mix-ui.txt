@@ -1,0 +1,79 @@
+/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/cook/android/stills/trust-demo/05-mix.png
+[0,0][432,960] LinearLayout com.tapecut:id/action_bar_root true
+[0,0][432,960] FrameLayout android:id/content true
+[13,24][61,72] Button Projects true
+[63,24][230,72] Button Trust the Process, project menu true
+[63,33][230,62] View Trust the Process true
+[232,24][280,72] Button Undo false
+[282,24][330,72] Button Redo false
+[332,24][400,72] Button Export true
+[343,37][389,59] TextView Export true
+[13,72][419,91] TextView Saved on device true
+[21,143][91,191] Button Options for Lead vocals true
+[37,147][91,186] TextView Lead vocals true
+[97,154][162,179] TextView 0.0 dB true
+[167,135][301,199] SeekBar Lead vocals gain, 0.0 dB true
+[239,172][263,159] TextView 0 dB true
+[306,139][354,195] TextView Lead vocals signal meter, Paused true
+[360,117][411,165] Button Mute Lead vocals true
+[371,132][400,150] TextView Mute true
+[360,168][411,216] Button Solo Lead vocals true
+[373,183][398,201] TextView Solo true
+[21,266][91,314] Button Options for Drums true
+[37,279][81,300] TextView Drums true
+[97,277][162,302] TextView -1.4 dB true
+[167,258][301,322] SeekBar Drums gain, -1.4 dB true
+[239,295][263,282] TextView 0 dB true
+[306,262][354,318] TextView Drums signal meter, Paused true
+[360,240][411,288] Button Mute Drums true
+[371,255][400,273] TextView Mute true
+[360,291][411,339] Button Solo Drums true
+[373,306][398,324] TextView Solo true
+[21,389][91,437] Button Options for Bass true
+[37,402][70,423] TextView Bass true
+[97,400][162,425] TextView -1.9 dB true
+[167,381][301,445] SeekBar Bass gain, -1.9 dB true
+[239,418][263,405] TextView 0 dB true
+[306,385][354,441] TextView Bass signal meter, Paused true
+[360,363][411,411] Button Mute Bass true
+[371,378][400,396] TextView Mute true
+[360,414][411,462] Button Solo Bass true
+[373,429][398,447] TextView Solo true
+[21,512][91,560] Button Options for Guitar true
+[37,525][77,546] TextView Guitar true
+[97,523][162,548] TextView -0.9 dB true
+[167,504][301,568] SeekBar Guitar gain, -0.9 dB true
+[239,541][263,528] TextView 0 dB true
+[306,508][354,564] TextView Guitar signal meter, Paused true
+[360,486][411,534] Button Mute Guitar true
+[371,501][400,519] TextView Mute true
+[360,537][411,585] Button Solo Guitar true
+[373,552][398,570] TextView Solo true
+[21,635][91,683] Button Options for Keys true
+[37,648][69,669] TextView Keys true
+[97,646][162,671] TextView -1.4 dB true
+[167,627][301,691] SeekBar Keys gain, -1.4 dB true
+[239,664][263,651] TextView 0 dB true
+[306,631][354,687] TextView Keys signal meter, Paused true
+[360,609][411,657] Button Mute Keys true
+[371,624][400,642] TextView Mute true
+[360,660][411,708] Button Solo Keys true
+[373,675][398,693] TextView Solo true
+[21,771][68,792] TextView Master true
+[97,769][162,794] TextView 0.0 dB true
+[167,750][358,814] SeekBar Master gain, 0.0 dB true
+[275,787][299,774] TextView 0 dB true
+[363,754][411,810] TextView Master signal meter, Paused true
+[17,838][117,886] Button Playhead, 00:15.237 true
+[23,848][111,875] TextView 00:15.237 true
+[161,838][209,886] Button Previous clip boundary true
+[209,838][257,886] Button Play true
+[257,838][305,886] Button Next clip boundary true
+[350,838][413,886] Button Loop arrangement true
+[379,853][407,871] TextView Loop true
+[24,902][141,960] View Arrange true
+[59,933][105,951] TextView Arrange true
+[157,902][275,960] View Samples true
+[190,933][240,951] TextView Samples true
+[291,902][408,960] View Mix true
+[339,933][360,951] TextView Mix true

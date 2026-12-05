@@ -1,0 +1,35 @@
+- status: Export ready
+- status: Saved
+- dialog:
+  - heading "Music" [level=1]
+  - button "Dismiss":
+    - img
+  - button "Rename track":
+    - img
+    - text: Rename track
+    - img
+  - text: Track color
+  - button "Violet"
+  - button "Teal"
+  - button "Pink"
+  - button "Blue"
+  - button "Green"
+  - button "Coral"
+  - img
+  - text: Mute
+  - switch "Mute"
+  - img
+  - text: Solo
+  - switch "Solo"
+  - button "Move track up":
+    - img
+    - text: Move track up
+    - img
+  - button "Move track down":
+    - img
+    - text: Move track down
+    - img
+  - button "Delete track":
+    - img
+    - text: Delete track
+    - img

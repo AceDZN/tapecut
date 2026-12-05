@@ -1,0 +1,110 @@
+- button "Projects":
+  - img
+  - text: Projects
+- button "Night bus, project menu":
+  - heading "Night bus" [level=1]
+- button "Undo" [disabled]:
+  - img
+- button "Redo" [disabled]:
+  - img
+- button "Export"
+- heading "Sources" [level=1]
+- button "Search sources":
+  - img
+- button "Open sampler for Station.wav":
+  - img
+  - text: Station.wav 00:12.000
+- button "Actions for Station.wav":
+  - img
+- button "Open sampler for Underpass.wav":
+  - img
+  - text: Underpass.wav 00:12.000
+- button "Actions for Underpass.wav":
+  - img
+- button "Open sampler for Door.wav":
+  - img
+  - text: Door.wav 00:03.000
+- button "Actions for Door.wav":
+  - img
+- button "Add audio":
+  - img
+  - text: Add audio
+- heading "Sampler" [level=1]
+- img
+- heading "Station.wav" [level=1]
+- text: Source 00:12.000
+- button "Sampler options":
+  - img
+- text: 0s 1s 2s 3s 4s 5s 6s 7s 8s 9s 10s 11s 12s
+- img
+- slider "Selection start":
+  - img
+- slider "Selection end":
+  - img
+- img
+- text: Start
+- button "Start, 00:03.000": 00:03.000
+- text: End
+- button "End, 00:06.000": 00:06.000
+- text: Duration 00:03.000
+- button "Preview":
+  - img
+  - text: Preview
+- button "Loop selection":
+  - img
+  - text: Loop selection
+- button "Add to arrangement"
+- heading "Arrange" [level=1]
+- button "Edit":
+  - img
+  - text: Edit
+- button "Arrange options":
+  - img
+- slider "Playhead": 0s 1s 2s 3s 4s 5s 6s 7s 8s 9s 10s 11s 12s
+- button "Track Voice" [pressed]: Voice
+- button "Track options for Voice":
+  - img
+- button "Track Music": Music
+- button "Track options for Music":
+  - img
+- button "Track FX": FX
+- button "Track options for FX":
+  - img
+- button "Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.wav" [pressed]:
+  - img
+  - text: Platform call
+- button "Move Platform call":
+  - img
+- slider "Trim clip start":
+  - img
+- slider "Trim clip end":
+  - img
+- button "Underpass, Music, starts 00:00.500, duration 00:11.500, Underpass.wav":
+  - img
+  - text: Underpass
+- button "Door, FX, starts 00:00.250, duration 00:03.000, Door.wav":
+  - img
+  - text: Door
+- button "Playhead, 00:06.059": 00:06.059
+- button "Previous clip boundary":
+  - img
+- button "Play":
+  - img
+- button "Next clip boundary":
+  - img
+- button "Set range":
+  - img
+  - text: Set range
+- button "Loop arrangement":
+  - img
+  - text: Loop
+- tablist:
+  - tab "Arrange" [selected]:
+    - img
+    - text: Arrange
+  - tab "Samples":
+    - img
+    - text: Samples
+  - tab "Mix":
+    - img
+    - text: Mix

@@ -1,0 +1,10 @@
+--------- beginning of main
+12-05 21:40:58.648  2748  2801 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-05 21:40:58.652  2748  2801 W AudioTrack: createTrack_l(1936876899): AUDIO_OUTPUT_FLAG_FAST denied by client, not shared buffer and transfer = TRANSFER_SYNC
+12-05 21:40:58.704  2748  2801 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-05 21:40:58.704  2748  2801 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-05 21:40:58.707  2748  2801 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-05 21:41:10.563  2748  2801 D AAudio  : AAudioStream_requestStop(s#1) called
+12-05 21:41:10.564  2748  2801 D AudioTrack: stop(12): called with 480000 frames delivered
+12-05 21:41:10.595  2748  2801 D AAudio  : AAudioStream_close(s#1) called ---------------
+12-05 21:41:10.674  2748  2801 D AAudio  : AAudioStream_close(s#1) returned 0 ---------

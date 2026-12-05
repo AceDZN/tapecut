@@ -1,0 +1,8 @@
+- status: Platform fixture.wav removed
+- dialog:
+  - heading "Export project bundle" [level=1]
+  - text: A project bundle includes your edits and the original media files. Save or share it to open the project on another device.
+  - img
+  - text: Utility test notes.tapecut 4 sources · 2.6 MB of original media
+  - button "Create project file"
+  - button "Cancel"
