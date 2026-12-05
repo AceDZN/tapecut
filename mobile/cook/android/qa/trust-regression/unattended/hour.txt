@@ -1,5 +1,5 @@
 Cold launch reached Projects
-ControlHour.mp3 picker tap to enabled Preview: 8604 ms
-Exact 59:50.000–60:00.000 preview returned to idle; observed UI interval 13456 ms
-Saved WAV through Android Files: TrustRegressionTail-1796499536029.wav
+ControlHour.mp3 picker tap to enabled Preview: 11785 ms
+Exact 59:50.000–60:00.000 preview returned to idle; observed UI interval 12758 ms
+Saved WAV through Android Files: TrustRegressionTail-1796499673424.wav
 MEASUREMENT COMPLETE

@@ -1,4 +1,4 @@
-PASS unattended one-hour MP3 replay on Android 10 ARM64
+PASS — two consecutive unattended one-hour MP3 replays on Android 10 ARM64
 
 29
 Android SDK built for arm64
@@ -9,6 +9,7 @@ Physical density: 160
 d710d4be777473a15d007f1aeff3e73860bd01d123082a222f958f1559946cdb  /tmp/tapecut-edit-check/ControlTen.wav
 bf4ec36b0f7384191ba57b86087275c78acf751afd580dc8fa867863e24fecff  /tmp/tapecut-edit-check/ControlHour.mp3
 
+First replay
 Cold launch reached Projects
 ControlHour.mp3 picker tap to enabled Preview: 8604 ms
 Exact 59:50.000–60:00.000 preview returned to idle; observed UI interval 13456 ms
@@ -16,9 +17,17 @@ Saved WAV through Android Files: TrustRegressionTail-1796499536029.wav
 MEASUREMENT COMPLETE
 
 
-12-05 21:38:53.838  2516  2574 D AudioTrack: stop(11): called with 480000 frames delivered
+Final replay
+Cold launch reached Projects
+ControlHour.mp3 picker tap to enabled Preview: 11785 ms
+Exact 59:50.000–60:00.000 preview returned to idle; observed UI interval 12758 ms
+Saved WAV through Android Files: TrustRegressionTail-1796499673424.wav
+MEASUREMENT COMPLETE
 
-93c93000966d7f16f0dd2b48d471826731f2e95d4c9ad768ac3080e74aab4b26  /tmp/tapecut-final-replay/run4/TrustRegressionTail.wav
+
+12-05 21:41:10.564  2748  2801 D AudioTrack: stop(12): called with 480000 frames delivered
+
+93c93000966d7f16f0dd2b48d471826731f2e95d4c9ad768ac3080e74aab4b26  /tmp/tapecut-final-replay/final/TrustRegressionTail.wav
 7.25s: 283 Hz amplitude 27502.1 LSB, 739 Hz amplitude 1.1 LSB
 8.25s: 739 Hz amplitude 27431.4 LSB, 283 Hz amplitude 0.8 LSB
 9.25s: 739 Hz amplitude 27472.1 LSB, 283 Hz amplitude 0.2 LSB
