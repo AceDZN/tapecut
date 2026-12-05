@@ -1,0 +1,70 @@
+[0,0][432,960] LinearLayout com.tapecut:id/action_bar_root true
+[0,0][432,960] FrameLayout android:id/content true
+[13,24][61,72] Button Projects true
+[63,24][230,72] Button Trust the Process, project menu true
+[63,33][230,62] View Trust the Process true
+[232,24][280,72] Button Undo true
+[282,24][330,72] Button Redo false
+[332,24][400,72] Button Export true
+[343,37][389,59] TextView Export true
+[13,72][419,91] TextView Saved on device true
+[86,101][417,149] SeekBar Playhead, 00:15.237 true
+[96,102][144,119] TextView 16s true
+[151,102][199,119] TextView 18s true
+[207,102][255,119] TextView 20s true
+[262,102][310,119] TextView 22s true
+[317,102][365,119] TextView 24s true
+[369,102][417,119] TextView 26s true
+[14,154][87,227] Button Track Lead vocals true
+[35,173][82,208] TextView Lead vocals true
+[14,228][87,301] Button Track Drums true
+[35,255][82,274] TextView Drums true
+[14,302][87,375] Button Track Bass true
+[35,329][82,348] TextView Bass true
+[14,376][87,449] Button Track Guitar true
+[35,403][82,422] TextView Guitar true
+[14,450][87,523] Button Track Keys true
+[35,477][82,496] TextView Keys true
+[87,159][342,221] Button Verse, Lead vocals, starts 00:08.000, duration 00:16.000, 0 Lead Vocals.mp3 true
+[88,160][342,180] TextView Verse true
+[101,159][184,221] Button 0 Lead Vocals, Lead vocals, starts 00:15.237, duration 00:03.000, 0 Lead Vocals.mp3 true
+[102,160][183,180] TextView 0 Lead Vocals true
+[136,159][184,181] Button Move 0 Lead Vocals true
+[101,181][142,221] SeekBar Trim clip start, 00:08.000 true
+[142,181][184,221] SeekBar Trim clip end, 00:11.000 true
+[87,233][342,295] Button Groove, Drums, starts 00:04.000, duration 00:20.000, 1 Drums.mp3 true
+[88,234][342,254] TextView Groove true
+[342,233][418,295] Button Build, Drums, starts 00:24.000, duration 00:08.000, 1 Drums.mp3 true
+[343,234][417,254] TextView Build true
+[87,307][418,369] Button Bassline, Bass, starts 00:04.000, duration 00:28.000, 2 Bass.mp3 true
+[88,308][417,328] TextView Bassline true
+[87,381][122,443] Button Guitar intro, Guitar, starts 00:00.000, duration 00:16.000, 3 Guitar.mp3 true
+[122,381][418,443] Button Rhythm, Guitar, starts 00:16.000, duration 00:16.000, 3 Guitar.mp3 true
+[123,382][418,402] TextView Rhythm true
+[87,455][342,517] Button Keys bed, Keys, starts 00:00.000, duration 00:24.000, 4 Keyboard.mp3 true
+[88,456][342,476] TextView Keys bed true
+[13,529][99,577] Button Track true
+[49,542][88,564] TextView Track true
+[13,590][419,612] View Overview true
+[13,618][419,702] SeekBar Arrangement overview, 00:15.237 true
+[13,758][110,817] Button Split false
+[49,791][74,809] TextView Split true
+[116,758][213,817] Button Duplicate true
+[138,791][191,809] TextView Duplicate true
+[219,758][316,817] Button Edit true
+[257,791][278,809] TextView Edit true
+[322,758][419,817] Button More true
+[356,791][385,809] TextView More true
+[17,838][117,886] Button Playhead, 00:15.237 true
+[23,848][111,875] TextView 00:15.237 true
+[161,838][209,886] Button Previous clip boundary true
+[209,838][257,886] Button Play true
+[257,838][305,886] Button Next clip boundary true
+[350,838][413,886] Button Loop arrangement true
+[379,853][407,871] TextView Loop true
+[24,902][141,960] View Arrange true
+[59,933][106,951] TextView Arrange true
+[157,902][275,960] View Samples true
+[190,933][240,951] TextView Samples true
+[291,902][408,960] View Mix true
+[339,933][360,951] TextView Mix true

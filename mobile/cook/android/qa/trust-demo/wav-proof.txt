@@ -1,0 +1,14 @@
+Saved artifact: Trust the Process.wav
+Bytes: 12288044
+SHA-256: ce5dcc59715b48da87db345ed2b4509fd21147fee955e3a23ee72785f83b1a4f
+PCM16 audio: 2 channels, 48000 Hz, 3072000 frames, 64.000 seconds
+00–08 s: peak 22597 LSB, RMS 2987.33 LSB
+08–16 s: peak 29204 LSB, RMS 4824.55 LSB
+16–24 s: peak 27398 LSB, RMS 4446.19 LSB
+24–32 s: peak 21651 LSB, RMS 4177.35 LSB
+32–40 s: peak 17668 LSB, RMS 2429.41 LSB
+40–48 s: peak 27075 LSB, RMS 5502.29 LSB
+48–56 s: peak 26288 LSB, RMS 4346.97 LSB
+56–64 s: peak 24231 LSB, RMS 2909.01 LSB
+Peak: -1.000 dBFS
+PASS: correct length and real signal in each 8-second interval

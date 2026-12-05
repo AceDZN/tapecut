@@ -1,0 +1,35 @@
+/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/cook/android/stills/trust-demo/01-projects.png
+[0,0][432,960] LinearLayout com.tapecut:id/action_bar_root true
+[0,0][432,960] FrameLayout android:id/content true
+[16,34][130,67] ViewGroup TapeCut true
+[55,34][130,67] TextView tapecut true
+[320,26][368,74] Button Import project true
+[368,26][416,74] Button Settings true
+[16,96][416,142] View Projects true
+[57,163][415,211] EditText Search projects true
+[16,228][416,256] View Continue editing true
+[17,273][365,353] Button Trust the Process, 64 s · 5 tracks true
+[29,285][353,317] TextView Trust the Process true
+[29,319][353,341] TextView 64 s · 5 tracks true
+[365,273][413,321] Button Actions for Trust the Process true
+[17,353][415,493] Button Continue editing Trust the Process true
+[16,510][416,538] View Recent projects true
+[17,555][365,625] Button Night bus, 12 s · 3 tracks · Edited 7:06 PM true
+[83,567][353,592] TextView Night bus true
+[83,594][353,613] TextView 12 s · 3 tracks · Edited 7:06 PM true
+[365,555][413,603] Button Actions for Night bus true
+[17,635][365,726] Button New project · 12/5/2026, 7:03:42 PM, 6.1 s · 1 track · Edited 7:04 PM true
+[83,647][353,693] TextView New project · 12/5/2026, 7:03:42 PM true
+[83,695][353,714] TextView 6.1 s · 1 track · Edited 7:04 PM true
+[365,635][413,683] Button Actions for New project · 12/5/2026, 7:03:42 PM true
+[17,736][365,827] Button New project · 12/5/2026, 7:01:24 PM, 10 s · 1 track · Edited 7:02 PM true
+[83,748][353,794] TextView New project · 12/5/2026, 7:01:24 PM true
+[83,796][353,815] TextView 10 s · 1 track · Edited 7:02 PM true
+[365,736][413,784] Button Actions for New project · 12/5/2026, 7:01:24 PM true
+[17,837][365,928] Button New project · 12/5/2026, 6:59:30 PM, 2.7 s · 1 track · Edited 7:01 PM true
+[83,849][353,895] TextView New project · 12/5/2026, 6:59:30 PM true
+[83,897][353,916] TextView 2.7 s · 1 track · Edited 7:01 PM true
+[365,837][413,885] Button Actions for New project · 12/5/2026, 6:59:30 PM true
+[17,938][365,960] Button New project · 12/5/2026, 6:56:33 PM, 0 s · 1 track · Edited 6:56 PM true
+[83,950][353,960] TextView New project · 12/5/2026, 6:56:33 PM true
+[365,938][413,960] Button Actions for New project · 12/5/2026, 6:56:33 PM true

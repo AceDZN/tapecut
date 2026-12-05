@@ -1,0 +1,3 @@
+PASS audio fixtures: indexed MP3
+One-hour seekable MP3 CBR: original 43200828 B, decoded disk cache 0 B, import 1048 ms, head→tail→head and exact 24000-frame tone export 24 ms, native late-range playback passed. First measured waveform 111 ms, full exact source overview 8574 ms.
+One-hour seekable MP3 VBR: original 14400885 B, decoded disk cache 0 B, import 140 ms, head→tail→head and exact 24000-frame tone export 18 ms, native late-range playback passed. First measured waveform 52 ms, full exact source overview 5666 ms.

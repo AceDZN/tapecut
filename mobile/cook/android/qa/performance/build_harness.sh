@@ -10,7 +10,7 @@ android_jar="$sdk/platforms/android-36/android.jar"
 
 mkdir -p "$build_dir/classes" "$build_dir/dex"
 build_dir="$(cd "$build_dir" && pwd)"
-"$JAVA_HOME/bin/javac" -source 8 -target 8 -classpath "$android_jar" \
+"$JAVA_HOME/bin/javac" -encoding UTF-8 -source 8 -target 8 -classpath "$android_jar" \
   -d "$build_dir/classes" "$source_dir/Measure.java"
 "$tools/d8" --lib "$android_jar" --min-api 29 --output "$build_dir/dex" \
   "$build_dir/classes/com/tapecut/measure/"*.class

@@ -1,0 +1,31 @@
+[0,0][432,960] LinearLayout com.tapecut:id/action_bar_root true
+[0,0][432,960] FrameLayout android:id/content true
+[4,24][112,72] Button Sampler true
+[40,37][101,59] TextView Sampler true
+[63,73][363,101] View 0 Lead Vocals.mp3 true
+[63,101][363,120] TextView Source 01:04.000 true
+[371,72][419,120] Button Sampler options true
+[74,138][122,155] TextView 5s true
+[201,138][249,155] TextView 10s true
+[328,138][376,155] TextView 15s true
+[152,182][200,424] SeekBar Selection start, 00:08.000 true
+[228,182][276,424] SeekBar Selection end, 00:11.000 true
+[13,431][419,479] SeekBar Seek in source overview, 00:09.616 true
+[13,485][212,533] Button Zoom to selection true
+[74,500][176,518] TextView Zoom to selection true
+[220,485][419,533] Button Fit source true
+[304,500][360,518] TextView Fit source true
+[13,550][143,569] TextView Start true
+[151,550][281,569] TextView End true
+[289,550][419,569] TextView Duration true
+[13,574][143,622] Button Start, 00:08.000 true
+[41,587][114,609] TextView 00:08.000 true
+[151,574][281,622] Button End, 00:11.000 true
+[179,587][252,609] TextView 00:11.000 true
+[317,587][390,609] TextView 00:03.000 true
+[13,639][212,687] Button Preview true
+[97,652][153,674] TextView Preview true
+[220,639][419,687] Button Loop selection true
+[279,652][384,674] TextView Loop selection true
+[13,900][419,948] Button Add to arrangement true
+[144,913][288,935] TextView Add to arrangement true

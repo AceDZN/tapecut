@@ -1,0 +1,6 @@
+12-05 19:44:27.324  1763  2445 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-05 19:44:27.332  1763  2445 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-05 19:44:41.682  1763  2445 D AAudio  : AAudioStream_requestStop(s#1) called
+12-05 19:45:01.629  1763  2445 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+12-05 19:45:01.630  1763  2445 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+12-05 19:45:05.270  1763  2445 D AAudio  : AAudioStream_requestStop(s#2) called

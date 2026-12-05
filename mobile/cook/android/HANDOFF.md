@@ -2,6 +2,16 @@
 
 The offline APK contains the bundled React Native application and runs without Metro. Android uses `TapeCut` as its registered component and `TapeCutNative.execute` as its native boundary. Sources, clips and transport positions use signed integer frames on a 48,000 Hz clock, with exclusive range ends. Android and Apple use the same C++ mixer, WAV renderer and portable project format.
 
+## Android 0.1.2 · Trust the Process
+
+Try a demo opens a 64-second project with five original MP3s, five editable tracks and fifteen clips. The offline universal APK is `mobile/cook/android/artifacts/TapeCut-0.1.2-offline-universal-83e78fd04a2a.apk` in the verification checkout. Its SHA-256 is `83e78fd04a2ab06895c6ed5b42d00ae38d0ceaa4b0da7922e21e8f238869ccdb`. Production inputs match `5ab7e830a50d344ab2941cd108be46922ad6421f`. [Package identity and reproduction](qa/trust-build/README.md)
+
+The Android Downloads provider saved all 3,072,000 stereo frames. Against the independent reference mix of the five checked-in stems, correlation was 0.9999999925 and relative RMS error was 0.00012268. [Measured output](qa/trust-build/wav-reference.json)
+
+The six raw phone captures are Projects, Arrange, Sampler, the selected clip after placement, Mix and rendered Export ready. The main Sampler shows Verse at 8–24 s. The placed vocal clip is selected at 6–9 s on the timeline. The 8–11 s source range and the pre-confirmation sheet are supplemental. The Android 10 emulator restored the paused 15.237 s playhead after process death. A 3.000 s vocal slice could be placed and removed with one Undo. [Current phone gallery](stills/trust-demo/README.md) · [Demo tests](qa/trust-demo/README.md)
+
+On the same APK, the short-file touchscreen regression passed four trim directions, Undo and pause/resume. The one-hour MP3 previewed and exported its last ten seconds with the expected tone change at frame 384,000. Native tests passed for seekable one-hour CBR and VBR files, demo import, SQLite recovery, waveform tiles and relinking. [Control regression](qa/trust-regression/README.md) · [Native results](qa/trust-build/native-demo.txt)
+
 ## Android 0.1.1 control and waveform update
 
 The verification checkout retains the universal APK at `mobile/cook/android/artifacts/TapeCut-0.1.1-offline-universal-317f67e4388f.apk`. Use the Gradle command below to build it in another checkout. Its SHA-256 is `317f67e4388f7fb87d211f3fd83ac61333f85f717bc1db011b3e882bb80a5527`. Version code 2 uses the same local signing certificate as version code 1. Installing the update over the previous build preserved the test projects. The ARM64 test APK and the universal APK contain identical Java/Kotlin bytecode, Hermes bundle and ARM64 libraries. [Build audit](qa/control-fixes/universal-build.txt)
@@ -12,7 +22,7 @@ On an Android 10 ARM64 phone emulator, a generated one-hour stereo VBR MP3 opene
 
 On the installed universal build, touchscreen drags shortened and lengthened a placed clip from both ends, Undo restored its previous length, and the paused playhead held before resuming. Two additional one-hour CBR/VBR fixtures passed native playback, far-seek render and waveform checks. The broader API 29 test found a separate AAC-in-MP4 duration discrepancy of 610 frames on a 0.8 s fixture. [Touch results](qa/control-fixes/final-editing.txt) · [MP3 results](qa/control-fixes/hour-native.txt) · [AAC observation](qa/control-fixes/api29-aac-probe.txt)
 
-The current gallery shows Projects, populated Arrange, a three-second Sampler selection, Mix and Export from the installed 0.1.1 universal APK. [Five Night bus screens](stills/0.1.1/README.md)
+The 0.1.1 gallery shows Projects, populated Arrange, a three-second Sampler selection, Mix and Export from the installed 0.1.1 universal APK. [Five Night bus screens](stills/0.1.1/README.md)
 
 The Android 0.1.1 implementation is commit `0e0e891` on `fix/android-audio-editing`. Its base is the iPhone gallery revision `d0f2f9b` on `feat/native-apps`. The APK digest above identifies the tested Android binary.
 

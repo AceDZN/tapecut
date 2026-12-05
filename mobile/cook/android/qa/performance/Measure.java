@@ -22,7 +22,7 @@ import java.util.Set;
 public final class Measure extends Instrumentation {
     private static final String APP = "com.tapecut";
     private static final String MAIN = APP + "/.MainActivity";
-    private static final String DEMO = "Continue editing Night bus";
+    private static final String DEMO = "Continue editing Trust the Process";
     private static final long UI_TIMEOUT = 20000;
     private UiAutomation ui;
     private int user;
@@ -170,11 +170,11 @@ public final class Measure extends Instrumentation {
         }
         findCreationButtons();
         tap(button("Try a demo"));
-        label("Platform call");
+        label("Verse");
         label("Saved on device");
         tap(button("Projects"));
         button(DEMO);
-        emit("FIXTURE " + generated + " generated empty projects + populated Night bus (3 source files, 3 tracks, 3 clips)");
+        emit("FIXTURE " + generated + " generated empty projects + populated Trust the Process (5 source files, 5 tracks, 15 clips)");
     }
 
     private void inventory() throws Exception {
@@ -240,13 +240,13 @@ public final class Measure extends Instrumentation {
             long begin = SystemClock.uptimeMillis();
             startTarget();
             button(DEMO);
-            AccessibilityNodeInfo title = label("Night bus");
+            AccessibilityNodeInfo title = label("Trust the Process");
             long projectsNodes = SystemClock.uptimeMillis() - begin;
             long projectsFrame = confirmFrame(title, begin);
             AccessibilityNodeInfo opener = button(DEMO);
             begin = SystemClock.uptimeMillis();
             tap(opener);
-            AccessibilityNodeInfo clip = label("Platform call");
+            AccessibilityNodeInfo clip = label("Verse");
             button("Play");
             long editorNodes = SystemClock.uptimeMillis() - begin;
             long editorFrame = confirmFrame(clip, begin);
@@ -359,19 +359,19 @@ public final class Measure extends Instrumentation {
         startTarget();
         AccessibilityNodeInfo active = await(
             node -> equal(node.getContentDescription(), DEMO)
-                || equal(node.getContentDescription(), "Track Voice"),
-            "Night bus in Projects or in Arrange");
+                || equal(node.getContentDescription(), "Track Lead vocals"),
+            "Trust the Process in Projects or in Arrange");
         if (equal(active.getContentDescription(), DEMO)) tap(active);
-        Rect voice = bounds(label("Track Voice"));
-        Rect effects = bounds(label("Track FX"));
+        Rect vocals = bounds(label("Track Lead vocals"));
+        Rect bass = bounds(label("Track Bass"));
         Rect export = bounds(button("Export"));
         Bitmap screen = ui.takeScreenshot();
         int width = screen.getWidth();
         screen.recycle();
-        float left = voice.right + 20;
+        float left = vocals.right + 20;
         float right = width - 35;
         float center = (left + right) / 2f;
-        float y = effects.centerY();
+        float y = bass.centerY();
         float far = (right - left) * 0.38f;
         float near = far * 0.46f;
         emit("TIMELINE " + width + " " + left + " " + right + " y=" + y + " marker=" + export.top);

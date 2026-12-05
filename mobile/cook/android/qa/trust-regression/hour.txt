@@ -1,0 +1,8 @@
+ControlHour.mp3 picker tap to enabled Preview: 3768 ms
+Exact 59:50.000–60:00.000 preview played to completion in 13025 ms
+java.lang.IllegalStateException: Timed out waiting for Saved
+	at com.tapecut.measure.Measure.await(Measure.java:110)
+	at com.tapecut.measure.Measure.label(Measure.java:114)
+	at com.tapecut.measure.Measure.checkHour(Measure.java:465)
+	at com.tapecut.measure.Measure.onStart(Measure.java:52)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)

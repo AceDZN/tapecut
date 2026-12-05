@@ -1,0 +1,12 @@
+[0,0][432,960] FrameLayout android:id/content true
+[18,535][414,569] View Export project bundle true
+[18,583][414,643] TextView A project bundle includes your edits and the original media files. Save or share it to open the project on another device. true
+[69,664][401,686] TextView Trust the Process.tapecut true
+[69,688][401,707] TextView 5 sources · 6.4 MB true
+[18,728][414,750] TextView Saved true
+[18,762][414,810] Button Share true
+[208,775][250,797] TextView Share true
+[18,822][414,870] Button Save file true
+[198,835][260,857] TextView Save file true
+[18,882][414,930] Button Done true
+[197,895][234,917] TextView Done true

@@ -1,0 +1,7 @@
+java.lang.IllegalStateException: Timed out waiting for Projects
+	at com.tapecut.measure.Measure.await(Measure.java:110)
+	at com.tapecut.measure.Measure.label(Measure.java:114)
+	at com.tapecut.measure.Measure.picker(Measure.java:403)
+	at com.tapecut.measure.Measure.checkHour(Measure.java:440)
+	at com.tapecut.measure.Measure.onStart(Measure.java:52)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)

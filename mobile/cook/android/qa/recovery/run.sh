@@ -36,6 +36,14 @@ elif [[ -n "${TAPECUT_PLAYBACK_SECONDS:-}" || "${TAPECUT_CODECS:-}" == true ]]; 
     cp "$scratch/fixtures/Standard study.tapecut" "$scratch/assets/standard.tapecut"
     cp "$scratch/fixtures/Impulse.mp3" "$scratch/assets/impulse.mp3"
     asset_args=(-A "$scratch/assets")
+else
+    mkdir "$scratch/assets"
+    python3 - "$here/../../../../../packages/audio-fixtures/generate.py" "$scratch/assets/waveform.wav" <<'FIXTURE'
+import runpy, sys
+from pathlib import Path
+runpy.run_path(sys.argv[1])["write_wav"](Path(sys.argv[2]), 48000, 1, 12)
+FIXTURE
+    asset_args=(-A "$scratch/assets")
 fi
 javac -encoding UTF-8 --release 11 -cp "$android_jar" -d "$scratch/classes" \
     "$here/src/com/tapecut/recoveryprobe/RecoveryProbe.java"
@@ -60,6 +68,14 @@ run_phase() {
 }
 
 run_phase prepare
+if [[ "${TAPECUT_PROBE_MODE:-all}" == demo ]]; then
+    run_phase demo
+    run_phase storage
+    run_phase waveform
+    run_phase relink
+    run_phase cleanup
+    exit 0
+fi
 if [[ "${TAPECUT_AUDIO_REVIEW:-}" == true ]]; then
     run_phase audio-review
     run_phase cleanup

@@ -55,6 +55,7 @@ public final class RecoveryProbe extends Instrumentation {
                 case "reclaim-held": reclaimHeld(); break;
                 case "reclaim-corrupt": reclaimCorrupt(); break;
                 case "reclaim-finish": reclaimFinish(); break;
+                case "demo": demo(); break;
                 case "waveform": waveform(); break;
                 case "playback": playback(); break;
                 case "stress": stress(); break;
@@ -111,7 +112,9 @@ public final class RecoveryProbe extends Instrumentation {
 
     private void storage() throws Exception {
         isolated.deleteDatabase("tapecut-editor.db");
-        final String body = "long snapshot 🚉".repeat(200000);
+        StringBuilder snapshot = new StringBuilder();
+        for (int i = 0; i < 200000; i++) snapshot.append("long snapshot 🚉");
+        String body = snapshot.toString();
         JSONObject first = new JSONObject().put("version", 1).put("projects", new JSONArray()).put("marker", body);
         JSONObject second = new JSONObject().put("version", 1).put("projects", new JSONArray()).put("marker", "latest");
         JSONObject third = new JSONObject().put("version", 1).put("projects", new JSONArray()).put("marker", "post-recovery");
@@ -607,15 +610,42 @@ public final class RecoveryProbe extends Instrumentation {
         }
     }
 
+    private void demo() throws Exception {
+        String[] expected = {"0 Lead Vocals.mp3", "1 Drums.mp3", "2 Bass.mp3", "3 Guitar.mp3", "4 Keyboard.mp3"};
+        JSONArray sources = new JSONArray(call("demo", new JSONObject()));
+        check(sources.length() == expected.length, "Incorrect number of demo stems");
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (int i = 0; i < expected.length; i++) {
+            JSONObject source = sources.getJSONObject(i);
+            String id = source.getString("id");
+            check(ids.add(id), "Duplicate demo source ID");
+            File original = new File(isolated.getFilesDir(), "originals/" + id + "/original");
+            check(expected[i].equals(source.getString("name")) && source.getLong("frames") == 64L * 48000
+                && source.getInt("originalSampleRate") == 48000 && source.getInt("channels") == 2
+                && "mp3-seek".equals(source.getString("previewAccess")), "Unexpected demo metadata: " + source);
+            String sha = digest(original);
+            check(original.length() == source.getLong("bytes") && sha.equals(source.getString("sha256")),
+                "Stored demo bytes disagree with import receipt for " + expected[i]);
+            print(expected[i] + " frames=" + source.getLong("frames") + " bytes=" + original.length() + " sha256=" + sha);
+        }
+    }
+
     private void waveform() throws Exception {
-        JSONObject source = new JSONArray(call("demo", new JSONObject())).getJSONObject(0);
+        Method property = module.getClass().getDeclaredMethod("getStorage");
+        property.setAccessible(true);
+        Object storage = property.invoke(module);
+        JSONObject source;
+        try (InputStream input = getContext().getAssets().open("waveform.wav")) {
+            source = (JSONObject) storage.getClass().getMethod("store", InputStream.class, String.class, String.class)
+                .invoke(storage, input, "Waveform fixture.wav", "audio/wav");
+        }
         String id = source.getString("id");
         File original = new File(isolated.getFilesDir(), "originals/" + id + "/original");
         JSONObject caps = new JSONObject(call("capabilities", new JSONObject()));
         check(caps.getBoolean("waveformTiles"), "Missing waveform capability");
         byte[] bytes = Files.readAllBytes(original.toPath());
         java.nio.ByteBuffer pcm = java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN);
-        check(pcm.getShort(22) == 1 && pcm.getInt(24) == 48000, "Expected the 48 kHz mono demo fixture");
+        check(pcm.getShort(22) == 1 && pcm.getInt(24) == 48000, "Expected the 48 kHz mono waveform fixture");
         int frames = (bytes.length - 44) / 2;
         for (int index : new int[]{0, 4}) {
             int bucket = 1024, from = index * bucket * 128, end = Math.min(from + bucket * 128, frames);

@@ -1,5 +1,8 @@
 # Android APK performance observations
 
+The current startup harness seeds Trust the Process through Try a demo. It opens five tracks, fifteen clips and five bundled MP3s. The historical results below retain the identity and size of the Night bus fixture used for those measurements.
+
+
 The UI responsiveness and earlier audio stress measurements used universal APK SHA-256 `2e0d83720a9a903b2ecd9e08ca026154b267a74c8b54466ce34073966b3f6cd2`, verified against the installed base APK. Measurements ran on an ARM64 Android API 36 emulator with 16 KiB pages and a 60 Hz, 1,080 × 2,400 display.
 
 ## Projects and Arrange

@@ -43,7 +43,7 @@ def main():
     if samples:
         for label, column in zip(
             ("Cold launch to Projects nodes", "Cold launch to captured Projects frame",
-             "Open Night bus to arrangement nodes", "Open Night bus to captured arrangement frame"),
+             "Open demo to arrangement nodes", "Open demo to captured arrangement frame"),
             zip(*samples),
         ):
             print(f"{label}: {summary(column)}")
