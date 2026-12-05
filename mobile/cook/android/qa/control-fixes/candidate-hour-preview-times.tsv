@@ -1,0 +1,20 @@
+tap_command_return_s	0.130
+frame	capture_started_after_tap_s	capture_finished_after_tap_s
+frame-000.png	0.000	0.076
+frame-001.png	0.219	0.295
+frame-002.png	0.440	0.529
+frame-003.png	0.674	0.758
+frame-004.png	0.904	1.039
+frame-005.png	1.180	1.254
+frame-006.png	1.398	1.472
+frame-007.png	1.616	1.704
+frame-008.png	1.849	1.934
+frame-009.png	2.078	2.155
+frame-010.png	2.300	2.370
+frame-011.png	2.515	2.590
+frame-012.png	2.735	2.806
+frame-013.png	2.951	3.023
+frame-014.png	3.195	3.325
+frame-015.png	3.470	3.542
+frame-016.png	3.688	3.763
+frame-017.png	3.908	3.983

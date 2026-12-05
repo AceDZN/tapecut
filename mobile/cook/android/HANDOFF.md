@@ -2,7 +2,21 @@
 
 The offline APK contains the bundled React Native application and runs without Metro. Android uses `TapeCut` as its registered component and `TapeCutNative.execute` as its native boundary. Sources, clips and transport positions use signed integer frames on a 48,000 Hz clock, with exclusive range ends. Android and Apple use the same C++ mixer, WAV renderer and portable project format.
 
-## Local builds
+## Android 0.1.1 control and waveform update
+
+The verification checkout retains the universal APK at `mobile/cook/android/artifacts/TapeCut-0.1.1-offline-universal-317f67e4388f.apk`. Use the Gradle command below to build it in another checkout. Its SHA-256 is `317f67e4388f7fb87d211f3fd83ac61333f85f717bc1db011b3e882bb80a5527`. Version code 2 uses the same local signing certificate as version code 1. Installing the update over the previous build preserved the test projects. The ARM64 test APK and the universal APK contain identical Java/Kotlin bytecode, Hermes bundle and ARM64 libraries. [Build audit](qa/control-fixes/universal-build.txt)
+
+Tap a clip in Arrange and drag either side grip inward to shorten it or outward to restore source audio. Sampler opens long recordings around the selection. Tap the full-file overview to move to another part of the recording, then use **Select visible range** to cut there. Indexed MP3 playback and export can seek directly to distant audio while the full waveform fills in. Pause preserves the current playback position.
+
+On an Android 10 ARM64 phone emulator, a generated one-hour stereo VBR MP3 opened through the system file picker with real waveform data visible within 0.88 s of the selection tap. The editor previewed the final two seconds, then placed the final ten seconds into a project. The playhead paused at 0.708 s, held, and resumed. The WAV saved through Android Downloads had exactly 480,000 stereo frames and contained the expected change from 283 Hz to 739 Hz eight seconds into the export. This timing comes from one local emulator import of a 14.3 MB fixture. Physical-phone timing is unmeasured. [Test evidence](qa/control-fixes/README.md)
+
+On the installed universal build, touchscreen drags shortened and lengthened a placed clip from both ends, Undo restored its previous length, and the paused playhead held before resuming. Two additional one-hour CBR/VBR fixtures passed native playback, far-seek render and waveform checks. The broader API 29 test found a separate AAC-in-MP4 duration discrepancy of 610 frames on a 0.8 s fixture. [Touch results](qa/control-fixes/final-editing.txt) · [MP3 results](qa/control-fixes/hour-native.txt) · [AAC observation](qa/control-fixes/api29-aac-probe.txt)
+
+The current gallery shows Projects, populated Arrange, a three-second Sampler selection, Mix and Export from the installed 0.1.1 universal APK. [Five Night bus screens](stills/0.1.1/README.md)
+
+The Android 0.1.1 implementation is commit `0e0e891` on `fix/android-audio-editing`. Its base is the iPhone gallery revision `d0f2f9b` on `feat/native-apps`. The APK digest above identifies the tested Android binary.
+
+## Original 0.1.0 builds
 
 | Artifact | Identity |
 | --- | --- |
@@ -17,7 +31,9 @@ From `mobile/`, run `npm ci`. From `mobile/android/`, set `ANDROID_HOME` to an S
 
 Open [Night bus.tapecut](qa/audition/outputs/Night%20bus.tapecut) using Import project to load the same 12-second, three-track arrangement shown below. The archive contains three original source WAVs and three clips. Each import creates an independent project. To reproduce the sampler capture, open Station.wav and enter Start 00:03.000 and End 00:06.000. The portable format carries arrangement edits. The current sampler selection and playhead belong to the local editor session. The normalized WAV saved by Android matched the production Apple host render byte for byte across all 576,000 stereo frames. [Parity receipt](qa/audition/outputs/night-bus-wav-parity.txt) [Listen to the Android MP3 export](qa/audition/outputs/Night%20bus.mp3)
 
-## Visual comparison
+## Original 0.1.0 visual comparison
+
+All five gallery captures below came from APK `798fe773ec0b` on Android 17/API 37. The separate [editing-control verification](qa/control-fixes/) covers the 0.1.1 update.
 
 [Five-screen overview](compare/final/overview.jpg) · [Full-resolution PNGs, profile and hashes](stills/final/README.md)
 

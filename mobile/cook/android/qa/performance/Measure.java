@@ -43,6 +43,7 @@ public final class Measure extends Instrumentation {
         Bundle result = new Bundle();
         try {
             ui = getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
+            if (mode.equals("editing")) checkEditing();
             if (mode.equals("setup") || mode.equals("all")) seed();
             if (mode.equals("inventory") || mode.equals("all")) inventory();
             if (mode.equals("sample") || mode.equals("all")) measureStartup();
@@ -269,6 +270,89 @@ public final class Measure extends Instrumentation {
             }
         }
         return String.join(",", ticks);
+    }
+
+    private static String description(AccessibilityNodeInfo n) {
+        CharSequence value = n.getContentDescription();
+        return value == null ? "" : value.toString();
+    }
+
+    private int timeMs(String value, String prefix) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+            java.util.regex.Pattern.quote(prefix) + "(\\d+):(\\d+)\\.(\\d{3})").matcher(value);
+        if (!m.find()) return -1;
+        return Integer.parseInt(m.group(1)) * 60000 + Integer.parseInt(m.group(2)) * 1000 + Integer.parseInt(m.group(3));
+    }
+
+    private int expectTime(String marker, int min, int max) {
+        AccessibilityNodeInfo n = await(node -> {
+            int t = timeMs(description(node), marker);
+            return t >= min && t <= max;
+        }, marker + " between " + min + " and " + max + " ms");
+        return timeMs(description(n), marker);
+    }
+
+    // Fabric can expose a provisional move to accessibility one frame before
+    // the release coordinate commits. Compare the settled endpoints.
+    private int settledTime(String marker, int min, int max) {
+        long until = SystemClock.uptimeMillis() + UI_TIMEOUT;
+        int value = expectTime(marker, min, max);
+        while (SystemClock.uptimeMillis() < until) {
+            SystemClock.sleep(250);
+            int next = expectTime(marker, min, max);
+            if (next == value) return next;
+            value = next;
+        }
+        throw new IllegalStateException("Unsettled time for " + marker);
+    }
+
+    private void dragHandle(String prefix, float distance) {
+        Rect r = bounds(await(n -> description(n).startsWith(prefix), prefix));
+        drag(r.centerX(), r.centerY(), distance);
+    }
+
+    /** Start in a newly imported 10-second sampler, with both edges at the source limits. */
+    private void checkEditing() {
+        float width = getTargetContext().getResources().getDisplayMetrics().widthPixels;
+        expectTime("Start, ", 0, 0);
+        expectTime("End, ", 10000, 10000);
+        dragHandle("Selection start", width * .13f);
+        int start = settledTime("Start, ", 400, 4500);
+        dragHandle("Selection end", -width * .16f);
+        int end = settledTime("End, ", 5000, 9500);
+        emit("Sampler side drags selected " + start + ".." + end + " ms");
+        tap(button("Add to arrangement"));
+        tap(button("Add clip"));
+        int before = settledTime("duration ", end - start - 2, end - start + 2);
+        dragHandle("Trim clip end", -width * .13f);
+        int shorter = settledTime("duration ", 100, before - 150);
+        dragHandle("Trim clip end", width * .08f);
+        int longer = settledTime("duration ", shorter + 100, 10000);
+        dragHandle("Trim clip start", width * .07f);
+        int head = settledTime("duration ", 20, longer - 100);
+        dragHandle("Trim clip start", -width * .05f);
+        int restored = settledTime("duration ", head + 100, 10000);
+        emit("Clip durations after placement, end-in, end-out, start-in, start-out (ms): " +
+            before + ", " + shorter + ", " + longer + ", " + head + ", " + restored);
+        AccessibilityNodeInfo undo = await(n -> n.isClickable() && description(n).startsWith("Undo"), "Undo");
+        tap(undo);
+        expectTime("duration ", head - 1, head + 1);
+        emit("One Undo restored the duration before the last edge drag");
+        tap(button("Play"));
+        button("Pause");
+        expectTime("Playhead, ", 550, 5500);
+        tap(button("Pause"));
+        button("Play");
+        SystemClock.sleep(350);
+        int paused = expectTime("Playhead, ", 250, 6500);
+        SystemClock.sleep(400);
+        expectTime("Playhead, ", paused, paused);
+        tap(button("Play"));
+        button("Pause");
+        expectTime("Playhead, ", paused + 200, paused + 2200);
+        tap(button("Pause"));
+        button("Play");
+        emit("Play/Pause held at " + paused + " ms and resumed beyond that position");
     }
 
     private void measureGestures() throws Exception {

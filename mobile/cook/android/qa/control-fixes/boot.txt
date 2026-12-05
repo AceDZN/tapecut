@@ -1,0 +1,6 @@
+API 36, 16 KiB emulator only.
+The original emulator start did not reach ActivityManager or shared storage.
+Guest logcat recorded system_server Watchdog killing its main handler after 156 s in AssetManager during ActivityManager bootstrap.
+Restarted the same AVD with the prior swiftshader_indirect configuration. Original profile and user data were preserved.
+The restart spent 117.368 s preloading Zygote classes, then reached ActivityManager and WindowManager but stalled while vold was still mounting the user.
+Host was heavily contended (roughly 51 GiB swap occupied), so boot delay precedes application startup and is out of scope for app timings.
