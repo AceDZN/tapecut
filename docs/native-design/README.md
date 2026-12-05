@@ -24,7 +24,9 @@
 
 ## Example data for comparisons
 
-Night bus is a populated 12-second demo composition with three labeled tracks. Station.m4a and Underpass.wav are 12-second sources. Door.wav is three seconds. The source selection runs from 3 to 6 seconds and lasts three seconds. R01 shows an existing arrangement beside the source editor. R04 and R22 show the placement mechanics in an independent edit. In the First cut fixture, inserting at 6 seconds produces a clip from 6 to 9 seconds. Moving it to 9 seconds yields 9–12 seconds with the original source interval preserved. Filenames are design fixtures. Use redistributable original audio or generate deterministic test tones for builds.
+The approved boards use Night bus, a 12-second design fixture with three labeled tracks. Station.m4a and Underpass.wav are 12-second sources. Door.wav is three seconds. The source selection runs from 3 to 6 seconds and lasts three seconds. R01 shows an existing arrangement beside the source editor. R04 and R22 show the placement mechanics in an independent edit. In the First cut fixture, inserting at 6 seconds produces a clip from 6 to 9 seconds. Moving it to 9 seconds yields 9–12 seconds with the original source interval preserved.
+
+In the shipping editor, **Try a demo** opens **Trust the Process**. Its five offline stems use the same [64-second arrangement](../../packages/demo/trust-the-process.json) as the web editor. The first selected clip is the vocal Verse from 8 to 24 seconds. The playhead starts at zero so playback includes the guitar and keys intro.
 
 ## Platform delivery
 
