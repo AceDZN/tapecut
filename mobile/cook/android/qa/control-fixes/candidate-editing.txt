@@ -1,0 +1,7 @@
+Sampler side drags selected 1314..8298 ms
+java.lang.IllegalStateException: Timed out waiting for duration  between 6982 and 6986 ms
+	at com.tapecut.measure.Measure.await(Measure.java:104)
+	at com.tapecut.measure.Measure.expectTime(Measure.java:288)
+	at com.tapecut.measure.Measure.checkEditing(Measure.java:312)
+	at com.tapecut.measure.Measure.onStart(Measure.java:46)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)

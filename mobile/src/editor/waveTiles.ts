@@ -22,13 +22,13 @@ export type WaveDetail = {
 };
 
 function tileLevel(total: number, overviewBins: number, span: number, width: number) {
-  if (total < 1 || span < 1 || span >= total) return 0;
+  if (total < 1 || span < 1 || span > total || (span === total && overviewBins > 0)) return 0;
   // During import, let narrow edits load detail while the background worker
   // owns the broad overview scan.
   if (overviewBins === 0 && span > 20 * RATE) return 0;
   const displayBins = Math.min(384, Math.max(96, width));
   const bucket = Math.max(16, 2 ** Math.ceil(Math.log2(span / displayBins)));
-  return bucket <= maxBucket && bucket < total / Math.max(1, overviewBins) ? bucket : 0;
+  return bucket <= maxBucket && (overviewBins === 0 || bucket < total / overviewBins) ? bucket : 0;
 }
 
 function validTile(

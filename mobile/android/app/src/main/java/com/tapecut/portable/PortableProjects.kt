@@ -108,7 +108,8 @@ class PortableProjects(private val storage: TapeCutStorage, private val staging:
                         require(hash(digest).equals(asset.getString("sha256"), true)) { "Original checksum mismatch." }
                         val id = UUID.randomUUID().toString()
                         val local = original.inputStream().use { stream ->
-                            storage.store(stream, source.getString("name"), asset.getString("mimeType"), id, source.getInt("streamIndex"))
+                            storage.store(stream, source.getString("name"), asset.getString("mimeType"), id,
+                                source.getInt("streamIndex"), expectedFrames = source.getLong("durationFrames"))
                         }
                         imported.add(id)
                         require(local.getLong("frames") == source.getLong("durationFrames") &&

@@ -1,0 +1,7 @@
+bf4ec36b0f7384191ba57b86087275c78acf751afd580dc8fa867863e24fecff  /tmp/tapecut-edit-check/ControlHour.mp3
+ee65b220ed35103b2b037f941a5036f0d5b479f495c31be66bcd4526918c1483  /tmp/tapecut-edit-check/ControlHour-tail-android.wav
+7.25s: 283 Hz amplitude 27502.1 LSB, 739 Hz amplitude 1.1 LSB
+8.25s: 739 Hz amplitude 27431.4 LSB, 283 Hz amplitude 0.8 LSB
+9.25s: 739 Hz amplitude 27472.1 LSB, 283 Hz amplitude 0.2 LSB
+Tone period changed from 283 Hz to 739 Hz at output frame 384000.
+Verified 480,000 stereo frames and the 283 Hz → 739 Hz far-seek marker.

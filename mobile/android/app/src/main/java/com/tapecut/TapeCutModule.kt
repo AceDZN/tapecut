@@ -71,6 +71,7 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
     @Volatile private var background = false
     @Volatile private var foregroundServiceRequested = false
     private var arrangement: Arrangement? = null
+    private var auditionSourceId: String? = null
 
     private class Arrangement(var project: JSONObject, val loopRequested: Boolean) {
         val id: String = project.getString("id")
@@ -301,8 +302,18 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
             }
             "transport" -> handle(promise) { resolve(promise, transport()) }
             "stop" -> handle(promise) {
-                stopPlayback()
-                resolve(promise, JSONObject.NULL)
+                val receipt = synchronized(playbackLock) {
+                    val owner = arrangement
+                    val sourceId = auditionSourceId
+                    val frame = owner?.pausedFrame ?: audio.pause()
+                    stopPlayback()
+                    when {
+                        owner != null -> JSONObject().put("projectId", owner.id).put("frame", frame)
+                        sourceId != null -> JSONObject().put("sourceId", sourceId).put("frame", frame)
+                        else -> null
+                    }
+                }
+                resolve(promise, receipt ?: JSONObject.NULL)
             }
             "background" -> handle(promise) {
                 synchronized(playbackLock) {
@@ -379,7 +390,7 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
         }
         "capabilities" -> JSONObject().put("mp3", Mp3Encoder.available).put("wav", true)
             .put("sourceMetadata", true)
-            .put("windowLayout", true).put("waveformTiles", true).put("projectBundle", true).put("background", true).put("remoteProjectTransport", true).put("relink", true).put("importJobs", true)
+            .put("windowLayout", true).put("waveformTiles", true).put("projectBundle", true).put("background", true).put("remoteProjectTransport", true).put("transportStopReceipt", true).put("relink", true).put("importJobs", true)
         else -> error("Unsupported TapeCut action: $action")
     }
 
@@ -399,7 +410,9 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
         val loopStart = loop?.getLong("start")
         val end = loop?.getLong("end") ?: arrangementEnd(project)
         val start = when {
-            selection -> 0L
+            selection -> (payload.optLong("position", requestedStart).takeIf {
+                it >= requestedStart && it - requestedStart < end
+            } ?: requestedStart) - requestedStart
             loopStart != null && requestedStart !in loopStart until end -> loopStart
             else -> requestedStart
         }
@@ -410,10 +423,11 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
                 audio.play(
                     plan, start, end, if (selection) loopRequested else loop != null,
                     positionOffset = if (selection) requestedStart else 0,
-                    loopStartFrame = loopStart ?: start,
+                    loopStartFrame = if (selection) 0L else loopStart ?: start,
                     retainSources = retainSources,
                 )
                 arrangement = owner
+                auditionSourceId = if (selection) payload.getString("sourceId") else null
                 if (background && owner != null) startPlaybackService(owner)
             }
         }
@@ -464,6 +478,7 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
         synchronized(playbackLock) {
             audio.pause()
             arrangement = null
+            auditionSourceId = null
             stopPlaybackService()
         }
     }

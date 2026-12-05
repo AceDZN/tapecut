@@ -19,6 +19,7 @@ size_t sample_bytes(int64_t encoding) {
         case Encoding::signed24: return 3;
         case Encoding::signed32:
         case Encoding::float32: return 4;
+        case Encoding::mp3: return 0;
     }
     return 0;
 }
@@ -65,7 +66,11 @@ bool read_at(int fd, void* dest, size_t count, int64_t offset) {
 } // namespace
 
 PcmFile::PcmFile(PcmFile&& other) noexcept
-    : fd_(std::exchange(other.fd_, -1)), layout_(other.layout_), frame_bytes_(other.frame_bytes_) {}
+    : fd_(std::exchange(other.fd_, -1)), layout_(other.layout_), frame_bytes_(other.frame_bytes_) {
+#ifdef __ANDROID__
+    mp3_ = std::move(other.mp3_);
+#endif
+}
 
 PcmFile::~PcmFile() {
     if (fd_ >= 0) close(fd_);
@@ -74,6 +79,16 @@ PcmFile::~PcmFile() {
 bool PcmFile::open(const char* path, Layout layout) {
     if (fd_ >= 0 || !path || layout.channels < 1 || layout.channels > 2 || layout.byte_offset < 0
         || layout.frames < 0) return false;
+#ifdef __ANDROID__
+    if (layout.encoding == static_cast<int64_t>(Encoding::mp3)) {
+        if (mp3_ || layout.byte_offset != 0 || layout.frames == 0) return false;
+        auto decoded = Mp3Source::open(path);
+        if (!decoded || decoded->frame_count() != layout.frames || decoded->channels() != layout.channels) return false;
+        mp3_ = std::move(decoded);
+        layout_ = layout;
+        return true;
+    }
+#endif
     const size_t bytes = sample_bytes(layout.encoding) * static_cast<size_t>(layout.channels);
     if (bytes == 0) return false;
     fd_ = ::open(path, O_RDONLY | O_CLOEXEC);
@@ -98,8 +113,12 @@ bool PcmFile::open(const char* path, Layout layout) {
 }
 
 bool PcmFile::read(int64_t start, size_t frames, float* output, std::vector<unsigned char>& scratch) const {
-    if (fd_ < 0 || !output || start < 0 || start > layout_.frames || frames > page_frames
+    if (!output || start < 0 || start > layout_.frames || frames > page_frames
         || frames > static_cast<uint64_t>(layout_.frames - start)) return false;
+#ifdef __ANDROID__
+    if (mp3_) return mp3_->read(start, frames, output);
+#endif
+    if (fd_ < 0) return false;
     const size_t bytes = frames * frame_bytes_;
     const int64_t offset = layout_.byte_offset + start * static_cast<int64_t>(frame_bytes_);
     if (layout_.encoding == static_cast<int64_t>(Encoding::float32) && layout_.channels == stereo_channels) {
@@ -127,7 +146,7 @@ bool PcmFile::read(int64_t start, size_t frames, float* output, std::vector<unsi
 
 void PcmFile::advise(int64_t start, size_t frames) const {
 #ifdef __ANDROID__
-    if (start >= layout_.frames) return;
+    if (fd_ < 0 || start >= layout_.frames) return;
     const auto count = std::min<int64_t>(static_cast<int64_t>(frames), layout_.frames - start);
     const auto offset = layout_.byte_offset + start * static_cast<int64_t>(frame_bytes_);
     posix_fadvise64(fd_, offset, count * static_cast<int64_t>(frame_bytes_), POSIX_FADV_WILLNEED);

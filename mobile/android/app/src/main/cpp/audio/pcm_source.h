@@ -5,12 +5,17 @@
 #include <cstdint>
 #include <vector>
 
+#ifdef __ANDROID__
+#include "mp3_source.h"
+#endif
+
 namespace tapecut::android_audio {
 enum class Encoding : int64_t {
     float32 = 0,
     signed16 = 1,
     signed24 = 2,
     signed32 = 3,
+    mp3 = 5,
 };
 
 struct Layout {
@@ -38,6 +43,9 @@ private:
     int fd_ = -1;
     Layout layout_;
     size_t frame_bytes_ = 0;
+#ifdef __ANDROID__
+    std::unique_ptr<Mp3Source> mp3_;
+#endif
 };
 
 inline constexpr int64_t page_frames = 96000;

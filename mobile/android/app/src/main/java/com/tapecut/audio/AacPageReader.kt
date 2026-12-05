@@ -35,7 +35,7 @@ internal class AacPageReader private constructor(
 
     @JvmOverloads
     fun read(frame: Long, frames: Int, output: FloatArray, checkCancelled: () -> Unit = {}) {
-        require(frame >= 0 && frames in 1..96_000 && frames <= layout.frames - frame &&
+        require(frame >= 0 && frames in 1..(aacPageFrames * 4) && frames <= layout.frames - frame &&
             output.size >= frames * 2) { "The AAC read is outside the source range." }
         checkCancelled()
         val timestamp = layout.firstTimestampUs +

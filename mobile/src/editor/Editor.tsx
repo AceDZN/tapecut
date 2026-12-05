@@ -115,13 +115,13 @@ function Transport({onTime, onLoopRange, includeRange = false, style = false, pa
   const tape = useTape(true);
   const timeTrigger = useRef<View>(null);
   const loopTrigger = useRef<View>(null);
-  const {project, editorPrefs, setEditorPrefs, playhead, playing, play, stop, seek} = tape;
+  const {project, editorPrefs, setEditorPrefs, playhead, playing, startingProject, play, toggleProjectPlayback, seek} = tape;
   const {width, fontScale} = useWindowDimensions();
   const reflow = (paneWidth ?? width) < 350 || fontScale >= 1.5;
   const timerange = project.loop;
   const loop = editorPrefs.loopEnabled === true && !!timerange;
   const hasClips = project.clips.length > 0;
-  const active = playing === 'project';
+  const active = startingProject || playing === 'project';
   const sequence = [0, ...project.clips.map(clip => clip.start), duration(project)].sort((a, b) => a - b);
   const goPrevious = () => seek([...sequence].reverse().find(item => item < playhead) ?? 0);
   const goNext = () => seek(sequence.find(item => item > playhead) ?? sequence[sequence.length - 1]);
@@ -143,7 +143,7 @@ function Transport({onTime, onLoopRange, includeRange = false, style = false, pa
       <View style={editorStyles.transportButtons}>
         <Action label="Previous clip boundary" icon="SkipBack" iconOnly variant="plain" onPress={goPrevious} disabled={!hasClips} />
         <Action label={active ? 'Pause' : 'Play'} icon={active ? 'Pause' : 'Play'} iconOnly variant="primary"
-          style={editorStyles.play} disabled={!hasClips} onPress={active ? () => void stop() : () => void play(loop)} testID="arrangement-play" />
+          style={editorStyles.play} disabled={!hasClips} onPress={() => toggleProjectPlayback(loop)} testID="arrangement-play" />
         <Action label="Next clip boundary" icon="SkipForward" iconOnly variant="plain" onPress={goNext} disabled={!hasClips} />
       </View>
       {includeRange && <Action label="Set range" icon="Brackets" smallLabel onPress={onLoopRange} />}

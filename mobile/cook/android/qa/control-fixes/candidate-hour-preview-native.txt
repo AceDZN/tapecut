@@ -1,0 +1,5 @@
+12-05 19:02:16.688  2824  3216 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+12-05 19:02:16.688  2824  3216 D AAudio  : AAudioStream_requestStart(s#3) called --------------
+12-05 19:02:16.688  2824  3216 D AAudio  : AAudioStream_requestStart(s#3) returned 0 ---------
+12-05 19:02:18.838  2824  3216 D AAudio  : AAudioStream_requestStop(s#3) called
+12-05 19:02:18.838  2824  3216 D AudioTrack: stop(14): called with 96000 frames delivered

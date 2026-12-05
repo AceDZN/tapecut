@@ -1,7 +1,7 @@
 import {emptyLibrary, initialView, qualityLimit, validateProject} from './model';
 import type {Library, Project, Source, ViewState} from './model';
 
-export type SourceMetadata = Pick<Source, 'id' | 'peaks' | 'peakState' | 'previewFrames' | 'peakError'>;
+export type SourceMetadata = Pick<Source, 'id' | 'peaks' | 'peakState' | 'previewFrames' | 'peakError' | 'overviewFrames' | 'overviewPeaks'>;
 export type RepositoryState = {
   library: Library;
   ready: boolean;
@@ -145,29 +145,48 @@ export class Repository {
     const project = this.project(id);
     const latest = new Map(updates.map((update) => [update.id, update]));
     let changed = false;
+    let persist = false;
     const sources = project.sources.map((source) => {
       const update = latest.get(source.id);
       if (
-        source.peakState !== 'preparing' ||
-        !update ||
-        (update.peakState !== 'ready' && update.peakState !== 'failed')
+        source.peakState !== 'preparing' || !update
       )
         return source;
+      if (update.peakState === 'preparing') {
+        const {overviewFrames, overviewPeaks} = update;
+        if (typeof overviewFrames !== 'number' || !Number.isInteger(overviewFrames) ||
+            overviewFrames <= (source.overviewFrames ?? 0) || overviewFrames >= source.frames ||
+            !Array.isArray(overviewPeaks) || !overviewPeaks.length ||
+            !overviewPeaks.every(peak => Number.isFinite(peak) && peak >= 0)) return source;
+        changed = true;
+        return {...source, overviewFrames, overviewPeaks};
+      }
+      if (update.peakState !== 'ready' && update.peakState !== 'failed') return source;
       if (
         !Array.isArray(update.peaks) ||
         !update.peaks.every((peak) => Number.isFinite(peak) && peak >= 0)
       )
         return source;
       changed = true;
+      persist = true;
       return {
         ...source,
         peaks: update.peaks,
+        overviewFrames: undefined,
+        overviewPeaks: undefined,
         peakState: update.peakState,
         peakError: update.peakError,
         previewFrames: update.previewFrames,
       };
     });
-    return changed ? this.replaceProject({...project, sources}) : Promise.resolve();
+    if (persist) return this.replaceProject({...project, sources});
+    if (changed) {
+      const library = this.state.library;
+      this.publish({library: {...library, projects: library.projects.map(
+        entry => entry.id === id ? {...project, sources} : entry,
+      )}});
+    }
+    return Promise.resolve();
   }
   edit(id: string, change: (p: Project) => Project) {
     const current = this.project(id);

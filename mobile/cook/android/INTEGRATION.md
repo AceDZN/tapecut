@@ -89,3 +89,10 @@ The verified four-ABI APK and unsigned AAB are linked from [the Android handoff]
 ### Final audio integration
 
 Native Stop now invalidates in-flight AAC page decoding. Each set of stereo track meters carries the revision and frame interval of the submitted PCM. Remote Play uses a separate transport queue, and a timed-out resume requires another explicit Play. In the release APK the Android sampler returned to its paused 3–6 s state 3.336 s after activation. [Audio probe](qa/audition/outputs/measurement.txt) · [Native review fixes](qa/performance/audio-review-798fe773.log)
+
+
+## Android control and MP3 follow-up
+
+Android 0.1.1 adds an indexed MP3 reader that reports project frames on the same 48 kHz clock. Android host probes for a one-hour 44.1 kHz CBR and a one-hour 48 kHz VBR file both reported 172,800,000 frames and recovered the 739 Hz tail marker at a distant half-second window. Both produced 370 rising zero crossings in the selected 24,000 frames. The Apple production host decoder agreed on both durations and the CBR marker. Its 48 kHz VBR tail yielded 335 crossings. Cross-platform signal agreement at that offset remains open. Current Android APK identity and end-to-end evidence belong to [the control-fix verification](qa/control-fixes/).
+
+The four-ABI Android 0.1.1 (2) installer is SHA-256 `317f67e4388f7fb87d211f3fd83ac61333f85f717bc1db011b3e882bb80a5527`. ARM64 staging used `df1c657acf35b502f141090b0cc3c7fe969bd81b6664b17547fc311b8b821099` and has byte-identical ARM64 native libraries, DEX and bundled JS. Changes cover touch trimming, native playback command ordering, indexed MP3 original reads, progressive overview peaks and high-resolution visible waveform tiles. The Android 10 ARM64 emulator imported a one-hour 44.1 kHz VBR MP3, auditioned its last two seconds, placed its last ten seconds and saved the expected 480,000 stereo frames with the correct tail marker. The [new five-screen Night bus capture set](stills/0.1.1/README.md) comes from the installed universal 0.1.1 build. The prior gallery retains its original 0.1.0 build identity. [Current installer and verification](HANDOFF.md)

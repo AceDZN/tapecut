@@ -23,8 +23,9 @@ export function updateClips(project: Project, ids: readonly string[], change: (c
 
 export function trimClip(clip: Clip, boundary: 'start' | 'end', value: number, sourceFrames: number) {
   // Moving the source-in edge also moves the timeline start, keeping the other edge fixed.
-  const inFrame = boundary === 'start' ? clampFrame(value, Math.max(0, clip.inFrame - clip.start), clip.outFrame - MIN_CLIP) : clip.inFrame;
-  const outFrame = boundary === 'end' ? clampFrame(value, clip.inFrame + MIN_CLIP,
+  const minimum = Math.min(MIN_CLIP, clipLength(clip));
+  const inFrame = boundary === 'start' ? clampFrame(value, Math.max(0, clip.inFrame - clip.start), clip.outFrame - minimum) : clip.inFrame;
+  const outFrame = boundary === 'end' ? clampFrame(value, clip.inFrame + minimum,
     Math.min(sourceFrames, clip.inFrame + MAX_ARRANGEMENT - clip.start)) : clip.outFrame;
   const length = outFrame - inFrame;
   const newStart = clip.start + inFrame - clip.inFrame;

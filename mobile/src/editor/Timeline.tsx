@@ -8,6 +8,8 @@ import type {Clip, Project, Source} from '../model';
 import {createTrack} from '../model';
 import {useTape} from '../session';
 import {Icon} from '../ui';
+import type {NativeCall} from '../repository';
+import {useWaveTiles} from './waveTiles';
 import {clipEnd, clipLength, snapPosition, trimClip, updateClips} from './commands';
 import {Action, Caption, Dot, palette, styles as common} from './controls';
 import {clamp, clampFrame, frameTime, MAX_ARRANGEMENT, MIN_CLIP, RATE,
@@ -20,7 +22,17 @@ type TimelineProps = {
   compact?: boolean; multi: boolean; selectedTrack: string | null; onSelectTrack: (id: string) => void;
   snap: boolean; onPan: () => void;
 };
-type Provisional = {clip: Clip; gesture: 'move' | 'trim'; snapped?: boolean};
+type Provisional = {clip: Clip; gesture: 'move' | 'trim'; snapped?: boolean; limit?: string};
+
+function ClipWave({native, loadDetail, source, visible, width, height, color}: {
+  native: NativeCall; loadDetail: boolean; source: Source; visible: Interval;
+  width: number; height: number; color: string;
+}) {
+  const detail = useWaveTiles(native, loadDetail, source, visible, width);
+  return <SourceWave peaks={source.peaks} total={source.frames} visible={visible} detail={detail}
+    overview={{frames: source.overviewFrames, peaks: source.overviewPeaks}}
+    height={height} width={width} color={color} />;
+}
 
 const semanticActions = [
   {name: 'activate', label: 'Select clip'},
@@ -50,6 +62,7 @@ export function Timeline({
   const sourceById = useMemo(() => new Map(project.sources.map(source => [source.id, source])), [project.sources]);
   const [provisional, setProvisional] = useState<Provisional | null>(null);
   const transient = useRef<Provisional | null>(null);
+  const trimming = useRef(false);
   const touchStart = useRef<{x: number; y: number} | null>(null);
   const dragOrigin = useRef<{x: number; y: number; moved: boolean; snap: number | null} | null>(null);
   const gestures = useWaveGestures(canvasWidth, total, visible, onViewport, {
@@ -61,6 +74,7 @@ export function Timeline({
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') return;
       dragOrigin.current = null;
+      trimming.current = false;
       transient.current = null;
       setProvisional(null);
     });
@@ -121,15 +135,21 @@ export function Timeline({
     };
     const track = project.tracks[rowIndex];
     const actions = !isGhost && selected && !multi && width >= 52;
-    const showTrimGrips = actions && width >= 150 && !!source;
+    const showTrimGrips = !isGhost && selected && !multi && !!source;
+    const shortMoveGrip = showTrimGrips && width < 144;
+    const gripAreaWidth = showTrimGrips ? Math.min(canvasWidth, Math.max(width, 44)) : width;
+    const gripAreaLeft = clamp(left - (gripAreaWidth - width) / 2, 0, Math.max(0, canvasWidth - gripAreaWidth));
+    const gripWidth = Math.min(48, gripAreaWidth / 2);
     const originalLength = clipLength(actual);
+    const trimmingThis = provisional?.gesture === 'trim' && provisional.clip.id === actual.id;
     const clipLabel = `${actual.name}, ${track.name}, starts ${frameTime(actual.start)}, duration ${frameTime(originalLength)}, ${source?.name ?? 'source unavailable'}`;
     return (
       <View key={isGhost ? `${clip.id}-preview` : clip.id} pointerEvents={isGhost ? 'none' : 'box-none'}
-        style={[timelineStyles.clipWrap, {left, width, top: compact ? 4 : 5, height: waveformHeight}]}>
+        style={[timelineStyles.clipWrap, {left: gripAreaLeft, width: gripAreaWidth, top: compact ? 4 : 5,
+          height: waveformHeight, opacity: trimmingThis && !isGhost ? 0 : 1}]}>
         <Pressable
           testID={`clip-${actual.id}`}
-          style={[timelineStyles.clip, {
+          style={[timelineStyles.clip, {left: left - gripAreaLeft, width, height: waveformHeight,
             borderColor: selected || isGhost ? palette.accent : color + 'A5',
             borderWidth: selected || isGhost ? 1.5 : 1, backgroundColor: color + '20',
           }, isGhost && timelineStyles.ghost]}
@@ -153,7 +173,9 @@ export function Timeline({
           onPress={() => selectClip(actual)}
           onLongPress={() => onMove(actual.id)} delayLongPress={350}>
           <View pointerEvents="none" style={timelineStyles.clipWave}>
-            {source && <SourceWave peaks={source.peaks} total={source.frames} visible={clipped}
+            {source && <ClipWave source={source} visible={clipped} native={tape.native}
+              loadDetail={!isGhost && tape.capabilities.waveformTiles === true &&
+                !tape.missingSourceIds.includes(source.id) && (selected || source.peaks.length === 0)}
               height={waveformHeight - 7} width={width} color={color} />}
           </View>
           {width >= 40 && <Text numberOfLines={1} maxFontSizeMultiplier={1.4}
@@ -175,29 +197,40 @@ export function Timeline({
             dragOrigin.current = null;
           }}
           onResponderTerminate={() => {dragOrigin.current = null; finishTransient(false);}}
-          style={[timelineStyles.moveGrip, showTrimGrips && {right: (width - 48) / 2}]}>
+          style={[timelineStyles.moveGrip, shortMoveGrip && timelineStyles.shortMoveGrip,
+            showTrimGrips && !shortMoveGrip && {right: (width - 48) / 2}]}>
           <View style={timelineStyles.moveGlyph} pointerEvents="none">
             <Icon name="GripVertical" size={15} color={palette.text} />
           </View>
         </View>}
-        {selected && !multi && !isGhost && !showTrimGrips && width >= 48 && <>
-          {start === actual.start && <View pointerEvents="none" style={[timelineStyles.narrowTrim, {left: -3}]} />}
-          {end === clipEnd(actual) && <View pointerEvents="none" style={[timelineStyles.narrowTrim, {right: -3}]} />}
-        </>}
-        {showTrimGrips && source && (['start', 'end'] as const).map(boundary => <BoundaryGrip
-          key={boundary} label={boundary === 'start' ? 'Trim clip start' : 'Trim clip end'}
-          minimum={boundary === 'start' ? Math.max(0, actual.inFrame - actual.start) : actual.inFrame + Math.min(originalLength, MIN_CLIP)}
-          maximum={boundary === 'start' ? actual.outFrame - Math.min(originalLength, MIN_CLIP) : Math.min(source.frames,actual.inFrame + MAX_ARRANGEMENT - actual.start)}
-          frame={boundary === 'start' ? actual.inFrame : actual.outFrame}
-          width={48} x={boundary === 'start' ? 24 : width - 24} y={waveformHeight - 42}
-          markerOffset={boundary === 'start' ? -24 : 24}
-          onInput={() => onEdit(actual.id)}
-          onStep={direction => edit('Trim clip', next => updateClips(next, [actual.id], item =>
-            trimClip(item, boundary, (boundary === 'start' ? item.inFrame : item.outFrame) + direction * 480, source.frames)))}
-          onDrag={(dx, base) => changeTransient({gesture: 'trim', clip: trimClip(actual,
-            boundary, base + dx * span / canvasWidth, source.frames)})}
-          onFinish={finishTransient}
-        />)}
+        {showTrimGrips && source && (['start', 'end'] as const).filter(boundary =>
+          boundary === 'start' ? start === actual.start : end === clipEnd(actual)).map(boundary => {
+          const isStart = boundary === 'start';
+          const targetLeft = isStart ? 0 : gripAreaWidth - gripWidth;
+          const targetCenter = targetLeft + gripWidth / 2;
+          const marker = clamp(left - gripAreaLeft + (isStart ? 0 : width),
+            targetLeft + 6.5, Math.max(targetLeft + 6.5, targetLeft + gripWidth - 6.5));
+          return <BoundaryGrip
+            key={boundary} testID={`trim-${boundary}-${actual.id}`} label={boundary === 'start' ? 'Trim clip start' : 'Trim clip end'}
+            minimum={boundary === 'start' ? Math.max(0, actual.inFrame - actual.start) : actual.inFrame + Math.min(originalLength, MIN_CLIP)}
+            maximum={boundary === 'start' ? actual.outFrame - Math.min(originalLength, MIN_CLIP) : Math.min(source.frames, actual.inFrame + MAX_ARRANGEMENT - actual.start)}
+            frame={boundary === 'start' ? actual.inFrame : actual.outFrame}
+            width={gripWidth} x={targetCenter}
+            y={shortMoveGrip && actions ? 22 : 0} height={waveformHeight - (shortMoveGrip && actions ? 22 : 0)} anchorBottom
+            markerOffset={marker - targetCenter}
+            onBegin={() => {trimming.current = true; onPan?.();}}
+            onInput={() => onEdit(actual.id)}
+            onStep={direction => edit('Trim clip', next => updateClips(next, [actual.id], item =>
+              trimClip(item, boundary, (boundary === 'start' ? item.inFrame : item.outFrame) + direction * 480, source.frames)))}
+            onDrag={(dx, base) => {
+              const frame = base + dx * span / canvasWidth;
+              const limit = isStart && frame < 0 ? 'Start of source'
+                : !isStart && frame > source.frames ? 'End of source' : undefined;
+              changeTransient({gesture: 'trim', clip: trimClip(actual, boundary, frame, source.frames), limit});
+            }}
+            onFinish={commit => {trimming.current = false; finishTransient(commit);}}
+          />;
+        })}
       </View>
     );
   }
@@ -245,6 +278,7 @@ export function Timeline({
             if (event.nativeEvent.touches.length === 1) touchStart.current = {x: event.nativeEvent.pageX, y: event.nativeEvent.pageY};
           }}
           onMoveShouldSetResponderCapture={event => {
+            if (trimming.current) return false;
             if (event.nativeEvent.touches.length > 1) return gestures.onMoveShouldSetResponderCapture(event);
             if (!touchStart.current || span >= total || transient.current || dragOrigin.current) return false;
             const dx = Math.abs(event.nativeEvent.pageX - touchStart.current.x);
@@ -274,7 +308,9 @@ export function Timeline({
             {loopEnd > loopX && <View style={[timelineStyles.loopRange, {left: loopX, width: loopEnd - loopX}]} />}
             {cursor >= 0 && cursor <= canvasWidth && <View style={[timelineStyles.playhead, {left: Math.min(cursor, canvasWidth - 1)}]} />}
             {provisional?.snapped && <View style={[timelineStyles.snapGuide, {left: xOf(provisional.clip.start)}]} />}
-            {provisional && <Text style={timelineStyles.moveTime}>{frameTime(provisional.clip.start)}</Text>}
+            {provisional && <Text style={timelineStyles.moveTime}>{provisional.gesture === 'trim'
+              ? [provisional.limit, `Duration ${frameTime(clipLength(provisional.clip))}`].filter(Boolean).join(' · ')
+              : frameTime(provisional.clip.start)}</Text>}
           </View>
         </View>
       </View>
@@ -368,7 +404,7 @@ export const timelineStyles = StyleSheet.create({
   trackName: {color: palette.text, fontSize: 14, flex: 1, fontWeight: '500'},
   lane: {position: 'relative', borderBottomWidth: 1, borderColor: palette.seam, overflow: 'hidden'},
   clipWrap: {position: 'absolute'},
-  clip: {flex: 1, borderRadius: 7, overflow: 'hidden', justifyContent: 'flex-start'},
+  clip: {position: 'absolute', borderRadius: 7, overflow: 'hidden', justifyContent: 'flex-start'},
   clipLabel: {color: palette.text, fontSize: 13, fontWeight: '600', paddingLeft: 5, paddingTop: 2},
   clipWave: {position: 'absolute', top: 9, left: 0},
   ghost: {opacity: 0.84},
@@ -377,8 +413,8 @@ export const timelineStyles = StyleSheet.create({
     width: 16, height: 16, borderRadius: 3, backgroundColor: palette.accent,
   },
   moveGrip: {position: 'absolute', right: 0, top: 0, width: 48, height: 48, alignItems: 'flex-end', justifyContent: 'flex-start'},
+  shortMoveGrip: {height: 22},
   moveGlyph: {padding: 3},
-  narrowTrim: {position: 'absolute', top: '47%', width: 7, height: 16, borderRadius: 3, backgroundColor: palette.accent},
   emptyLane: {alignItems: 'stretch', justifyContent: 'center', padding: 6},
   emptyInset: {
     flex: 1, padding: 8, borderWidth: 1, borderColor: palette.border, borderStyle: 'dashed',
