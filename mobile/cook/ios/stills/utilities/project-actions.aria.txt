@@ -1,0 +1,20 @@
+- status: Platform fixture.wav removed
+- dialog:
+  - heading "Night bus" [level=1]
+  - button "Rename":
+    - img
+    - text: Rename
+    - img
+  - button "Duplicate":
+    - img
+    - text: Duplicate
+    - img
+  - button "Export project":
+    - img
+    - text: Export project
+    - img
+  - button "Move to trash Restore for seven days":
+    - img
+    - text: Move to trash Restore for seven days
+    - img
+  - button "Cancel"

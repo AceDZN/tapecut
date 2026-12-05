@@ -1,0 +1,31 @@
+- dialog:
+  - button "Settings":
+    - img
+    - text: Settings
+  - heading "Storage" [level=1]
+  - alert:
+    - img
+    - text: Host presentation does not support storage.
+  - button "Retry"
+  - button "Originals Copies of imported audio and video. Projects refer to these files when they play or render. —":
+    - img
+    - text: Originals Copies of imported audio and video. Projects refer to these files when they play or render. —
+    - img
+  - button "Previews —":
+    - img
+    - text: Previews —
+    - img
+  - button "Projects —":
+    - img
+    - text: Projects —
+    - img
+  - button "Exports —":
+    - img
+    - text: Exports —
+    - img
+  - button "Trash —":
+    - img
+    - text: Trash —
+    - img
+  - button "Clear preview cache" [disabled]
+  - text: Uninstalling TapeCut removes projects stored on this device. Export a project bundle to keep a portable backup with your edits and original media.

@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tapecut.accessibilityprobe">
+    <application android:label="TapeCut accessibility QA" />
+    <instrumentation android:name=".SamplerProbe"
+        android:targetPackage="com.tapecut.accessibilityprobe" />
+</manifest>

@@ -1,0 +1,9 @@
+Chrome 158.0.8127.108, iOS style branch in React Native Web
+Demo from real prepared PCM opens Arrange with three audio tracks; native C++ mix loads and plays through browser AudioContext.
+Mix controls expose names; Music mute persisted and Undo reversed it.
+Whole project rendered through shared C++ renderer, then ffmpeg mp3 encoding as applicable: 48000 Hz, 2 ch, 12.000000 s. Save copied real bytes to the temporary host Downloads folder. iOS Share returns explicit device-only notice while retaining the output.
+Start and End edit through individually named numeric controls to [144000, 288000); host plays real WAV over that interval.
+Tablet viewport and simulated 200% font scale use the production layout branches. Large text exposes both bounds and a reachable placement action.
+Host file chooser uploaded generated Station WAV bytes; exact 3–6 s range placed at 6 s on Voice with Split disabled at entry. Undo removed and redo restored one clip. Numeric Move shifted to 9 s while preserving source bounds. Fresh browser page reloaded the project from the saved JSON file.
+Direct selection WAV rendered through shared C++ renderer and saved: 48 kHz stereo PCM16, 144,000 frames, 576,000 PCM bytes, 576044 container bytes.
+Projects shows the saved Night bus waveform/6-second playhead and two recent items backed by real project revisions. Compact Sampler labels 0/3/6/9/12, and the landscape viewport keeps transport and editing controls on-screen.

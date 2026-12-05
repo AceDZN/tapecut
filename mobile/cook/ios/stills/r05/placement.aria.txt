@@ -1,0 +1,15 @@
+- dialog:
+  - heading "Add to arrangement" [level=1]
+  - button "Dismiss":
+    - img
+  - text: Source
+  - img
+  - text: Station.wav Sample name
+  - textbox "Sample name": Call
+  - text: Track
+  - button "Destination track, Voice":
+    - text: Voice
+    - img
+  - text: At playhead 00:06.000 Duration 00:03.000
+  - button "Cancel"
+  - button "Add clip"

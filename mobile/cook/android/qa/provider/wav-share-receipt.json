@@ -1,0 +1,9 @@
+{
+  "authority": "com.tapecut.exports",
+  "mimeType": "audio/wav",
+  "bytes": 11520044,
+  "sha256": "4df84b6009e413c5a1cd2e45c42e512a8c27203b72fb7ea6edbd10f7b2b1aadf",
+  "headerHex": "52494646",
+  "readGrant": true,
+  "writeGrant": false
+}

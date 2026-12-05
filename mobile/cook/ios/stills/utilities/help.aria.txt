@@ -1,0 +1,26 @@
+- dialog:
+  - button "Settings":
+    - img
+    - text: Settings
+  - heading "Help" [level=1]
+  - button "Make your first cut":
+    - img
+    - text: Make your first cut
+    - img
+  - text: 1 Choose a file Start a project and choose Add audio. Select Files or Videos. 2 Adjust the range Drag the handles, or use the Start and End controls to enter exact times. 3 Add or export Preview the cut, then add it to your arrangement or choose Export selection from the sampler menu.
+  - button "Work with video":
+    - img
+    - text: Work with video
+    - img
+  - button "Move and trim clips":
+    - img
+    - text: Move and trim clips
+    - img
+  - button "Export and share":
+    - img
+    - text: Export and share
+    - img
+  - button "Back up a project":
+    - img
+    - text: Back up a project
+    - img

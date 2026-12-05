@@ -1,0 +1,26 @@
+- status: Export ready
+- status: Saved
+- dialog:
+  - heading "Station.wav" [level=1]
+  - button "Dismiss":
+    - img
+  - button "Rename":
+    - img
+    - text: Rename
+    - img
+  - button "Add whole source":
+    - img
+    - text: Add whole source
+    - img
+  - button "Open sampler":
+    - img
+    - text: Open sampler
+    - img
+  - button "Preview source":
+    - img
+    - text: Preview source
+    - img
+  - button "Remove from project":
+    - img
+    - text: Remove from project
+    - img

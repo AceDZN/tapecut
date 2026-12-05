@@ -1,0 +1,1156 @@
+{
+  "captured": true,
+  "presentations": [
+    "UIViewController"
+  ],
+  "sizeClass": 2,
+  "token": "87264567-dd79-4b7b-8aec-ec5928d866c9",
+  "nodes": [
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 4,
+        "width": 108,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 50.5,
+        "x": 38,
+        "width": 65,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 114,
+        "width": 762,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Night bus, project menu",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 47.5,
+        "x": 447.5,
+        "width": 95,
+        "height": 25
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Night bus",
+      "value": ""
+    },
+    {
+      "traits": 257,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 878,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Undo",
+      "value": ""
+    },
+    {
+      "traits": 257,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 928,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Redo",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "project-export",
+      "frame": {
+        "y": 36,
+        "x": 978,
+        "width": 74,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Export",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 50.5,
+        "x": 989,
+        "width": 52,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Export",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 101.5,
+        "x": 23,
+        "width": 72,
+        "height": 21
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Sources",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 88,
+        "x": 210,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Search sources",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 148,
+        "x": 30,
+        "width": 168,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Open sampler for Station.m4a",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 154,
+        "x": 71,
+        "width": 127,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Station.m4a",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 173,
+        "x": 71,
+        "width": 127,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "00:12.000",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 148,
+        "x": 206,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Actions for Station.m4a",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 216,
+        "x": 30,
+        "width": 168,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Open sampler for Underpass.wav",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 222,
+        "x": 71,
+        "width": 127,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Underpass.wav",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 241,
+        "x": 71,
+        "width": 127,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "00:12.000",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 216,
+        "x": 206,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Actions for Underpass.wav",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 284,
+        "x": 30,
+        "width": 168,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Open sampler for Door.wav",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 290,
+        "x": 71,
+        "width": 127,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Door.wav",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 309,
+        "x": 71,
+        "width": 127,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "00:03.000",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 284,
+        "x": 206,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Actions for Door.wav",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 346,
+        "x": 23,
+        "width": 235,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Add audio",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 360.5,
+        "x": 113.5,
+        "width": 79,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Add audio",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 307,
+        "x": 540.5,
+        "width": 245.5,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Select a source to open the sampler.",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 528.5,
+        "x": 24,
+        "width": 891,
+        "height": 21
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Arrange",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 515,
+        "x": 915,
+        "width": 78,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Edit",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 529.5,
+        "x": 951,
+        "width": 31,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Edit",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 515,
+        "x": 993,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Arrange options",
+      "value": ""
+    },
+    {
+      "traits": 4096,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 570,
+        "x": 155,
+        "width": 881,
+        "height": 38
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Playhead",
+      "value": "00:06.000"
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 155,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "0s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 204,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "1s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 277.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "2s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 351,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "3s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 424.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "4s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 498,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "5s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 571.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "6s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 644.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "7s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 718,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "8s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 791.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "9s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 865,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "10s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 938.5,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "11s",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 571,
+        "x": 988,
+        "width": 48,
+        "height": 15
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "12s",
+      "value": ""
+    },
+    {
+      "traits": 9,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 613,
+        "x": 28,
+        "width": 80,
+        "height": 50
+      },
+      "class": "RCTViewComponentView",
+      "hint": "Selects an insertion track. Track options are available through actions.",
+      "label": "Track Voice",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 629.5,
+        "x": 49,
+        "width": 54,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Voice",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 613,
+        "x": 108,
+        "width": 48,
+        "height": 50
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Track options for Voice",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 664,
+        "x": 28,
+        "width": 80,
+        "height": 50
+      },
+      "class": "RCTViewComponentView",
+      "hint": "Selects an insertion track. Track options are available through actions.",
+      "label": "Track Music",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 680.5,
+        "x": 49,
+        "width": 54,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Music",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 664,
+        "x": 108,
+        "width": 48,
+        "height": 50
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Track options for Music",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 715,
+        "x": 28,
+        "width": 80,
+        "height": 50
+      },
+      "class": "RCTViewComponentView",
+      "hint": "Selects an insertion track. Track options are available through actions.",
+      "label": "Track FX",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 731.5,
+        "x": 49,
+        "width": 54,
+        "height": 17
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "FX",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 715,
+        "x": 108,
+        "width": 48,
+        "height": 50
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Track options for FX",
+      "value": ""
+    },
+    {
+      "traits": 9,
+      "accessible": true,
+      "id": "clip-mxaansln-6-suiu5luwiih-ku8adiscmp",
+      "frame": {
+        "y": 617,
+        "x": 156,
+        "width": 734,
+        "height": 42
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Platform call, Voice, starts 00:00.000, duration 00:10.000, Station.m4a",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 618.5,
+        "x": 157.5,
+        "width": 731.5,
+        "height": 18
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Platform call",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 617,
+        "x": 499,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Move Platform call",
+      "value": ""
+    },
+    {
+      "traits": 4096,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 617,
+        "x": 156,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Trim clip start",
+      "value": "00:00.000"
+    },
+    {
+      "traits": 4096,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 617,
+        "x": 842,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Trim clip end",
+      "value": "00:10.000"
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "clip-mxaansln-7-hv2v644iy3u-b0bjx00ex5h",
+      "frame": {
+        "y": 668,
+        "x": 192.5,
+        "width": 844.5,
+        "height": 42
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Underpass, Music, starts 00:00.500, duration 00:11.500, Underpass.wav",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 669,
+        "x": 193.5,
+        "width": 842.5,
+        "height": 18
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Underpass",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "clip-mxaansln-8-wzkmuex2o5j-b03vrxgz8a4",
+      "frame": {
+        "y": 719,
+        "x": 174.5,
+        "width": 220,
+        "height": 42
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Door, FX, starts 00:00.250, duration 00:03.000, Door.wav",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 720,
+        "x": 175.5,
+        "width": 219,
+        "height": 18
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Door",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 783.5,
+        "x": 17,
+        "width": 111,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Playhead, 00:06.000",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 796,
+        "x": 23,
+        "width": 99,
+        "height": 23
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "00:06.000",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 783.5,
+        "x": 226.5,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Previous clip boundary",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "arrangement-play",
+      "frame": {
+        "y": 783.5,
+        "x": 274.5,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Play",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 783.5,
+        "x": 322.5,
+        "width": 48,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Next clip boundary",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 783.5,
+        "x": 469,
+        "width": 110.5,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Set range",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 799.5,
+        "x": 505,
+        "width": 63.5,
+        "height": 16
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Set range",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 783.5,
+        "x": 679.5,
+        "width": 67.5,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Loop arrangement",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 799.5,
+        "x": 708.5,
+        "width": 32.5,
+        "height": 16
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Loop",
+      "value": ""
+    },
+    {
+      "traits": 8,
+      "accessible": true,
+      "id": "workspace-arrange",
+      "frame": {
+        "y": 778,
+        "x": 786,
+        "width": 70,
+        "height": 59
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Arrange",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 811,
+        "x": 793.5,
+        "width": 54.5,
+        "height": 16
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Arrange",
+      "value": ""
+    },
+    {
+      "traits": 0,
+      "accessible": true,
+      "id": "workspace-samples",
+      "frame": {
+        "y": 778,
+        "x": 872,
+        "width": 70,
+        "height": 59
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Samples",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 811,
+        "x": 879,
+        "width": 55,
+        "height": 16
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Samples",
+      "value": ""
+    },
+    {
+      "traits": 0,
+      "accessible": true,
+      "id": "workspace-mix",
+      "frame": {
+        "y": 778,
+        "x": 958,
+        "width": 70,
+        "height": 59
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Mix",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 811,
+        "x": 981,
+        "width": 23,
+        "height": 16
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Mix",
+      "value": ""
+    }
+  ],
+  "window": {
+    "y": 0,
+    "x": 0,
+    "width": 1065,
+    "height": 845
+  }
+}

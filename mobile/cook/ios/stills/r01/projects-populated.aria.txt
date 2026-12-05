@@ -1,0 +1,15 @@
+- img
+- text: tapecut
+- button "Settings":
+  - img
+- heading "Projects" [level=1]
+- img
+- textbox "Search projects"
+- heading "Continue editing" [level=1]
+- button "Night bus 12 s · 3 tracks"
+- button "Actions for Night bus":
+  - img
+- button "Continue editing Night bus"
+- button "New project"
+- button "Try a demo"
+- button "Import project"

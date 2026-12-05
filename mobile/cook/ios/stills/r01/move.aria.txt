@@ -1,0 +1,74 @@
+- button "Projects":
+  - img
+  - text: Projects
+- button "Undo":
+  - img
+- button "Redo" [disabled]:
+  - img
+- button "Export"
+- button "First cut, project menu":
+  - heading "First cut" [level=1]
+- text: Saved on device
+- slider "Playhead": 0s 3s 6s 9s 12s
+- button "Track Voice": Voice
+- button "Call, Voice, starts 00:06.000, duration 00:03.000, Station.wav":
+  - img
+  - text: Call
+- button "Move Call":
+  - img
+- button "Track":
+  - img
+  - text: Track
+- heading "Overview" [level=1]
+- slider "Arrangement overview":
+  - img
+- button "Split" [disabled]:
+  - img
+  - text: Split
+- button "Duplicate":
+  - img
+  - text: Duplicate
+- button "Edit":
+  - img
+  - text: Edit
+- button "More":
+  - img
+  - text: More
+- button "Playhead, 00:06.000": 00:06.000
+- button "Previous clip boundary":
+  - img
+- button "Play":
+  - img
+- button "Next clip boundary":
+  - img
+- button "Loop arrangement":
+  - img
+  - text: Loop
+- tablist:
+  - tab "Arrange" [selected]:
+    - img
+    - text: Arrange
+  - tab "Samples":
+    - img
+    - text: Samples
+  - tab "Mix":
+    - img
+    - text: Mix
+- dialog:
+  - heading "Move clip" [level=1]
+  - button "Dismiss":
+    - img
+  - img
+  - text: Call Station.wav 00:06.000 Destination track
+  - button "Destination track, Voice":
+    - text: Voice
+    - img
+  - text: New position
+  - button "Decrease new position":
+    - img
+  - button "New position, 00:09.000": 00:09.000
+  - button "Increase new position":
+    - img
+  - text: Duration 00:03.000
+  - button "Move clip"
+  - button "Cancel"

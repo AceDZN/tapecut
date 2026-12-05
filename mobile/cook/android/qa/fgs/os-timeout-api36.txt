@@ -1,0 +1,37 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.tapecut.fgsprobe/com.tapecut.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tapecut.fgsprobe/com.tapecut.MainActivity
+TotalTime: 507
+WaitTime: 510
+Complete
+12-05 13:19:21.862 14492 14492 I TapeCutFgsProbe: FOREGROUND_WITH_PROGRESS first pid=14492
+    isForeground=true foregroundId=21572 types=0x00002000 foregroundNoti=Notification(channel=tapecut-export shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=1 vis=PUBLIC)
+12-05 13:19:27.626 14492 14492 I TapeCutFgsProbe: OS_TIMEOUT first pid=14492
+Service removed
+Starting: Intent { cmp=com.tapecut.fgsprobe/com.tapecut.MainActivity (has extras) }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.tapecut.fgsprobe/com.tapecut.MainActivity
+TotalTime: 89
+WaitTime: 95
+Complete
+12-05 13:19:28.012 14492 14492 I TapeCutFgsProbe: FOREGROUND_WITH_PROGRESS retry pid=14492
+12-05 13:19:28.014 14492 14492 I TapeCutFgsProbe: CANCEL retry pid=14492
+Service removed
+Starting: Intent { cmp=com.tapecut.fgsprobe/com.tapecut.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tapecut.fgsprobe/com.tapecut.MainActivity
+TotalTime: 140
+WaitTime: 150
+Complete
+12-05 13:19:29.611 14627 14627 I TapeCutFgsProbe: FOREGROUND_WITHOUT_SHADE_NOTIFICATION no-notification pid=14627
+Service removed
+PASS actual Android mediaProcessing timeout, foreground retry, Cancel action, and denied notification
+Successfully deleted media_processing_fgs_timeout_duration from activity_manager
+RESTORED media_processing_fgs_timeout_duration=null
+Success

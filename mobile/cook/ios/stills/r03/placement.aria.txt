@@ -1,0 +1,42 @@
+- button "Samples":
+  - img
+  - text: Samples
+- img
+- heading "Station.wav" [level=1]
+- text: Source 00:12.000
+- button "Sampler options":
+  - img
+- text: 0s 3s 6s 9s 12s
+- img
+- slider "Selection start":
+  - img
+- slider "Selection end":
+  - img
+- img
+- text: Start
+- button "Start, 00:03.000": 00:03.000
+- text: End
+- button "End, 00:06.000": 00:06.000
+- text: Duration 00:03.000
+- button "Preview":
+  - img
+  - text: Preview
+- button "Loop selection":
+  - img
+  - text: Loop selection
+- button "Add to arrangement"
+- dialog:
+  - heading "Add to arrangement" [level=1]
+  - button "Dismiss":
+    - img
+  - text: Source
+  - img
+  - text: Station.wav Sample name
+  - textbox "Sample name": Call
+  - text: Track
+  - button "Destination track, Voice":
+    - text: Voice
+    - img
+  - text: At playhead 00:06.000 Duration 00:03.000
+  - button "Cancel"
+  - button "Add clip"

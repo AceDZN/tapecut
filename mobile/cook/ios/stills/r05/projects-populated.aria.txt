@@ -1,0 +1,27 @@
+- img
+- text: tapecut
+- button "Import project":
+  - img
+- button "Settings":
+  - img
+- heading "Projects" [level=1]
+- img
+- textbox "Search projects"
+- heading "Continue editing" [level=1]
+- button "Night bus 12 s · 3 tracks"
+- button "Actions for Night bus":
+  - img
+- button "Continue editing Night bus"
+- heading "Recent projects" [level=1]
+- button "Room tone 3 s · 1 track · Edited 1:11 PM":
+  - img
+  - text: Room tone 3 s · 1 track · Edited 1:11 PM
+- button "Actions for Room tone":
+  - img
+- button "Morning notes 12 s · 1 track · Edited 1:11 PM":
+  - img
+  - text: Morning notes 12 s · 1 track · Edited 1:11 PM
+- button "Actions for Morning notes":
+  - img
+- button "New project"
+- button "Try a demo"

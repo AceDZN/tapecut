@@ -1,0 +1,9 @@
+--------- beginning of main
+12-05 13:56:00.729  5397  5578 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-05 13:56:00.749  5397  5578 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [2], perf = NO, burst = 2180
+12-05 13:56:00.749  5397  5578 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-05 13:56:00.749  5397  5578 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+12-05 13:56:00.754  5397  5578 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+12-05 13:56:03.835  5397  5578 D AAudio  : AAudioStream_requestStop(s#2) called
+12-05 13:56:03.883  5397  5578 D AAudio  : AAudioStream_close(s#2) called ---------------
+12-05 13:56:03.886  5397  5578 D AAudio  : AAudioStream_close(s#2) returned 0 ---------

@@ -1,0 +1,392 @@
+{
+  "captured": true,
+  "presentations": [
+    "UIViewController",
+    "RCTFabricModalHostViewController"
+  ],
+  "sizeClass": 1,
+  "token": "1dd26e10-b507-4dff-a0a6-a30776ce4bcb",
+  "nodes": [
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 16,
+        "width": 52,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Cancel",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 50.5,
+        "x": 16,
+        "width": 52,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Cancel",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 88,
+        "x": 16,
+        "width": 358,
+        "height": 40
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Export audio",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 157,
+        "x": 29,
+        "width": 332,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Filename",
+      "value": ""
+    },
+    {
+      "traits": 262144,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 176,
+        "x": 29,
+        "width": 332,
+        "height": 48
+      },
+      "class": "RCTUITextField",
+      "hint": "",
+      "label": "Filename",
+      "value": "Night bus"
+    },
+    {
+      "traits": 256,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 242,
+        "x": 17,
+        "width": 356,
+        "height": 71
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Scope, Whole project",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 254,
+        "x": 29,
+        "width": 332,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Scope",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 277,
+        "x": 29,
+        "width": 332,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Whole project",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 325.5,
+        "x": 29,
+        "width": 332,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Duration",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 348.5,
+        "x": 29,
+        "width": 332,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "00:12.000",
+      "value": ""
+    },
+    {
+      "traits": 9,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 401.5,
+        "x": 16,
+        "width": 175,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "MP3",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 416,
+        "x": 99,
+        "width": 35.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "MP3",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 401.5,
+        "x": 199,
+        "width": 175,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "WAV",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 416,
+        "x": 268,
+        "width": 37,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "WAV",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 466.5,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Bitrate, 192 kbps",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 483,
+        "x": 29,
+        "width": 219.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Bitrate",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 483,
+        "x": 260.5,
+        "width": 68.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "192 kbps",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 535.5,
+        "x": 29,
+        "width": 204.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Sample rate",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 535.5,
+        "x": 245.5,
+        "width": 115.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "48 kHz \u00b7 stereo",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 594,
+        "x": 29,
+        "width": 269,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Normalize",
+      "value": ""
+    },
+    {
+      "traits": 9007199254740993,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 588,
+        "x": 310,
+        "width": 51,
+        "height": 31
+      },
+      "class": "UISwitch",
+      "hint": "",
+      "label": "Normalize",
+      "value": "1"
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 652.5,
+        "x": 29,
+        "width": 249.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Estimated size",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 652.5,
+        "x": 290.5,
+        "width": 70.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "\u2248 288 KB",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 773,
+        "x": 16,
+        "width": 358,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Render audio",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 787.5,
+        "x": 143,
+        "width": 103.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Render audio",
+      "value": ""
+    }
+  ],
+  "window": {
+    "y": 0,
+    "x": 0,
+    "width": 390,
+    "height": 845
+  }
+}

@@ -1,0 +1,15 @@
+- dialog:
+  - button "Settings":
+    - img
+    - text: Settings
+  - heading "Privacy" [level=1]
+  - text: Your edits and media stay on this device.
+  - img
+  - heading "Local storage" [level=1]
+  - text: Projects, samples and edits are saved on this device. TapeCut processes files here and works offline.
+  - img
+  - heading "When you share" [level=1]
+  - text: Rendering creates a local file. You choose where to save or share it. Your chosen file provider may connect to its own cloud service.
+  - img
+  - heading "Diagnostics" [level=1]
+  - text: You can preview and share a diagnostic report yourself. Your media and project names stay out of the report.

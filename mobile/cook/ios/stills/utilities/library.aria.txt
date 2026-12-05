@@ -1,0 +1,43 @@
+- button "Night bus":
+  - img
+  - text: Night bus
+- button "Add audio"
+- heading "Samples" [level=1]
+- button "Search sources":
+  - img
+- button "Open sampler for Station.wav":
+  - img
+  - text: Station.wav 00:12.000 · Ready
+- button "Actions for Station.wav":
+  - img
+- button "Preview Station.wav":
+  - img
+- button "Open sampler"
+- button "Open sampler for Underpass.wav":
+  - img
+  - text: Underpass.wav 00:12.000 · Ready
+- button "Actions for Underpass.wav":
+  - img
+- button "Preview Underpass.wav":
+  - img
+- button "Open sampler"
+- button "Open sampler for Door.wav":
+  - img
+  - text: Door.wav 00:03.000 · Ready
+- button "Actions for Door.wav":
+  - img
+- button "Preview Door.wav":
+  - img
+- button "Open sampler"
+- tablist:
+  - tab "Arrange":
+    - img
+    - text: Arrange
+  - tab "Samples" [selected]:
+    - img
+    - text: Samples
+  - tab "Mix":
+    - img
+    - text: Mix
+- status: Export ready
+- status: Saved

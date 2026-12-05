@@ -26,4 +26,3 @@ Read the canvases in each image from left to right. Phone targets share applicat
 | [R20](refs/R20-android-share.png) | 3 | Android Mix, export ready and save failure | Paused meters, system sharing, destination retry and a retained completed file. |
 | [R21](refs/R21-utilities.png) | 3 | Track options, rename and diagnostics | Named colors, editable project name, preview before sharing a report. |
 | [R22](refs/R22-placement-result.png) | 2 | Post-placement and accessible move | A 3-second clip at 6 seconds occupies 6–9 on the ruler. Move changes its timeline position. |
-

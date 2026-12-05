@@ -1,0 +1,317 @@
+{
+  "captured": true,
+  "presentations": [
+    "UIViewController",
+    "RCTFabricModalHostViewController"
+  ],
+  "sizeClass": 1,
+  "token": "1c166f7c-36dd-48ed-a6f7-36527d0e0406",
+  "nodes": [
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 16,
+        "width": 82,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 50.5,
+        "x": 36,
+        "width": 62,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 88,
+        "x": 16,
+        "width": 358,
+        "height": 40
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Settings",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 148,
+        "x": 16,
+        "width": 358,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Audio",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 211.5,
+        "x": 29,
+        "width": 269,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Continue playback outside the app",
+      "value": ""
+    },
+    {
+      "traits": 9007199254740993,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 205.5,
+        "x": 310,
+        "width": 51,
+        "height": 31
+      },
+      "class": "UISwitch",
+      "hint": "",
+      "label": "Continue playback outside the app",
+      "value": "0"
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 270,
+        "x": 29,
+        "width": 264,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Reduce motion",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 270,
+        "x": 305,
+        "width": 56,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "System",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 322.5,
+        "x": 16,
+        "width": 358,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Storage",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 363.5,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Storage",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 380,
+        "x": 67,
+        "width": 262,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Storage",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 416,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Trash",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 432.5,
+        "x": 67,
+        "width": 262,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Trash",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 485,
+        "x": 16,
+        "width": 358,
+        "height": 24
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Support",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 526,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Help",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 542.5,
+        "x": 67,
+        "width": 262,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Help",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 578.5,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Privacy",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 595,
+        "x": 67,
+        "width": 262,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Privacy",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 631,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Send diagnostics",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 647.5,
+        "x": 67,
+        "width": 262,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Send diagnostics",
+      "value": ""
+    }
+  ],
+  "window": {
+    "y": 0,
+    "x": 0,
+    "width": 390,
+    "height": 845
+  }
+}

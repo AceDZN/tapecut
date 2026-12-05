@@ -1,0 +1,2 @@
+Catalyst bridge check.wav: 432000 frames, exact placement/offset, boundary ramps, −1 dBFS normalization, 1.48 LSB max error
+d93774133ab0dd9162f1c1189365897f80b33c645116cac6b04a83344df9aba6  mobile/cook/android/qa/audition/outputs/Catalyst bridge check.wav

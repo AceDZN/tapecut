@@ -1,0 +1,347 @@
+{
+  "captured": true,
+  "presentations": [
+    "UIViewController",
+    "RCTFabricModalHostViewController"
+  ],
+  "sizeClass": 1,
+  "token": "b624b36b-12fd-4f73-939b-16e73254fc8f",
+  "nodes": [
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 36,
+        "x": 16,
+        "width": 82.5,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Settings",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 50.5,
+        "x": 36,
+        "width": 62.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Settings",
+      "value": ""
+    },
+    {
+      "traits": 65600,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 88,
+        "x": 16,
+        "width": 358,
+        "height": 40
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Storage",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 148,
+        "x": 16,
+        "width": 358,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Total 24.2 MB",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 180,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Originals, 5.8 MB",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 196.5,
+        "x": 67,
+        "width": 197,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Originals",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 196.5,
+        "x": 276,
+        "width": 53,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "5.8 MB",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 232.5,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Previews, 14.6 MB",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 249,
+        "x": 67,
+        "width": 189.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Previews",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 249,
+        "x": 268.5,
+        "width": 60.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "14.6 MB",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 285,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Projects, 3.2 MB",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 301.5,
+        "x": 67,
+        "width": 197.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Projects",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 301.5,
+        "x": 276.5,
+        "width": 52.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "3.2 MB",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 337.5,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Exports, 581.6 KB",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 354,
+        "x": 67,
+        "width": 183,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Exports",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 354,
+        "x": 262,
+        "width": 67,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "581.6 KB",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 390,
+        "x": 17,
+        "width": 356,
+        "height": 52
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Trash, 0 B",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 406.5,
+        "x": 67,
+        "width": 224.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Trash",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 406.5,
+        "x": 303.5,
+        "width": 25.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "0 B",
+      "value": ""
+    },
+    {
+      "traits": 1,
+      "accessible": true,
+      "id": "",
+      "frame": {
+        "y": 455,
+        "x": 16,
+        "width": 358,
+        "height": 48
+      },
+      "class": "RCTViewComponentView",
+      "hint": "",
+      "label": "Clear preview cache",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 469.5,
+        "x": 115.5,
+        "width": 158.5,
+        "height": 19
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Clear preview cache",
+      "value": ""
+    },
+    {
+      "traits": 64,
+      "accessible": false,
+      "id": "",
+      "frame": {
+        "y": 515,
+        "x": 16,
+        "width": 358,
+        "height": 76
+      },
+      "class": "RCTParagraphComponentView",
+      "hint": "",
+      "label": "Uninstalling TapeCut removes projects stored on this device. Export a project bundle to keep a portable backup with your edits and original media.",
+      "value": ""
+    }
+  ],
+  "window": {
+    "y": 0,
+    "x": 0,
+    "width": 390,
+    "height": 845
+  }
+}

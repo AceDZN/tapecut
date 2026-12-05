@@ -1,0 +1,17 @@
+- dialog:
+  - button "Settings":
+    - img
+    - text: Settings
+  - heading "Trash" [level=1]
+  - text: Projects stay in Trash for seven days.
+  - img
+  - text: Utility test notes 7 days remaining
+  - button "Restore":
+    - img
+    - text: Restore
+  - button "Actions for Utility test notes":
+    - img
+  - button "Empty trash":
+    - img
+    - text: Empty trash
+    - img

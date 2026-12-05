@@ -1,0 +1,32 @@
+TapeCut Android seekable AAC fixture
+Device emulator-5556, ARM64, Android API 36, 16 KiB memory pages
+Build ARM64 debug APK with native storage, codec, waveform metadata, renderer and Oboe output
+
+Five-minute mono AAC-LC, 48 kHz, in M4A
+Compared all 14,400,000 project frames against full Android MediaCodec preparation.
+Sequential 96,000-frame reads showed maximum absolute sample difference
+0.000091552734375 (three PCM16 steps), RMS difference 0.00000020408531339252604.
+Random head, middle, tail and tail-to-head seeks passed. Complete decode took
+14,590 ms. Sequential seek reads took 37,570 ms on this run.
+The production seekable route's WAV matched the full decode's WAV frame count
+and remained within four PCM16 steps. Its exact asynchronous coarse waveform
+reached Ready with 256 peak bins and no disk PCM cache.
+
+One-hour mono AAC-LC, 48 kHz, in M4A
+Original 11,631,811 bytes. Source extent 172,800,000 project frames.
+Native import returned in 229 ms with zero decoded bytes on disk. The 192 Hz
+head, 739 Hz tail and subsequent head reread matched their expected zero crossings.
+Exact 24,000-frame late WAV retained the 739 Hz marker. Head-to-tail-to-head
+reads and render took 596 ms combined. Late native output advanced with signal.
+The fixture rejects full PCM fallback after the first reported decoder progress,
+and imposes a 20-second bound on one-hour import staging.
+
+The instrumentation exercised production storage, codec, and mixer entry
+points. It did not drive the system picker. On-demand results above are for the
+AOSP AAC decoder on this API 36 image. Other devices and complex AAC edit lists
+were not verified.
+
+Standard fixture suite also passed
+44.1-to-48 kHz mono WAV, 38,400-frame stereo MP4 AAC extraction, stream
+selection/restore, 19,544-frame PCM16 WAV, host/device and direct WAV parity,
+cache eviction, cancellation, focused playback, track meters, loop and pause.

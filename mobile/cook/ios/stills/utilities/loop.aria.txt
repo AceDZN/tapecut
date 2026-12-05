@@ -1,0 +1,22 @@
+- dialog:
+  - heading "Loop range" [level=1]
+  - button "Dismiss":
+    - img
+  - text: Step size
+  - button "1 ms"
+  - button "10 ms" [pressed]
+  - button "100 ms"
+  - text: Loop start
+  - button "Decrease loop start":
+    - img
+  - button "Loop start, 00:02.000": 00:02.000
+  - button "Increase loop start":
+    - img
+  - text: Loop end
+  - button "Decrease loop end":
+    - img
+  - button "Loop end, 00:05.000": 00:05.000
+  - button "Increase loop end":
+    - img
+  - text: Duration 00:03.000
+  - button "Set range"

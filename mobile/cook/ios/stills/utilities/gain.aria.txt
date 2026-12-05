@@ -1,0 +1,15 @@
+- dialog:
+  - heading "Volume" [level=1]
+  - button "Back":
+    - img
+  - text: Project Night bus
+  - img
+  - text: Platform call Duration 00:09.750
+  - slider "Clip gain"
+  - text: Clip gain 0.5 dB
+  - button "Decrease clip gain":
+    - img
+  - button "Reset to unity"
+  - button "Increase clip gain":
+    - img
+  - button "Done"

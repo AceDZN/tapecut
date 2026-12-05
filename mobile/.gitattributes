@@ -1,0 +1,4 @@
+android/gradlew.bat text eol=crlf
+cook/**/stills/**/*.png linguist-generated=true
+cook/**/compare/**/*.jpg linguist-generated=true
+cook/**/qa/**/*.log linguist-generated=true

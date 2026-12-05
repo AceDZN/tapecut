@@ -1,9 +1,9 @@
 # TapeCut Mobile App Design for iOS and Android
 
-Status: Proposed design for implementation planning  
-Version: 1.0  
-Date: 5 December 2026  
-Audience: Product, design, mobile engineering, audio engineering, and QA  
+Status: Proposed design for implementation planning\
+Version: 1.0\
+Date: 5 December 2026\
+Audience: Product, design, mobile engineering, audio engineering, and QA\
 Existing application baseline: repository commit `0cec7e7`
 
 TapeCut Mobile lets someone take audio from a file or video, select useful samples, arrange a small multitrack composition, and export it directly from their phone. iOS and Android have the same editing capabilities and project format, with platform conventions for navigation, file access, sharing, and audio lifecycle.

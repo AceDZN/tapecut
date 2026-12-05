@@ -1,0 +1,27 @@
+Android API 36 arm64 emulator, 16 KiB memory pages
+Normal offline UI, opted-in Night bus, then Home and lock
+      state=PlaybackState {state=PLAYING(3), position=385, buffered position=0, speed=1.0, updated=3216974, actions=515, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=PAUSED(2), position=521, buffered position=0, speed=0.0, updated=3217081, actions=517, custom actions=[], active item id=-1, error=null}
+Fresh foreground mediaPlayback service and increasing positions after Android media Play
+    isForeground=true foregroundId=21571 types=0x00000002 foregroundNoti=Notification(channel=tapecut-playback shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 category=transport actions=1 vis=PUBLIC)
+      state=PlaybackState {state=BUFFERING(6), position=521, buffered position=0, speed=0.0, updated=3217651, actions=517, custom actions=[], active item id=-1, error=null}
+TAKE_AUDIO_FOCUS: foreground; time=+16ms ago
+    isForeground=true foregroundId=21571 types=0x00000002 foregroundNoti=Notification(channel=tapecut-playback shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS color=0x00000000 category=transport actions=1 vis=PUBLIC)
+      state=PlaybackState {state=PLAYING(3), position=703, buffered position=0, speed=1.0, updated=3218092, actions=515, custom actions=[], active item id=-1, error=null}
+TAKE_AUDIO_FOCUS: foreground; time=+429ms ago
+    isForeground=true foregroundId=21571 types=0x00000002 foregroundNoti=Notification(channel=tapecut-playback shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS color=0x00000000 category=transport actions=1 vis=PUBLIC)
+      state=PlaybackState {state=PLAYING(3), position=1184, buffered position=0, speed=1.0, updated=3218596, actions=515, custom actions=[], active item id=-1, error=null}
+TAKE_AUDIO_FOCUS: foreground; time=+857ms ago
+    isForeground=true foregroundId=21571 types=0x00000002 foregroundNoti=Notification(channel=tapecut-playback shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS color=0x00000000 category=transport actions=1 vis=PUBLIC)
+      state=PlaybackState {state=PLAYING(3), position=1927, buffered position=0, speed=1.0, updated=3219351, actions=515, custom actions=[], active item id=-1, error=null}
+TAKE_AUDIO_FOCUS: foreground; time=+1s623ms ago
+Retained instrumented ownership probe
+PASS prepare
+
+Real Android media keys paused and resumed a locked arrangement. Revision 3 and loop applied after resume.
+
+Explicit Stop and project switch clear prior ownership. Sampler and non-opted arrangements stop on background.
+
+PASS remote
+
+PASS cleanup

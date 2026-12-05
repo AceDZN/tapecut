@@ -1,0 +1,28 @@
+- button "Samples":
+  - img
+  - text: Samples
+- button "Loop selection":
+  - img
+  - text: Loop
+- button "Sampler options":
+  - img
+- img
+- heading "Station.wav" [level=1]
+- text: Source 00:12.000 0s 2s 4s 6s 8s 10s 12s
+- img
+- slider "Selection start":
+  - img
+- slider "Selection end":
+  - img
+- button "Start"
+- button "End"
+- button "Decrease selection start":
+  - img
+- button "Selection start, 00:03.000": 00:03.000
+- button "Increase selection start":
+  - img
+- text: Duration 00:03.000
+- button "Preview":
+  - img
+  - text: Preview
+- button "Add to arrangement"
