@@ -63,7 +63,10 @@ def setup_pods():
     run("bundle", "exec", "pod", "install", cwd=IOS, env=env)
 
 
-def build():
+def build(ui_test_only=False):
+    app = PRODUCTS / "Release-iphonesimulator/TapeCut.app"
+    bundle = app / "main.jsbundle"
+    previous_bundle = digest(bundle) if ui_test_only else None
     CACHE.mkdir(parents=True, exist_ok=True)
     plist = plistlib.loads((IOS / "TapeCut/Info.plist").read_bytes())
     plist["UIFileSharingEnabled"] = True
@@ -75,6 +78,8 @@ def build():
         IOS / "TapeCut.xcworkspace",
         "-scheme",
         "TapeCut",
+        "-jobs",
+        "3",
         "-configuration",
         "Release",
         "-sdk",
@@ -86,12 +91,17 @@ def build():
         "TAPECUT_APP_INFO_PLIST=" + str(sim_plist),
         "ARCHS=" + os.uname().machine,
         "ONLY_ACTIVE_ARCH=YES",
+        "EXTRA_PACKAGER_ARGS=--max-workers 2",
         "CODE_SIGN_IDENTITY=-",
         "DEVELOPMENT_TEAM=",
+        *(["SKIP_BUNDLING=1"] if ui_test_only else []),
         "build-for-testing",
     )
-    app = PRODUCTS / "Release-iphonesimulator/TapeCut.app"
-    if not (app / "main.jsbundle").is_file() or not plistlib.loads(
+    if previous_bundle is not None and digest(bundle) != previous_bundle:
+        raise RuntimeError(
+            "A test-only rebuild changed the previously verified JavaScript bundle."
+        )
+    if not bundle.is_file() or not plistlib.loads(
         (app / "Info.plist").read_bytes()
     ).get("UIFileSharingEnabled"):
         raise RuntimeError(
@@ -149,13 +159,15 @@ def capture_requests(udid, data_dir, evidence, child, started):
     return seen
 
 
-def test(udid, evidence):
+def test(udid, evidence, xctestrun=None):
     runtime, device = booted_iphone(udid)
     udid = device["udid"]
     app = PRODUCTS / "Release-iphonesimulator/TapeCut.app"
     tests = [
         path
-        for path in PRODUCTS.glob("*.xctestrun")
+        for path in (
+            [xctestrun.resolve()] if xctestrun else PRODUCTS.glob("*.xctestrun")
+        )
         if "TapeCutSimulatorUITests" in str(plistlib.loads(path.read_bytes()))
     ]
     if len(tests) != 1:
@@ -306,9 +318,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("pods")
-    commands.add_parser("build")
+    compile_command = commands.add_parser("build")
+    compile_command.add_argument(
+        "--ui-test-only",
+        action="store_true",
+        help="rebuild an XCTest change with the existing verified app JavaScript bundle",
+    )
     verify = commands.add_parser("test")
     verify.add_argument("udid")
+    verify.add_argument(
+        "--xctestrun", type=Path, help="use a specific XCTest build specification"
+    )
     verify.add_argument(
         "evidence",
         type=Path,
@@ -318,9 +338,9 @@ def main():
     if args.action == "pods":
         setup_pods()
     elif args.action == "build":
-        build()
+        build(args.ui_test_only)
     else:
-        test(args.udid, args.evidence)
+        test(args.udid, args.evidence, args.xctestrun)
 
 
 if __name__ == "__main__":

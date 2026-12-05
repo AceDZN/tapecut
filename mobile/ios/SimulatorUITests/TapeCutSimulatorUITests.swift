@@ -120,7 +120,7 @@ final class TapeCutSimulatorUITests: XCTestCase {
         try require(app.staticTexts["First cut.wav"])
         try tap(button("Save to Files"))
         try openFilesDocumentFolder()
-        try tap(app.navigationBars.buttons["Save"])
+        try tap(filesNavigation.buttons.matching(identifier: "Save").firstMatch, timeout: 45)
         try require(app.staticTexts["Saved"], timeout: 20)
         try tap(button("Done"))
     }
@@ -207,12 +207,15 @@ final class TapeCutSimulatorUITests: XCTestCase {
 
     private func pickFile(_ name: String) throws {
         let stem = (name as NSString).deletingPathExtension
-        let file = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label == %@ OR label == %@ OR label BEGINSWITH %@", name, stem, stem + ","
+        let ext = (name as NSString).pathExtension
+        let file = app.cells.matching(NSPredicate(
+            format: "identifier == %@ OR identifier == %@", "\(name), \(ext)", "\(stem), \(ext)"
         )).firstMatch
-        let open = app.navigationBars.buttons["Open"]
-        try openFilesDocumentFolder()
-        try tap(file, scrolling: true)
+        let open = filesNavigation.buttons.matching(identifier: "Open").firstMatch
+        if !file.exists {
+            try openFilesDocumentFolder()
+        }
+        try tap(file, timeout: 45)
         // The audio picker allows multiple selection and may offer Open after a
         // selection, whereas the project picker normally commits on the first tap.
         if open.waitForExistence(timeout: 2), open.isEnabled, open.isHittable {
@@ -220,31 +223,37 @@ final class TapeCutSimulatorUITests: XCTestCase {
         }
     }
 
+    private var filesNavigation: XCUIElement {
+        app.navigationBars.matching(identifier: "FullDocumentManagerViewControllerNavigationBar").firstMatch
+    }
+
     private func openFilesDocumentFolder() throws {
-        let tapeCutFolder = app.navigationBars["TapeCut"]
-        if tapeCutFolder.waitForExistence(timeout: 2) { return }
-        let local = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label == %@ OR label BEGINSWITH %@", "On My iPhone", "On My iPhone,"
+        let navigation = filesNavigation
+        try require(navigation, timeout: 45)
+        let tapeCutTitle = navigation.buttons.matching(identifier: "TapeCut, Actions Menu").firstMatch
+        let stationTile = app.cells.matching(identifier: "Station, wav").firstMatch
+        if tapeCutTitle.exists || stationTile.exists { return }
+        let localTitle = app.otherElements.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier ENDSWITH %@",
+            "DOC.browsingRoot ", "Title: On My iPhone"
         )).firstMatch
-        let tapeCut = app.descendants(matching: .any).matching(NSPredicate(
+        let browseTitle = navigation.staticTexts.matching(identifier: "Browse").firstMatch
+        let local = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@", "On My iPhone"
+        )).firstMatch
+        let tapeCut = app.cells.matching(NSPredicate(
             format: "label == %@ OR label BEGINSWITH %@", "TapeCut", "TapeCut,"
         )).firstMatch
-        try wait("Files picker exposes TapeCut or a browse control") {
-            tapeCutFolder.exists || local.isHittable || tapeCut.isHittable ||
-            self.app.tabBars.buttons["Browse"].isHittable ||
-            self.app.navigationBars.buttons["Browse"].isHittable
+        if !localTitle.exists {
+            if !browseTitle.exists {
+                try tap(button("Browse"), timeout: 45)
+            }
+            if tapeCutTitle.exists || stationTile.exists { return }
+            if !localTitle.exists {
+                try tap(local, timeout: 45)
+            }
         }
-        if tapeCutFolder.exists { return }
-        if !local.isHittable, !tapeCut.isHittable {
-            let browseTab = app.tabBars.buttons["Browse"]
-            let browseBack = app.navigationBars.buttons["Browse"]
-            try tap(browseBack.isHittable ? browseBack : browseTab)
-        }
-        if !app.navigationBars["On My iPhone"].exists, !tapeCut.isHittable {
-            try tap(local, scrolling: true)
-        }
-        try tap(tapeCut, scrolling: true)
-        try require(tapeCutFolder)
+        try tap(tapeCut, timeout: 45)
     }
 
     private func capture(_ slug: String) throws {

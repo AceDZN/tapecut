@@ -1,0 +1,4 @@
+Placement start frame 288000; leading-silence peak 1 LSB
+/Users/acedzn/Library/Developer/CoreSimulator/Devices/ED926A0D-6872-4E3D-BDD4-952FA91BBD70/data/Containers/Data/Application/DEC13362-010E-4A53-BBF4-29F7C65E5DE3/Documents/First cut.wav: 432000 frames (9.000 s), 2 channels at 48000 Hz
+Peak 24000 LSB, predicted gain 0.000 dB, peak error 1.459 LSB, relative RMS error 0.000151, correlation 0.99999999
+1728044 bytes, SHA-256 8745f843dbad59d540e142972baf718875e794f615173d892bc8a41363fab728

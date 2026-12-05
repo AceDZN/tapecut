@@ -1,0 +1,3 @@
+/Users/acedzn/Library/Developer/CoreSimulator/Devices/ED926A0D-6872-4E3D-BDD4-952FA91BBD70/data/Containers/Data/Application/DEC13362-010E-4A53-BBF4-29F7C65E5DE3/Library/Application Support/TapeCut/Exports/export-1796487741673-d3rmfs44/Night bus.mp3: 576000 frames (12.000 s), 2 channels at 48000 Hz
+Peak 26497 LSB, predicted gain 4.005 dB, peak error 1089.712 LSB, relative RMS error 0.031854, correlation 0.99994070
+289152 bytes, SHA-256 709a12565009ec27341994862bb9da87b074df8a970a26c9a083a7dcd9f56918

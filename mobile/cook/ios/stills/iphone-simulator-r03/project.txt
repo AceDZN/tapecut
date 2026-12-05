@@ -1,0 +1,16 @@
+{
+  "project": "First cut",
+  "revision": 6,
+  "clips": 1,
+  "placement": "present",
+  "matchingClips": [
+    {
+      "clip": "Station",
+      "source": "Station.wav",
+      "track": "Voice",
+      "inFrame": 144000,
+      "outFrame": 288000,
+      "startFrame": 288000
+    }
+  ]
+}

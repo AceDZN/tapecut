@@ -1,4 +1,5 @@
-"""Place each host capture beside its approved viewport without native system bars."""
+"""Place native or host captures beside the corresponding approved viewport."""
+import json
 import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -30,7 +31,10 @@ def compare(name, board, box, round_name):
     capture = RUN / 'stills' / round_name / f'{name}.png'
     if not capture.exists():
         return
-    target = Image.open(REFS / f'{board}.png').convert('RGB').crop(box)
+    reference = Image.open(REFS / f'{board}.png').convert('RGB')
+    simulator = round_name.startswith('iphone-simulator')
+    # Original simctl captures include the system bars. Keep those rows on the board too.
+    target = reference.crop((box[0], 0, box[2], reference.height) if simulator else box)
     current = Image.open(capture).convert('RGB')
     height_limit = {'tablet': 760, 'landscape': 430}.get(name, 825)
 
@@ -44,6 +48,9 @@ def compare(name, board, box, round_name):
     font = ImageFont.load_default(size=15)
     draw.text((gap, 10), f'Approved {board[:3]}', fill='#fff6e5', font=font)
     running = 'Native UIKit · Mac Catalyst' if round_name.startswith('catalyst') else 'Host presentation · iOS styles'
+    if simulator:
+        host = json.loads((capture.parent / 'host.json').read_text())
+        running = host['device']['name'] + ' · iPhone Simulator'
     draw.text((target.width + gap * 2, 10), running, fill='#fff6e5', font=font)
     sheet.paste(target, (gap, title))
     sheet.paste(current, (target.width + gap * 2, title))
@@ -56,5 +63,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('round', default='r01', nargs='?')
     round_name = parser.parse_args().round
-    for title, (reference, bounds) in PAIRS.items():
+    pairs = PAIRS
+    if round_name.startswith('iphone-simulator'):
+        pairs = {shot: PAIRS[ref] for shot, ref in {
+            'projects': 'projects-populated', 'arrange-night-bus': 'arrange',
+            'sampler-station-3s-6s': 'sampler-3s-6s', 'placement-result': 'placement-result',
+            'mix': 'mix', 'export-ready': 'export-ready',
+        }.items()}
+    for title, (reference, bounds) in pairs.items():
         compare(title, reference, bounds, round_name)
