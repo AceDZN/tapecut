@@ -159,6 +159,7 @@ final class TapeCutRender {
     let plan: OpaquePointer
     let sourceIDs: [String]
     let assetIdentities: [String]
+    private let audibleClips: [TapeCutClip]
     private let reader: TapeCutPCMReader
     private var readError: Error?
     private var cancelled: () -> Bool = { false }
@@ -207,6 +208,7 @@ final class TapeCutRender {
         trackIDs = tracks
         self.plan = plan
         reader = TapeCutPCMReader(assets: assets, sources: sources)
+        audibleClips = clips.filter { $0.gain > 0 && gains[Int($0.track)] > 0 }
         sourceIDs = sources.map(\.id)
         assetIdentities = sources.map(\.cacheKey)
         meterScratch = [Float](repeating: 0, count: tracks.count * Int(TAPECUT_BLOCK_FRAMES) * 2)
@@ -214,6 +216,27 @@ final class TapeCutRender {
     }
 
     deinit { tapecut_plan_destroy(plan) }
+
+    /// Read upcoming pages without touching the mixer's mutable render state.
+    func prefetch(_ windows: [Range<Int64>], cancelled: () -> Bool) throws {
+        let size = TapeCutDecoder.pageFrames
+        var requests: [(source: Int, start: Int64)] = []
+        for window in windows {
+            var upcoming: [(timeline: Int64, source: Int, start: Int64)] = []
+            for clip in audibleClips {
+                let first = max(window.lowerBound, clip.timeline_start)
+                let end = min(window.upperBound, clip.timeline_start + clip.frames)
+                guard first < end else { continue }
+                let sourceFirst = clip.source_start + first - clip.timeline_start
+                let sourceEnd = sourceFirst + end - first
+                for page in stride(from: sourceFirst / size * size, to: sourceEnd, by: Int(size)) {
+                    upcoming.append((first + max(0, page - sourceFirst), Int(clip.source), page))
+                }
+            }
+            requests += upcoming.sorted { $0.timeline < $1.timeline }.map { ($0.source, $0.start) }
+        }
+        try reader.prefetch(requests, cancelled: cancelled)
+    }
 
     func mix(window: Range<Int64>, start: Int64, frames: Int, output: UnsafeMutablePointer<Float>,
              cancelled: @escaping () -> Bool = { false }) throws {

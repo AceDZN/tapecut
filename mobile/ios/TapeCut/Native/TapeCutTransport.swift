@@ -10,6 +10,7 @@ import UIKit
 private final class TapeCutPlaybackStream: @unchecked Sendable {
     let output: TapeCutOutput
     private let queue = DispatchQueue(label: "org.tapecut.playback.prefetch", qos: .userInteractive)
+    private let lookaheadQueue = DispatchQueue(label: "org.tapecut.playback.lookahead", qos: .userInitiated)
     private let stopLock = NSLock()
     private var stopped = false
     private let meterLock = NSLock()
@@ -23,7 +24,11 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
     private var previous: (render: TapeCutRender, window: Range<Int64>, frames: Int)?
     private let failed: (Error) -> Void
     private let drained: () -> Void
-    private let preroll = 4096
+    private let startupFrames = 12_288
+    private let refillFrames = 4096
+    private let lookaheadFrames = Int64(TapeCutDecoder.rate) * 2
+    private var lastLookahead: Int64?
+    private var lookingAhead = false
     private var samples = [Float](repeating: 0, count: Int(TAPECUT_BLOCK_FRAMES) * 2)
     private var from = [Float](repeating: 0, count: 480)
 
@@ -43,7 +48,8 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             queue.async { [self] in
                 do {
-                    try fill()
+                    try render.prefetch(upcoming(from: next), cancelled: { self.isStopped })
+                    try fill(to: startupFrames)
                     continuation.resume()
                 } catch {
                     continuation.resume(throwing: error)
@@ -53,7 +59,7 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
     }
 
     func run() {
-        queue.async { [self] in
+        queue.sync { [self] in
             guard !isStopped else { return }
             let worker = DispatchSource.makeTimerSource(queue: queue)
             worker.schedule(deadline: .now(), repeating: .milliseconds(7), leeway: .milliseconds(2))
@@ -87,6 +93,7 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
             window = range
             repeatRange = loop
             self.revision = revision
+            lastLookahead = nil
             output.markUnfinished()
         }
     }
@@ -121,7 +128,10 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
             stop()
             failed(TapeCutError("Audio preparation fell behind. Tap Play to resume."))
         } else {
-            do { try fill() }
+            do {
+                try fill(to: refillFrames)
+                prefetchAhead()
+            }
             catch {
                 guard !isStopped else { return }
                 stop()
@@ -130,13 +140,42 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
         }
     }
 
-    private func fill() throws {
-        while output.bufferedFrames < preroll, !isStopped {
+    private func upcoming(from position: Int64) -> [Range<Int64>] {
+        let first = repeatRange && position == window.upperBound ? window.lowerBound : position
+        guard window.contains(first) else { return [] }
+        let end = min(window.upperBound, first + lookaheadFrames)
+        let wrapped = min(first, window.lowerBound + lookaheadFrames - (end - first))
+        if repeatRange && wrapped > window.lowerBound {
+            return [first..<end, window.lowerBound..<wrapped]
+        }
+        return [first..<end]
+    }
+
+    private func prefetchAhead() {
+        guard !lookingAhead,
+              lastLookahead.map({ abs(next - $0) >= Int64(TapeCutDecoder.rate) / 2 }) ?? true else { return }
+        let windows = upcoming(from: next)
+        guard !windows.isEmpty else { return }
+        let current = render
+        lastLookahead = next
+        lookingAhead = true
+        lookaheadQueue.async { [self] in
+            // Lookahead is opportunistic. The producer still checks and
+            // reports a decoding error if that page is needed for playback.
+            try? current.prefetch(windows, cancelled: { self.isStopped })
+            queue.async { [self] in lookingAhead = false }
+        }
+    }
+
+    private func fill(to target: Int) throws {
+        while !isStopped {
+            let needed = target - Int(output.bufferedFrames)
+            guard needed > 0 else { break }
             if !window.contains(next) {
                 if repeatRange && !window.isEmpty { next = window.lowerBound }
                 else { output.markFinished(); break }
             }
-            let count = Int(min(Int64(TAPECUT_BLOCK_FRAMES), window.upperBound - next))
+            let count = Int(min(Int64(needed), Int64(TAPECUT_BLOCK_FRAMES), window.upperBound - next))
             guard count > 0 else { output.markFinished(); break }
             try samples.withUnsafeMutableBufferPointer { [self] target in
                 let meters = try render.mixMetered(window: window, start: next, frames: count,
@@ -164,6 +203,10 @@ private final class TapeCutPlaybackStream: @unchecked Sendable {
                 if !meters.isEmpty { updateMeters(meters) }
             }
             next += Int64(count)
+            if !repeatRange && next == window.upperBound {
+                output.markFinished()
+                break
+            }
         }
     }
 }
@@ -333,8 +376,12 @@ final class TapeCutTransport {
         try session.setCategory(.playback, mode: .default)
         try? session.setPreferredIOBufferDuration(0.01)
         try session.setActive(true)
+        // AVAudioEngine can pull audio before start() returns.
+        prepared.run()
         do { try prepared.output.start() }
         catch {
+            prepared.stop()
+            prepared.output.stop()
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
             throw TapeCutError("Could not start audio output. Check your audio route and tap Play.")
         }
@@ -342,7 +389,6 @@ final class TapeCutTransport {
         starting = false
         savedProject = project
         playingRevision = projectRevision
-        prepared.run()
         refreshNowPlaying()
         remoteUpdate?.invalidate()
         remoteUpdate = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in

@@ -275,11 +275,12 @@ struct TapeCutPCMSource {
     let decoder: TapeCutDecoder
 }
 
-/// Thread-confined hot cache with up to 24 MiB resident PCM. The audio callback
-/// consumes the result through an SPSC ring and never invokes this reader.
+/// Hot cache shared by the playback producer and its lookahead worker.
+/// The audio callback consumes the SPSC ring and never invokes this reader.
 final class TapeCutPCMReader {
     private let assets: TapeCutAssets
     private let sources: [TapeCutPCMSource]
+    private let lock = NSLock()
     private struct PageKey: Hashable { let source: Int; let start: Int64 }
     private var pages: [PageKey: (data: Data, used: UInt64)] = [:]
     private var used: UInt64 = 0
@@ -289,6 +290,46 @@ final class TapeCutPCMReader {
     init(assets: TapeCutAssets, sources: [TapeCutPCMSource]) {
         self.assets = assets
         self.sources = sources
+    }
+
+    func prefetch(_ requests: [(source: Int, start: Int64)], cancelled: () -> Bool) throws {
+        var seen: Set<PageKey> = []
+        for request in requests {
+            guard !cancelled(), seen.count < 24 else { return }
+            let key = PageKey(source: request.source, start: request.start)
+            if seen.insert(key).inserted { _ = try page(key, cancelled: cancelled) }
+        }
+    }
+
+    private func page(_ key: PageKey, cancelled: () -> Bool) throws -> Data {
+        lock.lock()
+        if let cached = pages[key] {
+            used &+= 1
+            pages[key] = (cached.data, used)
+            lock.unlock()
+            return cached.data
+        }
+        lock.unlock()
+
+        // Independent decoder reads happen outside the lock. If the mixer
+        // reaches a page before lookahead finishes, either result can fill it.
+        let data = try assets.cachePage(sources[key.source], start: key.start, cancelled: cancelled)
+        lock.lock()
+        defer { lock.unlock() }
+        used &+= 1
+        if let cached = pages[key] {
+            pages[key] = (cached.data, used)
+            return cached.data
+        }
+        if bytes > limit - data.count {
+            for (oldKey, value) in pages.sorted(by: { $0.value.used < $1.value.used }) where bytes > limit - data.count {
+                pages.removeValue(forKey: oldKey)
+                bytes -= value.data.count
+            }
+        }
+        bytes += data.count
+        pages[key] = (data, used)
+        return data
     }
 
     func read(source: Int, start: Int64, frames: Int,
@@ -302,21 +343,7 @@ final class TapeCutPCMReader {
         while first < end {
             let pageStart = first / TapeCutDecoder.pageFrames * TapeCutDecoder.pageFrames
             let key = PageKey(source: source, start: pageStart)
-            let data: Data
-            if let cached = pages[key]?.data {
-                data = cached
-            } else {
-                data = try assets.cachePage(sources[source], start: pageStart, cancelled: cancelled)
-                if bytes > limit - data.count {
-                    for (key, value) in pages.sorted(by: { $0.value.used < $1.value.used }) where bytes > limit - data.count {
-                        pages.removeValue(forKey: key)
-                        bytes -= value.data.count
-                    }
-                }
-                bytes += data.count
-            }
-            used &+= 1
-            pages[key] = (data, used)
+            let data = try page(key, cancelled: cancelled)
             let count = min(end - first, pageStart + TapeCutDecoder.pageFrames - first)
             let offset = Int(first - pageStart) * 8
             let destination = output.advanced(by: Int(first - start) * 2)
