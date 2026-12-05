@@ -4,9 +4,9 @@ The shared React Native app is registered as `TapeCut`. Its iOS target opens pro
 
 [Verification receipts](VERIFICATION.txt) include test results, output sizes and file digests.
 
-The shipping Swift AppDelegate, generated TurboModule provider, Fabric, Hermes, native SVG, safe-area components and native audio service were built and run together on Apple Silicon through Mac Catalyst. This verification build has a separate sandbox and identifier. Xcode iPhone/iPad installation and the physical-device gates below remain open.
+The shipping Swift AppDelegate, generated TurboModule provider, Fabric, Hermes, native SVG, safe-area components and native audio service were built and run together on Apple Silicon through Mac Catalyst. The Catalyst verification build has its own sandbox and identifier. The Release app has also passed the [dedicated iPhone Simulator journey](SIMULATOR.md). Physical iPhone/iPad installation and hardware checks remain open.
 
-## Original native screens
+## Original Mac Catalyst screens
 
 These are unaltered Window Server captures of the TapeCut verification app on macOS 15.0.1 arm64, using the macOS 15.2 SDK and an iOS 17 Mac Catalyst deployment target. The compact app window is 390 × 845 UIKit points and the original image is 600 × 1300 display pixels.
 
@@ -86,8 +86,10 @@ For a physical installation, select the signing team for the TapeCut target in t
 
 A split inside a fade currently offers an actionable explanation. Portable v1 can preserve the outer fade on an ordinary split. A split through an active equal-power envelope would require both mobile renderers to agree on an additional envelope offset. Per-screen visual scores reach 7–9 across the final native captures; use the recorded evidence when deciding release readiness.
 
-## Dedicated iPhone Simulator follow-up
+## Dedicated iPhone Simulator result
 
-The dedicated iPhone 16 running iOS 18.3.1 (22D8075) passed the real Release XCTest in 363.979 seconds. Xcode 16.2 (16C5032a) built against SDK 18.2. The recorded workflow opened the system Files picker twice, paused Station.wav at a 3–6 second selection, placed the clip at 6 seconds, undid and redid the edit, terminated and relaunched TapeCut, muted and restored Voice, and rendered and saved through the native interfaces. SQLite preserved the exact [144000,288000) source interval at frame 288000. The saved nine-second WAV matched predicted PCM bytes. The twelve-second MP3 matched the independently produced Android file byte-for-byte.
+The final Release XCTest passed in 187.304 seconds with zero failures on the iPhone 16 Simulator running iOS 18.3.1 (22D8075). Xcode 16.2 (16C5032a) built against SDK 18.2. The journey imported both fixtures through Files, previewed and paused Station.wav at 3–6 s, placed the clip at 6 s on Voice, undid and redid the edit, terminated and relaunched TapeCut, muted and restored Voice, saved a WAV through Files, and presented the native share sheet for the MP3. [Six raw simctl frames](SHOTS.md#current-iphone-simulator-captures) · [Simulator report](SIMULATOR.md) · [Reproduction commands](../../ios/HostTests/Simulator/README.md)
 
-Six original simctl PNGs, file verification receipts and the full test log are available in the [first passing iPhone run](stills/iphone-simulator-r03). Board review identified the Export badge intersecting the Dynamic Island and early truncation of a short clip label. A corrective pass is underway. The [iPhone verification log](SIMULATOR.md) records the build and follow-up, and the [runner](../../ios/HostTests/Simulator/README.md) documents reproduction. Mac Catalyst captures remain labeled separately.
+SQLite retained source frames [144000,288000) at timeline frame 288000. The nine-second WAV matched predicted PCM bytes. The twelve-second MP3 matched the independent Android file byte-for-byte. The same files and edit were recovered in both successful runs. The final build reused the original executable and frameworks, and its two JavaScript changes match commit `d1335ef`. [Build identity](stills/iphone-simulator-r05/source-provenance.json) · [Audio and screenshot hashes](stills/iphone-simulator-r05/checksums.json)
+
+The final selected clip reads “Station” and the 64 pt Export badge clears the Dynamic Island. The [six final board pairs](compare/iphone-simulator-r05), [first passing captures](stills/iphone-simulator-r03) and [scroll-position diagnostic](stills/iphone-simulator-r04/RESULT.md) preserve the comparison.

@@ -33,4 +33,19 @@ Use the running app with the original fixture audio. Capture Projects, Arrange, 
 
 Chromium presents 390 × 780 logical pixels for phone scenes, 780 × 390 for compact landscape and a separate tablet viewport. The production Catalyst host uses the iOS RN bundle in 390 × 845 logical points with actual UIKit, Fabric and Hermes. See `stills/*/checks.txt` for exact fixtures and `compare/` for side-by-side pairs. Raw `catalyst-r01` images have a capture gamma error. Color judgments use the later sRGB native captures.
 
-The original Window Server captures in `stills/catalyst-r03` and `stills/catalyst-final` are the native visual evidence. See `stills/catalyst-r03/README.md` for the pressable-label omission in the alternate CALayer capture path. Full-resolution Window Server originals are retained before comparison scaling.
+The original Window Server captures in `stills/catalyst-r03` and `stills/catalyst-final` document the native Mac Catalyst window. See `stills/catalyst-r03/README.md` for the pressable-label omission in the alternate CALayer capture path. Full-resolution Window Server originals are retained before comparison scaling.
+
+## Current iPhone Simulator captures
+
+The dedicated iPhone 16 ran iOS 18.3.1 at 393 × 852 points. Every original below is a full 1179 × 2556 simctl PNG from the final passing Release journey (r05).
+
+| Live state | Raw iPhone frame | Approved board pair |
+| --- | --- | --- |
+| Projects | [PNG](stills/iphone-simulator-r05/projects.png) | [R02](compare/iphone-simulator-r05/projects.jpg) |
+| Night bus Arrange at 6 s | [PNG](stills/iphone-simulator-r05/arrange-night-bus.png) | [R01](compare/iphone-simulator-r05/arrange-night-bus.jpg) |
+| Station.wav Sampler paused at 3–6 s | [PNG](stills/iphone-simulator-r05/sampler-station-3s-6s.png) | [R01](compare/iphone-simulator-r05/sampler-station-3s-6s.jpg) |
+| Station placed on Voice at 6 s | [PNG](stills/iphone-simulator-r05/placement-result.png) | [R22](compare/iphone-simulator-r05/placement-result.jpg) |
+| Night bus Mix | [PNG](stills/iphone-simulator-r05/mix.png) | [R05](compare/iphone-simulator-r05/mix.jpg) |
+| Night bus MP3 ready to share or save | [PNG](stills/iphone-simulator-r05/export-ready.png) | [R06](compare/iphone-simulator-r05/export-ready.jpg) |
+
+The first passing run and the genuine top-of-page Export diagnostic are retained for comparison. [First-pass originals](stills/iphone-simulator-r03) · [Scroll diagnostic](stills/iphone-simulator-r04/RESULT.md) · [Final simulator verification](SIMULATOR.md)

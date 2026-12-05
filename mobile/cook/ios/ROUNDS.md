@@ -86,3 +86,13 @@ The final checkout rebuilt, passed strict recursive code-signature verification,
 ## iPhone Simulator follow-up · 12:16 UTC
 
 A separate verification pass was requested after the initial handoff. The coordinator owns the Xcode 16.2 installation, first launch, runtime and dedicated simulator boot. The shared TapeCut scheme now has a simulator-only XCUITest target. Fresh Sol implementation and review covered scheme wiring, Files staging, exact UI controls, saved-audio checks and the six raw simctl screenshot milestones. The PM verified CocoaPods 1.15.2, native module registration, scheme/source references, Swift parsing, screenshot milestone agreement, TypeScript and all 16 Jest tests. The native iPhone SDK and booted iPhone were still unavailable during preparation. The [simulator runner](../../ios/HostTests/Simulator/README.md) records the stages and evidence paths.
+
+### iPhone Simulator scope check · 16:43 UTC
+
+At minute 90 of the Xcode-ready verification phase, the requested Release build, device-specific UI test, six raw captures, independent PCM/MP3 checks and restored SQLite placement had all passed on the dedicated iPhone 16. The remaining follow-up is restricted to two reviewed layout fixes. The diagnostic reproduced the original badge overlap on a freshly rendered MP3 and after scrolling to top. The corrected JavaScript is built from the PR baseline with only modal safe-area and clip-label changes; the original r03 signed app and all media are preserved for comparison.
+
+### iPhone correction and handoff · 17:01 UTC
+
+A second full run passed on the same iPhone 16 in 187.304 s with zero failures. A test attempt using an older local picker selector had ended before import. The successful repeat used the exact test runner from the first passing journey. The locally signed r03 native shell and 35 identical framework files hosted only the two reviewed JavaScript changes. A second independent Metro build produced identical JavaScript. The installed native executable, frameworks and Hermes bytecode were verified again after XCTest.
+
+The fresh board review confirmed the entire 192 px Export badge clears the Island and the selected three-second clip shows “Station.” Arrange, Sampler and Mix match the r03 pixels. Projects reflects the new edit time. The saved WAV and rendered MP3 matched byte-for-byte across both runs. SQLite retained the same clip coordinates and revision. [Originals, audio, device manifest, test log and digests](stills/iphone-simulator-r05) · [Board comparisons](compare/iphone-simulator-r05) · [Top-of-page diagnostic](stills/iphone-simulator-r04/RESULT.md).

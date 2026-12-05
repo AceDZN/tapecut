@@ -71,3 +71,13 @@ Final checkout, 2026-12-05 11:25 UTC
 Catalyst build.sh exit 0; codesign --verify --deep --strict exit 0.
 Fresh Catalyst process 83236 responded to the UIKit probe; Projects, Settings, New project and First cut were present.
 xcrun --find simctl and xcrun --sdk iphoneos --show-sdk-path both reported unavailable.
+
+iPhone Simulator Release — 2026-12-05
+Xcode 16.2 (16C5032a), SDK 18.2, iPhone 16 iOS 18.3.1 (22D8075), arm64.
+First passing UI journey r03: 363.979 s, 0 failures. Corrected UI journey r05: 187.304 s, 0 failures.
+Post-test installed app verification, native and framework digests: stills/iphone-simulator-r05/source-provenance.json
+Both runs saved identical stereo 48 kHz PCM16 WAV (432000 frames, 1728044 bytes) and stereo 48 kHz MP3 (576000 decoded frames, 289152 bytes).
+WAV SHA-256 8745f843dbad59d540e142972baf718875e794f615173d892bc8a41363fab728
+MP3 SHA-256 709a12565009ec27341994862bb9da87b074df8a970a26c9a083a7dcd9f56918
+SQLite recovered First cut revision 6, one Station.wav clip, source [144000,288000), timeline frame 288000, Voice.
+Raw simulator screenshot hashes, build metadata and exact sample verification are under stills/iphone-simulator-r05/.
