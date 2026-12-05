@@ -7,29 +7,29 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C80B921A6F3F58F76C31292 /* libPods-TapeCut.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-TapeCut.a */; };
-		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		246A0CD60A29ED70420DE432 /* TapeCutAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CB79A84922DF4AD83D4EA5 /* TapeCutAssets.swift */; };
-		9803F9F786037C51D1AD9C4A /* TapeCutDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637E86A34D3A61D67A1A2D3F /* TapeCutDecoder.swift */; };
-		44A5DE969462AD10AF420685 /* TapeCutDocuments.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62C83A3B64F7A0BBBAED7BB /* TapeCutDocuments.swift */; };
-		E5E824A4F7A97EB19E972110 /* TapeCutService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2254DFB80451BCB356069A55 /* TapeCutService.swift */; };
-		136D067B45EADF766B2B7433 /* TapeCutRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16529FB419652BC40A4DD97 /* TapeCutRender.swift */; };
-		D3E296875DA70D5B711DFAA6 /* TapeCutExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F88F2014254908414F8459E /* TapeCutExport.swift */; };
-		7A76F435C856E60A33C1AC8B /* TapeCutBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFAB61B7616F94A35A9BC0E1 /* TapeCutBundle.swift */; };
-		3652791C0530D0F9E78EE4F7 /* TapeCutPlayback.mm in Sources */ = {isa = PBXBuildFile; fileRef = 982B34FE4D4D0CE22F06AB4A /* TapeCutPlayback.mm */; };
-		CB8368960A6A00A2254E9A75 /* TapeCutNative.mm in Sources */ = {isa = PBXBuildFile; fileRef = 057C03BD975CD65191E49C33 /* TapeCutNative.mm */; };
-		F75C265C427280D00C4048DC /* TapeCutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6085C43A9CB9BF499B68305 /* TapeCutStore.swift */; };
-		5239622334737D7475FB85AC /* TapeCutDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1173DF31EABA99594469A4E6 /* TapeCutDatabase.swift */; };
-		B1BB206DA04DBD46F88CCFC1 /* tapecut_renderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8D1D7C083645DBA892CB367 /* tapecut_renderer.cpp */; };
-		37A297E7C3706A2EF5A07140 /* tapecut_resample.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EEB30B14425F7C6648C1691D /* tapecut_resample.cpp */; };
-		1C370B8CA3E8E605683DEB9E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
-		AF4B2610A180D828DE83CA32 /* TapeCutTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B3A95A096BB0DCB22547AF /* TapeCutTransport.swift */; };
-		8859B0DFB244763BE17D70EE /* TapeCutZip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A743414D6834170F5F8C38 /* TapeCutZip.swift */; };
-		68E5E58129D49A0CBFF27799 /* TapeCutImportJobs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F12702D01C24109FDD0096 /* TapeCutImportJobs.swift */; };
-		4F9FA5B88DDC101E2B53C931 /* TapeCutWaveforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB28B41067E40964B1D0DCA5 /* TapeCutWaveforms.swift */; };
 		08C09C610084F3F7AA61085B /* TapeCutSimulatorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA4584A8EFE6B3EA844B54B3 /* TapeCutSimulatorUITests.swift */; };
+		0C80B921A6F3F58F76C31292 /* libPods-TapeCut.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-TapeCut.a */; };
+		136D067B45EADF766B2B7433 /* TapeCutRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16529FB419652BC40A4DD97 /* TapeCutRender.swift */; };
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1C370B8CA3E8E605683DEB9E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		246A0CD60A29ED70420DE432 /* TapeCutAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CB79A84922DF4AD83D4EA5 /* TapeCutAssets.swift */; };
+		3652791C0530D0F9E78EE4F7 /* TapeCutPlayback.mm in Sources */ = {isa = PBXBuildFile; fileRef = 982B34FE4D4D0CE22F06AB4A /* TapeCutPlayback.mm */; };
+		37A297E7C3706A2EF5A07140 /* tapecut_resample.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EEB30B14425F7C6648C1691D /* tapecut_resample.cpp */; };
+		44A5DE969462AD10AF420685 /* TapeCutDocuments.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62C83A3B64F7A0BBBAED7BB /* TapeCutDocuments.swift */; };
+		4F9FA5B88DDC101E2B53C931 /* TapeCutWaveforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB28B41067E40964B1D0DCA5 /* TapeCutWaveforms.swift */; };
+		5239622334737D7475FB85AC /* TapeCutDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1173DF31EABA99594469A4E6 /* TapeCutDatabase.swift */; };
+		68E5E58129D49A0CBFF27799 /* TapeCutImportJobs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F12702D01C24109FDD0096 /* TapeCutImportJobs.swift */; };
+		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		7A76F435C856E60A33C1AC8B /* TapeCutBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFAB61B7616F94A35A9BC0E1 /* TapeCutBundle.swift */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8859B0DFB244763BE17D70EE /* TapeCutZip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A743414D6834170F5F8C38 /* TapeCutZip.swift */; };
+		9803F9F786037C51D1AD9C4A /* TapeCutDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637E86A34D3A61D67A1A2D3F /* TapeCutDecoder.swift */; };
+		AF4B2610A180D828DE83CA32 /* TapeCutTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B3A95A096BB0DCB22547AF /* TapeCutTransport.swift */; };
+		B1BB206DA04DBD46F88CCFC1 /* tapecut_renderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8D1D7C083645DBA892CB367 /* tapecut_renderer.cpp */; };
+		CB8368960A6A00A2254E9A75 /* TapeCutNative.mm in Sources */ = {isa = PBXBuildFile; fileRef = 057C03BD975CD65191E49C33 /* TapeCutNative.mm */; };
+		D3E296875DA70D5B711DFAA6 /* TapeCutExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F88F2014254908414F8459E /* TapeCutExport.swift */; };
+		E5E824A4F7A97EB19E972110 /* TapeCutService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2254DFB80451BCB356069A55 /* TapeCutService.swift */; };
+		F75C265C427280D00C4048DC /* TapeCutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6085C43A9CB9BF499B68305 /* TapeCutStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,50 +43,50 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		057C03BD975CD65191E49C33 /* TapeCutNative.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = TapeCutNative.mm; path = TapeCut/Native/TapeCutNative.mm; sourceTree = SOURCE_ROOT; };
+		1173DF31EABA99594469A4E6 /* TapeCutDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutDatabase.swift; path = TapeCut/Database/TapeCutDatabase.swift; sourceTree = SOURCE_ROOT; };
 		13B07F961A680F5B00A75B9A /* TapeCut.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapeCut.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = TapeCut/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = TapeCut/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = TapeCut/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2254DFB80451BCB356069A55 /* TapeCutService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutService.swift; path = TapeCut/Native/TapeCutService.swift; sourceTree = SOURCE_ROOT; };
+		32CB79A84922DF4AD83D4EA5 /* TapeCutAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutAssets.swift; path = TapeCut/Native/TapeCutAssets.swift; sourceTree = SOURCE_ROOT; };
+		36B3A95A096BB0DCB22547AF /* TapeCutTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutTransport.swift; path = TapeCut/Native/TapeCutTransport.swift; sourceTree = SOURCE_ROOT; };
 		3B4392A12AC88292D35C810B /* Pods-TapeCut.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TapeCut.debug.xcconfig"; path = "Target Support Files/Pods-TapeCut/Pods-TapeCut.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-TapeCut.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TapeCut.release.xcconfig"; path = "Target Support Files/Pods-TapeCut/Pods-TapeCut.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-TapeCut.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TapeCut.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F88F2014254908414F8459E /* TapeCutExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutExport.swift; path = TapeCut/Native/TapeCutExport.swift; sourceTree = SOURCE_ROOT; };
+		637E86A34D3A61D67A1A2D3F /* TapeCutDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutDecoder.swift; path = TapeCut/Native/TapeCutDecoder.swift; sourceTree = SOURCE_ROOT; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = TapeCut/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = TapeCut/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		32CB79A84922DF4AD83D4EA5 /* TapeCutAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutAssets.swift"; path = "TapeCut/Native/TapeCutAssets.swift"; sourceTree = SOURCE_ROOT; };
-		637E86A34D3A61D67A1A2D3F /* TapeCutDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutDecoder.swift"; path = "TapeCut/Native/TapeCutDecoder.swift"; sourceTree = SOURCE_ROOT; };
-		B62C83A3B64F7A0BBBAED7BB /* TapeCutDocuments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutDocuments.swift"; path = "TapeCut/Native/TapeCutDocuments.swift"; sourceTree = SOURCE_ROOT; };
-		2254DFB80451BCB356069A55 /* TapeCutService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutService.swift"; path = "TapeCut/Native/TapeCutService.swift"; sourceTree = SOURCE_ROOT; };
-		A16529FB419652BC40A4DD97 /* TapeCutRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutRender.swift"; path = "TapeCut/Native/TapeCutRender.swift"; sourceTree = SOURCE_ROOT; };
-		5F88F2014254908414F8459E /* TapeCutExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutExport.swift"; path = "TapeCut/Native/TapeCutExport.swift"; sourceTree = SOURCE_ROOT; };
-		CFAB61B7616F94A35A9BC0E1 /* TapeCutBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutBundle.swift"; path = "TapeCut/Native/TapeCutBundle.swift"; sourceTree = SOURCE_ROOT; };
-		982B34FE4D4D0CE22F06AB4A /* TapeCutPlayback.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "TapeCutPlayback.mm"; path = "TapeCut/Native/TapeCutPlayback.mm"; sourceTree = SOURCE_ROOT; };
-		057C03BD975CD65191E49C33 /* TapeCutNative.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "TapeCutNative.mm"; path = "TapeCut/Native/TapeCutNative.mm"; sourceTree = SOURCE_ROOT; };
-		A6085C43A9CB9BF499B68305 /* TapeCutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutStore.swift"; path = "TapeCut/Native/TapeCutStore.swift"; sourceTree = SOURCE_ROOT; };
-		1173DF31EABA99594469A4E6 /* TapeCutDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutDatabase.swift"; path = "TapeCut/Database/TapeCutDatabase.swift"; sourceTree = SOURCE_ROOT; };
-		F8D1D7C083645DBA892CB367 /* tapecut_renderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "tapecut_renderer.cpp"; path = "../../packages/native-audio/src/tapecut_renderer.cpp"; sourceTree = SOURCE_ROOT; };
-		EEB30B14425F7C6648C1691D /* tapecut_resample.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "tapecut_resample.cpp"; path = "../../packages/native-audio/src/tapecut_resample.cpp"; sourceTree = SOURCE_ROOT; };
-		36B3A95A096BB0DCB22547AF /* TapeCutTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutTransport.swift"; path = "TapeCut/Native/TapeCutTransport.swift"; sourceTree = SOURCE_ROOT; };
-		F6A743414D6834170F5F8C38 /* TapeCutZip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutZip.swift"; path = "TapeCut/Native/TapeCutZip.swift"; sourceTree = SOURCE_ROOT; };
-		83F12702D01C24109FDD0096 /* TapeCutImportJobs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutImportJobs.swift"; path = "TapeCut/Native/TapeCutImportJobs.swift"; sourceTree = SOURCE_ROOT; };
-		FB28B41067E40964B1D0DCA5 /* TapeCutWaveforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TapeCutWaveforms.swift"; path = "TapeCut/Native/TapeCutWaveforms.swift"; sourceTree = SOURCE_ROOT; };
+		83F12702D01C24109FDD0096 /* TapeCutImportJobs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutImportJobs.swift; path = TapeCut/Native/TapeCutImportJobs.swift; sourceTree = SOURCE_ROOT; };
+		982B34FE4D4D0CE22F06AB4A /* TapeCutPlayback.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = TapeCutPlayback.mm; path = TapeCut/Native/TapeCutPlayback.mm; sourceTree = SOURCE_ROOT; };
+		A16529FB419652BC40A4DD97 /* TapeCutRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutRender.swift; path = TapeCut/Native/TapeCutRender.swift; sourceTree = SOURCE_ROOT; };
+		A6085C43A9CB9BF499B68305 /* TapeCutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutStore.swift; path = TapeCut/Native/TapeCutStore.swift; sourceTree = SOURCE_ROOT; };
 		B1A174EB0AB518F1620F23E2 /* TapeCutSimulatorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TapeCutSimulatorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B62C83A3B64F7A0BBBAED7BB /* TapeCutDocuments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutDocuments.swift; path = TapeCut/Native/TapeCutDocuments.swift; sourceTree = SOURCE_ROOT; };
 		BA4584A8EFE6B3EA844B54B3 /* TapeCutSimulatorUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TapeCutSimulatorUITests.swift; sourceTree = "<group>"; };
+		CFAB61B7616F94A35A9BC0E1 /* TapeCutBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutBundle.swift; path = TapeCut/Native/TapeCutBundle.swift; sourceTree = SOURCE_ROOT; };
+		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		EEB30B14425F7C6648C1691D /* tapecut_resample.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = tapecut_resample.cpp; path = "../../packages/native-audio/src/tapecut_resample.cpp"; sourceTree = SOURCE_ROOT; };
+		F6A743414D6834170F5F8C38 /* TapeCutZip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutZip.swift; path = TapeCut/Native/TapeCutZip.swift; sourceTree = SOURCE_ROOT; };
+		F8D1D7C083645DBA892CB367 /* tapecut_renderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = tapecut_renderer.cpp; path = "../../packages/native-audio/src/tapecut_renderer.cpp"; sourceTree = SOURCE_ROOT; };
+		FB28B41067E40964B1D0DCA5 /* TapeCutWaveforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TapeCutWaveforms.swift; path = TapeCut/Native/TapeCutWaveforms.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0D938CAE36884A548DFC478D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-TapeCut.a in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0D938CAE36884A548DFC478D /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -406,7 +406,10 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
-				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../../packages/native-audio/include");
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../packages/native-audio/include",
+				);
 				INFOPLIST_FILE = "$(TAPECUT_APP_INFO_PLIST)";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -424,8 +427,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = org.tapecut.mobile;
 				PRODUCT_NAME = TapeCut;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_OBJC_BRIDGING_HEADER = TapeCut/Native/TapeCutBridging.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TAPECUT_APP_INFO_PLIST = TapeCut/Info.plist;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -440,7 +443,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../../packages/native-audio/include");
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../packages/native-audio/include",
+				);
 				INFOPLIST_FILE = "$(TAPECUT_APP_INFO_PLIST)";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -465,6 +471,37 @@
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
+		};
+		51F0F4A73A27FB04E7483A77 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tapecut.mobile.simulator-ui-tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphonesimulator;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TapeCut;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6A74DB1116A8DCE1B6E5407B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tapecut.mobile.simulator-ui-tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphonesimulator;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TapeCut;
+			};
+			name = Debug;
 		};
 		83CBBA201A601CBA00E9B192 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -527,6 +564,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -534,8 +575,13 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -592,6 +638,10 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -599,37 +649,12 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		6A74DB1116A8DCE1B6E5407B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.tapecut.mobile.simulator-ui-tests";
-				SDKROOT = iphonesimulator;
-				SUPPORTED_PLATFORMS = iphonesimulator;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = TapeCut;
-			};
-			name = Debug;
-		};
-		51F0F4A73A27FB04E7483A77 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.tapecut.mobile.simulator-ui-tests";
-				SDKROOT = iphonesimulator;
-				SUPPORTED_PLATFORMS = iphonesimulator;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = TapeCut;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
