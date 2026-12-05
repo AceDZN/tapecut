@@ -24,6 +24,13 @@ ffmpeg -f lavfi -i 'aevalsrc=0.09*sin(2*PI*if(lt(t\,3598)\,283\,739)*t):s=44100:
   -ac 2 -c:a libmp3lame -q:a 7 /tmp/ControlHour.mp3
 ```
 
+Use the 432 × 960, 160 dpi phone profile for this replay. The driver addresses the separate Start and End time fields. At 320 dp the app presents a compact boundary selector. On a dedicated test emulator, set the profile before launching the tests.
+
+```bash
+adb -s emulator-5556 shell wm size 432x960
+adb -s emulator-5556 shell wm density 160
+```
+
 From this directory, set `JAVA_HOME` to a JDK compatible with Android SDK 36. The test runner leaves the resulting test projects and rendered audio on the emulator.
 
 ```bash
