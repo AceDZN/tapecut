@@ -1,5 +1,7 @@
 # TapeCut iOS implementation handoff
 
+The current combined Release passed both Trust the Process and precision editing on the dedicated iPhone. [Current report, six captures and saved WAV](TRUST-THE-PROCESS.md)
+
 The shared React Native app is registered as `TapeCut`. Its iOS target opens projects, imports original audio or video, auditions exact ranges, edits and mixes arrangements, persists changes in SQLite, and renders local WAV/MP3 outputs. Files Open In, the document and photo pickers, playback, rendering, portable bundles, sharing and saving use the native Apple adapters. React Native 0.85.3 and React 19.2.3 are locked under `mobile/`. The v1 bundle and C++ renderer live under `packages/` and are shared with Android.
 
 [Verification receipts](VERIFICATION.txt) include test results, output sizes and file digests.
@@ -86,9 +88,9 @@ For a physical installation, select the signing team for the TapeCut target in t
 
 A split inside a fade currently offers an actionable explanation. Portable v1 can preserve the outer fade on an ordinary split. A split through an active equal-power envelope would require both mobile renderers to agree on an additional envelope offset. Per-screen visual scores reach 7–9 across the final native captures; use the recorded evidence when deciding release readiness.
 
-## Dedicated iPhone Simulator result
+## Earlier Night bus fixture verification
 
-The final Release XCTest passed in 187.304 seconds with zero failures on the iPhone 16 Simulator running iOS 18.3.1 (22D8075). Xcode 16.2 (16C5032a) built against SDK 18.2. The journey imported both fixtures through Files, previewed and paused Station.wav at 3–6 s, placed the clip at 6 s on Voice, undid and redid the edit, terminated and relaunched TapeCut, muted and restored Voice, saved a WAV through Files, and presented the native share sheet for the MP3. [Six raw simctl frames](SHOTS.md#current-iphone-simulator-captures) · [Simulator report](SIMULATOR.md) · [Reproduction commands](../../ios/HostTests/Simulator/README.md)
+The earlier Release fixture test passed in 187.304 seconds with zero failures on the iPhone 16 Simulator running iOS 18.3.1 (22D8075). Xcode 16.2 (16C5032a) built against SDK 18.2. The journey imported both fixtures through Files, previewed and paused Station.wav at 3–6 s, placed the clip at 6 s on Voice, undid and redid the edit, terminated and relaunched TapeCut, muted and restored Voice, saved a WAV through Files, and presented the native share sheet for the MP3. [Six raw simctl frames](SHOTS.md#earlier-night-bus-fixture-captures) · [Simulator report](SIMULATOR.md) · [Reproduction commands](../../ios/HostTests/Simulator/README.md)
 
 SQLite retained source frames [144000,288000) at timeline frame 288000. The nine-second WAV matched predicted PCM bytes. The twelve-second MP3 matched the independent Android file byte-for-byte. The same files and edit were recovered in both successful runs. The final build reused the original executable and frameworks, and its two JavaScript changes match commit `d1335ef`. [Build identity](stills/iphone-simulator-r05/source-provenance.json) · [Audio and screenshot hashes](stills/iphone-simulator-r05/checksums.json)
 

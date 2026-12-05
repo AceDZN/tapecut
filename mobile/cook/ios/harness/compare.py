@@ -65,10 +65,15 @@ if __name__ == '__main__':
     round_name = parser.parse_args().round
     pairs = PAIRS
     if round_name.startswith('iphone-simulator'):
-        pairs = {shot: PAIRS[ref] for shot, ref in {
+        aliases = {
             'projects': 'projects-populated', 'arrange-night-bus': 'arrange',
             'sampler-station-3s-6s': 'sampler-3s-6s', 'placement-result': 'placement-result',
             'mix': 'mix', 'export-ready': 'export-ready',
-        }.items()}
+        }
+        if (RUN / 'stills' / round_name / 'demo-arrange.png').exists():
+            aliases = {'demo-projects': 'projects-populated', 'demo-arrange': 'arrange',
+                       'demo-sampler': 'sampler', 'placement-result': 'placement-result',
+                       'demo-mix': 'mix', 'demo-export-ready': 'export-ready'}
+        pairs = {shot: PAIRS[ref] for shot, ref in aliases.items()}
     for title, (reference, bounds) in pairs.items():
         compare(title, reference, bounds, round_name)

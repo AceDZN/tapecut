@@ -24,6 +24,7 @@ xcrun swiftc "${swift[@]}" -parse-as-library -O -whole-module-optimization -impo
   "$ios/TapeCut/Database/TapeCutDatabase.swift" "$native"/*.swift "$here"/*.swift "$work/mixer.o" "$work/playback.o" \
   -framework UIKit -framework TapeCutMP3 -framework AVFoundation -framework PhotosUI -framework MediaPlayer \
   -lc++ -lsqlite3 -lz -Xlinker -rpath -Xlinker "$encoder" -o "$work/verify"
+ditto "$repo/public/demo/trust-the-process" "$work/trust-the-process"
 python3 "$repo/packages/audio-fixtures/generate.py" "$work/fixtures"
 export TAPECUT_TEST_ROOT="$work/state"
 "$work/verify" prepare "$work/fixtures/First cut.tapecut"

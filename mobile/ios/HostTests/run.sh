@@ -62,6 +62,7 @@ xcrun --sdk macosx swiftc ${swift_flags[@]+"${swift_flags[@]}"} -sdk "$sdk" -O -
   -F"$encoder" -framework TapeCutMP3 -lsqlite3 -lz -lc++ -framework AVFoundation \
   -Xlinker -rpath -Xlinker "$encoder" -o "$scratch/verify"
 
+ditto "$repo/public/demo/trust-the-process" "$scratch/trust-the-process"
 python3 "$repo/packages/audio-fixtures/generate.py" "$scratch/fixtures" --video
 ffmpeg -y -hide_banner -loglevel error -i "$scratch/fixtures/Door.wav" \
   -c:a aac -b:a 128k "$scratch/fixtures/Door.m4a"

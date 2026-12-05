@@ -1,5 +1,9 @@
 # iPhone Simulator verification
 
+The current combined Release passed both Trust the Process and precision editing on the dedicated iPhone. [Current report, six captures and saved WAV](TRUST-THE-PROCESS.md)
+
+## Earlier fixture baseline
+
 TapeCut 0.1.0 (1) passed its Release UI test on an iPhone 16 Simulator running iOS 18.3.1 (22D8075) on December 5, 2026. Xcode 16.2 (16C5032a) built the arm64 app with the iOS 18.2 SDK. The final run (r05) completed in **187.304 seconds with zero failures**. [Device and build manifest](stills/iphone-simulator-r05/host.json) · [XCTest log](stills/iphone-simulator-r05/xctest.log)
 
 ## Editing and export

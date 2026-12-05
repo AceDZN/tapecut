@@ -206,6 +206,7 @@ mkdir -p "$assembly/metro-assets"
   --entry-file index.js --bundle-output "$assembly/main.js" --assets-dest "$assembly/metro-assets")
 "$hermes/bin/hermesc" -w -O -emit-binary -out "$resources/main.jsbundle" "$assembly/main.js"
 ditto "$assembly/metro-assets" "$resources"
+ditto "$repo/public/demo/trust-the-process" "$resources/trust-the-process"
 
 # CocoaPods normally copies the Core Image filter resources for react-native-svg.
 filters="$resources/RNSVGFilters.bundle/Contents"

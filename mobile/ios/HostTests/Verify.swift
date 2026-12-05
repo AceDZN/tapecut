@@ -85,9 +85,21 @@ struct TapeCutHostCheck {
         print("44.1 kHz PCM WAV, AAC/M4A and VBR MP3 import passed. No-audio and corrupt media were rejected.")
 
         let demo = try await assets.makeDemo()
-        try expect(demo.map { $0["name"] as? String } == ["Station.m4a", "Underpass.wav", "Door.wav"], "demo fixture names")
-        try expect(demo.map { $0["frames"] as? Int64 } == [576_000, 576_000, 144_000], "demo fixture lengths")
-        print("Original offline demo generated three playable assets.")
+        let demoNames = ["0 Lead Vocals.mp3", "1 Drums.mp3", "2 Bass.mp3", "3 Guitar.mp3", "4 Keyboard.mp3"]
+        try expect(demo.map { $0["name"] as? String } == demoNames, "bundled demo stem names")
+        for stem in demo {
+            let name = stem["name"] as? String ?? ""
+            try expect(stem["frames"] as? Int64 == 3_072_000, "64-second duration for " + name)
+            try expect(stem["channels"] as? Int == 2, "stereo channels for " + name)
+            try expect(stem["peakState"] as? String == "ready", "waveform ready for " + name)
+            let peaks = stem["peaks"] as? [Double] ?? []
+            try expect(peaks.count == 512 && peaks.contains { $0 > 0.02 }, "decoded waveform for " + name)
+            let original = try assets.original(TapeCutValue.identifier(stem["id"]))
+            let bundled = Bundle.main.resourceURL!.appendingPathComponent("trust-the-process").appendingPathComponent(name)
+            try expect(FileManager.default.contentsEqual(atPath: original.url.path, andPath: bundled.path),
+                       "persisted original bytes match the offline resource for " + name)
+        }
+        print("Trust the Process imported five offline stereo stems with decoded waveforms and durable originals.")
 
         let originalBundle = fixtures.appendingPathComponent("First cut.tapecut")
         var project = try await bundle.importProject(store.stage(originalBundle, scope: false))

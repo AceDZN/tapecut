@@ -1,0 +1,26 @@
+{
+  "device": {
+    "lastBootedAt": "2026-12-05T15:21:17Z",
+    "dataPath": "/Users/acedzn/Library/Developer/CoreSimulator/Devices/ED926A0D-6872-4E3D-BDD4-952FA91BBD70/data",
+    "dataPathSize": 1539055616,
+    "logPath": "/Users/acedzn/Library/Logs/CoreSimulator/ED926A0D-6872-4E3D-BDD4-952FA91BBD70",
+    "udid": "ED926A0D-6872-4E3D-BDD4-952FA91BBD70",
+    "isAvailable": true,
+    "logPathSize": 540672,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-16",
+    "state": "Booted",
+    "name": "TapeCut iPhone 16"
+  },
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-18-3",
+  "xcode": "Xcode 16.2\nBuild version 16C5032a",
+  "simulatorSDK": "18.2",
+  "macOS": "15.0.1",
+  "appVersion": "0.1.0",
+  "appBuild": "1",
+  "app": "/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/TrustTheProcessRelease/DerivedData/Build/Products/Release-iphonesimulator/TapeCut.app",
+  "xctestrun": "/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/TrustTheProcessRelease/ui-replay-nra8d6xo/TapeCut_iphonesimulator18.2-arm64.xctestrun",
+  "xcresult": "/Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/TrustTheProcessRelease/journey-em3h_he6/journey.xcresult",
+  "bundleId": "org.tapecut.mobile",
+  "configuration": "Release",
+  "capture": "xcrun simctl io UDID screenshot --type=png"
+}

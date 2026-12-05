@@ -21,7 +21,7 @@ CACHE = Path(
 ).resolve()
 PRODUCTS = CACHE / "DerivedData/Build/Products"
 APP_ID = "org.tapecut.mobile"
-SCREENS = {
+PRECISION_SCREENS = {
     "projects",
     "arrange-night-bus",
     "sampler-station-3s-6s",
@@ -29,7 +29,12 @@ SCREENS = {
     "mix",
     "export-ready",
 }
-ALLOWED_SCREENS = SCREENS | {"export-ready-placement"}
+DEMO_SCREENS = {"demo-projects", "demo-arrange", "demo-sampler", "demo-mix", "demo-export-ready"}
+ALLOWED_SCREENS = PRECISION_SCREENS | DEMO_SCREENS | {"export-ready-placement"}
+TEST_METHODS = {
+    "precision": "testImportPlaceReopenAndExport",
+    "demo": "testTrustTheProcessDemo",
+}
 
 
 def run(*command, **options):
@@ -159,7 +164,7 @@ def capture_requests(udid, data_dir, evidence, child, started):
     return seen
 
 
-def test(udid, evidence, xctestrun=None, app_path=None):
+def test(udid, evidence, xctestrun=None, app_path=None, journey="both"):
     runtime, device = booted_iphone(udid)
     udid = device["udid"]
     app = (
@@ -210,18 +215,24 @@ def test(udid, evidence, xctestrun=None, app_path=None):
     docs = container / "Documents"
     docs.mkdir(exist_ok=True)
     fixtures = work / "Fixtures"
-    run(sys.executable, HERE / "fixtures.py", "generate", fixtures)
-    for name in ["Night bus.tapecut", "Station.wav"]:
-        source, dest = fixtures / name, docs / name
-        if dest.exists() and digest(dest) != digest(source):
-            raise RuntimeError(f"Another file already exists at {dest}")
-        if not dest.exists():
-            shutil.copy2(source, dest)
-    saved = docs / "First cut.wav"
-    if saved.exists():
-        raise RuntimeError(
-            f"A prior export already exists at {saved}; preserve it before repeating the journey."
-        )
+    precision = journey in {"both", "precision"}
+    demo = journey in {"both", "demo"}
+    if precision:
+        run(sys.executable, HERE / "fixtures.py", "generate", fixtures)
+        for name in ["Night bus.tapecut", "Station.wav"]:
+            source, dest = fixtures / name, docs / name
+            if dest.exists() and digest(dest) != digest(source):
+                raise RuntimeError(f"Another file already exists at {dest}")
+            if not dest.exists():
+                shutil.copy2(source, dest)
+    expected_files = []
+    if precision:
+        expected_files.append(docs / "First cut.wav")
+    if demo:
+        expected_files.append(docs / "Trust the Process.wav")
+    for saved in expected_files:
+        if saved.exists():
+            raise RuntimeError(f"Preserve the previous export before testing again: {saved}")
     cmd = [
         "xcodebuild",
         "test-without-building",
@@ -231,9 +242,15 @@ def test(udid, evidence, xctestrun=None, app_path=None):
         "platform=iOS Simulator,id=" + udid,
         "-parallel-testing-enabled",
         "NO",
+        # Keep XCTest logs, screenshots and the xcresult. A system-wide
+        # sysdiagnose after an assertion can stall the dedicated simulator.
+        "-collect-test-diagnostics",
+        "never",
         "-resultBundlePath",
         str(work / "journey.xcresult"),
     ]
+    if journey != "both":
+        cmd.append("-only-testing:TapeCutSimulatorUITests/TapeCutSimulatorUITests/" + TEST_METHODS[journey])
     started = time.time_ns()
     with (
         (evidence / "xctest.log").open("w") as log,
@@ -250,12 +267,30 @@ def test(udid, evidence, xctestrun=None, app_path=None):
         raise RuntimeError(
             f"XCUITest exited {child.returncode}; see {evidence}/xctest.log"
         )
-    if SCREENS - seen:
-        raise RuntimeError(f"Missing simulator screenshots: {sorted(SCREENS - seen)}")
+    expected = (PRECISION_SCREENS if precision else set()) | (DEMO_SCREENS if demo else set())
+    if expected - seen:
+        raise RuntimeError(f"Missing simulator screenshots: {sorted(expected - seen)}")
     # Xcode may reinstall the app before launching the test. Resolve its current data container.
     container = Path(
         output("xcrun", "simctl", "get_app_container", udid, APP_ID, "data")
     )
+    media = verify_precision(container, fixtures, evidence, started) if precision else []
+    if demo:
+        recording = container / "Documents/Trust the Process.wav"
+        run(sys.executable, HERE / "verify_demo.py", container, evidence, "--wav", recording)
+        media.append(recording)
+    for path in media:
+        shutil.copy2(path, evidence / path.name)
+    write_json(
+        evidence / "checksums.json",
+        {
+            p.name: digest(p)
+            for p in sorted(evidence.glob("*.png")) + media
+        },
+    )
+
+
+def verify_precision(container, fixtures, evidence, started):
     saved = container / "Documents/First cut.wav"
     if not saved.is_file():
         raise RuntimeError(f"Expected the system Files export at {saved}")
@@ -307,15 +342,7 @@ def test(udid, evidence, xctestrun=None, app_path=None):
         (evidence / (label + ".txt")).write_text(
             output(sys.executable, HERE / "fixtures.py", *args) + "\n"
         )
-    for media in [saved, encoded[0]]:
-        shutil.copy2(media, evidence / media.name)
-    write_json(
-        evidence / "checksums.json",
-        {
-            p.name: digest(p)
-            for p in sorted(evidence.glob("*.png")) + [saved, encoded[0]]
-        },
-    )
+    return [saved, encoded[0]]
 
 
 def main():
@@ -330,6 +357,8 @@ def main():
     )
     verify = commands.add_parser("test")
     verify.add_argument("udid")
+    verify.add_argument("--journey", choices=["both", *TEST_METHODS], default="both",
+                        help="run both journeys or a single verified scenario")
     verify.add_argument(
         "--app",
         type=Path,
@@ -349,7 +378,7 @@ def main():
     elif args.action == "build":
         build(args.ui_test_only)
     else:
-        test(args.udid, args.evidence, args.xctestrun, args.app)
+        test(args.udid, args.evidence, args.xctestrun, args.app, args.journey)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+{
+  "device": "ED926A0D-6872-4E3D-BDD4-952FA91BBD70",
+  "appLaunch": "org.tapecut.mobile: 7797",
+  "priorProjectIDsAndNamesPreserved": {
+    "mxanopt6-1-ryyyesgxuk-w16qvewtfp": "Night bus",
+    "mxanp242-2-2u3u4nabdzz-w7pfkbr38mf": "First cut"
+  },
+  "currentProjectIDsAndNames": {
+    "mxanopt6-1-ryyyesgxuk-w16qvewtfp": "Night bus",
+    "mxanp242-2-2u3u4nabdzz-w7pfkbr38mf": "First cut",
+    "mxarjnj0-1-d63hlhof2u6-vpe9ecumwil": "Trust the Process"
+  },
+  "savedDemoWAVMatchesVerifiedExport": true,
+  "builtAndInstalledTreeMatch": true,
+  "preservedExistingWAV": true,
+  "foregroundScreenshot": "local /Users/acedzn/dev/AceDZN-exp/tapecut/mobile/ios/build/TrustTheProcessRelease/handoff-foreground.png",
+  "foregroundScreen": "Projects, Continue editing Trust the Process (64 s, 5 tracks), with original Night bus and First cut in Recent projects",
+  "restoredLibraryDemoTestSeconds": 163.711
+}

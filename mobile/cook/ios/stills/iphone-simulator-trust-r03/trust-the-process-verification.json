@@ -1,0 +1,223 @@
+{
+  "project": "Trust the Process",
+  "projectId": "mxaqygxo-1-oj5is5t8vi-gm0vx8jr23l",
+  "revision": 1,
+  "database": "/Users/acedzn/Library/Developer/CoreSimulator/Devices/ED926A0D-6872-4E3D-BDD4-952FA91BBD70/data/Containers/Data/Application/92CE7A1C-6FF7-4B5B-BCDC-CF2C9888A336/Library/Application Support/TapeCut/projects.sqlite",
+  "sources": 5,
+  "tracks": 5,
+  "clips": 15,
+  "assets": [
+    {
+      "filename": "0 Lead Vocals.mp3",
+      "track": "Lead vocals",
+      "bytes": 1281165,
+      "sha256": "852759a22a6a5da4450e822f5daea40327e5bba15e678f460e73148ac5e79619"
+    },
+    {
+      "filename": "1 Drums.mp3",
+      "track": "Drums",
+      "bytes": 1281165,
+      "sha256": "440653f5c462de96263c165405a653bc8e2bf4f0b9c811a0d04f71a658f4a73e"
+    },
+    {
+      "filename": "2 Bass.mp3",
+      "track": "Bass",
+      "bytes": 1281165,
+      "sha256": "26b1898887704cfca16139fe633c17a5e00f2a45b22451230a0e911e168be399"
+    },
+    {
+      "filename": "3 Guitar.mp3",
+      "track": "Guitar",
+      "bytes": 1281165,
+      "sha256": "480d70d017a2b4a78f13ec995615c06d01646e244a133a75ef4049d02a22f0b9"
+    },
+    {
+      "filename": "4 Keyboard.mp3",
+      "track": "Keys",
+      "bytes": 1281165,
+      "sha256": "813944a7f5328e8cc52531cf216a8e5832207c8e702b15861ee9dbe90f9a077b"
+    }
+  ],
+  "score": [
+    {
+      "name": "Verse",
+      "trackId": "mxaqygxo-3-h0az8u3ebr8-g23tbly0czp",
+      "sourceId": "98501bf0-e4a3-4d81-8c23-c54a54b31065",
+      "start": 384000,
+      "inFrame": 384000,
+      "outFrame": 1152000,
+      "fadeIn": 3840,
+      "fadeOut": 14400,
+      "gain": 1
+    },
+    {
+      "name": "Hook",
+      "trackId": "mxaqygxo-3-h0az8u3ebr8-g23tbly0czp",
+      "sourceId": "98501bf0-e4a3-4d81-8c23-c54a54b31065",
+      "start": 1536000,
+      "inFrame": 1536000,
+      "outFrame": 2304000,
+      "fadeIn": 3840,
+      "fadeOut": 19200,
+      "gain": 1
+    },
+    {
+      "name": "Last phrase",
+      "trackId": "mxaqygxo-3-h0az8u3ebr8-g23tbly0czp",
+      "sourceId": "98501bf0-e4a3-4d81-8c23-c54a54b31065",
+      "start": 2496000,
+      "inFrame": 2496000,
+      "outFrame": 2880000,
+      "fadeIn": 3840,
+      "fadeOut": 57600,
+      "gain": 1
+    },
+    {
+      "name": "Groove",
+      "trackId": "mxaqygxo-7-12zti26msrym-cam0fm5cop9",
+      "sourceId": "b3119932-e9c9-4cae-914f-c1327d0243ad",
+      "start": 192000,
+      "inFrame": 192000,
+      "outFrame": 1152000,
+      "fadeIn": 1920,
+      "fadeOut": 0,
+      "gain": 1
+    },
+    {
+      "name": "Build",
+      "trackId": "mxaqygxo-7-12zti26msrym-cam0fm5cop9",
+      "sourceId": "b3119932-e9c9-4cae-914f-c1327d0243ad",
+      "start": 1152000,
+      "inFrame": 1152000,
+      "outFrame": 1536000,
+      "fadeIn": 0,
+      "fadeOut": 12000,
+      "gain": 1
+    },
+    {
+      "name": "Drums return",
+      "trackId": "mxaqygxo-7-12zti26msrym-cam0fm5cop9",
+      "sourceId": "b3119932-e9c9-4cae-914f-c1327d0243ad",
+      "start": 1920000,
+      "inFrame": 1920000,
+      "outFrame": 2880000,
+      "fadeIn": 1920,
+      "fadeOut": 57600,
+      "gain": 1
+    },
+    {
+      "name": "Bassline",
+      "trackId": "mxaqygxo-b-l7kxqyemwo-by18mpi3ip9",
+      "sourceId": "7630414e-1d4b-4c60-b13c-211bf000cebf",
+      "start": 192000,
+      "inFrame": 192000,
+      "outFrame": 1536000,
+      "fadeIn": 5760,
+      "fadeOut": 19200,
+      "gain": 1
+    },
+    {
+      "name": "Bass return",
+      "trackId": "mxaqygxo-b-l7kxqyemwo-by18mpi3ip9",
+      "sourceId": "7630414e-1d4b-4c60-b13c-211bf000cebf",
+      "start": 1920000,
+      "inFrame": 1920000,
+      "outFrame": 2880000,
+      "fadeIn": 5760,
+      "fadeOut": 57600,
+      "gain": 1
+    },
+    {
+      "name": "Guitar intro",
+      "trackId": "mxaqygxo-e-t7ig1wtpyz-bkosgg9scum",
+      "sourceId": "d47668ad-81b5-4f15-8ef7-7157d1fac4cd",
+      "start": 0,
+      "inFrame": 0,
+      "outFrame": 768000,
+      "fadeIn": 57600,
+      "fadeOut": 0,
+      "gain": 1
+    },
+    {
+      "name": "Rhythm",
+      "trackId": "mxaqygxo-e-t7ig1wtpyz-bkosgg9scum",
+      "sourceId": "d47668ad-81b5-4f15-8ef7-7157d1fac4cd",
+      "start": 768000,
+      "inFrame": 768000,
+      "outFrame": 1536000,
+      "fadeIn": 0,
+      "fadeOut": 14400,
+      "gain": 1
+    },
+    {
+      "name": "Breakdown",
+      "trackId": "mxaqygxo-e-t7ig1wtpyz-bkosgg9scum",
+      "sourceId": "d47668ad-81b5-4f15-8ef7-7157d1fac4cd",
+      "start": 1536000,
+      "inFrame": 1536000,
+      "outFrame": 1920000,
+      "fadeIn": 14400,
+      "fadeOut": 19200,
+      "gain": 1
+    },
+    {
+      "name": "Guitar return",
+      "trackId": "mxaqygxo-e-t7ig1wtpyz-bkosgg9scum",
+      "sourceId": "d47668ad-81b5-4f15-8ef7-7157d1fac4cd",
+      "start": 1920000,
+      "inFrame": 1920000,
+      "outFrame": 2688000,
+      "fadeIn": 7200,
+      "fadeOut": 72000,
+      "gain": 1
+    },
+    {
+      "name": "Keys bed",
+      "trackId": "mxaqygxo-j-n7el2ggan7-3bou2op9ydv",
+      "sourceId": "61ea7797-dc80-462d-97c5-00d65fe22104",
+      "start": 0,
+      "inFrame": 0,
+      "outFrame": 1152000,
+      "fadeIn": 86400,
+      "fadeOut": 57600,
+      "gain": 1
+    },
+    {
+      "name": "Breakdown keys",
+      "trackId": "mxaqygxo-j-n7el2ggan7-3bou2op9ydv",
+      "sourceId": "61ea7797-dc80-462d-97c5-00d65fe22104",
+      "start": 1344000,
+      "inFrame": 1344000,
+      "outFrame": 1920000,
+      "fadeIn": 57600,
+      "fadeOut": 0,
+      "gain": 1
+    },
+    {
+      "name": "Outro",
+      "trackId": "mxaqygxo-j-n7el2ggan7-3bou2op9ydv",
+      "sourceId": "61ea7797-dc80-462d-97c5-00d65fe22104",
+      "start": 1920000,
+      "inFrame": 1920000,
+      "outFrame": 3072000,
+      "fadeIn": 0,
+      "fadeOut": 192000,
+      "gain": 1
+    }
+  ],
+  "export": {
+    "file": "/Users/acedzn/Library/Developer/CoreSimulator/Devices/ED926A0D-6872-4E3D-BDD4-952FA91BBD70/data/Containers/Data/Application/92CE7A1C-6FF7-4B5B-BCDC-CF2C9888A336/Documents/Trust the Process.wav",
+    "bytes": 12288044,
+    "sha256": "30a5d3a525eb6aeac28e09c0a07f03a8749feb612f86e7950ba163b93e458da0",
+    "frames": 3072000,
+    "sampleRate": 48000,
+    "channels": 2,
+    "seconds": 64.0,
+    "rmsDbfs": -20.99830696889306,
+    "peakDbfs": -3.8956893658884066,
+    "normalize": false,
+    "expectedAppliedGain": 1,
+    "ffmpegReferenceCorrelation": 0.9999999708640175,
+    "ffmpegReferenceRelativeRmsError": 0.000241417463421434
+  }
+}

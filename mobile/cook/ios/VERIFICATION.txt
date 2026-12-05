@@ -81,3 +81,9 @@ WAV SHA-256 8745f843dbad59d540e142972baf718875e794f615173d892bc8a41363fab728
 MP3 SHA-256 709a12565009ec27341994862bb9da87b074df8a970a26c9a083a7dcd9f56918
 SQLite recovered First cut revision 6, one Station.wav clip, source [144000,288000), timeline frame 288000, Voice.
 Raw simulator screenshot hashes, build metadata and exact sample verification are under stills/iphone-simulator-r05/.
+
+Trust the Process Release with PR #7 — iPhone 16, iOS 18.3.1 (22D8075), Xcode 16.2.
+2 UI tests passed together, 377.832 s, 0 failures. Live native Master -10.9 dB.
+5 original MP3s, 5 persisted tracks, 15 clips, 3072000 stereo 48 kHz frames.
+WAV SHA-256 30a5d3a525eb6aeac28e09c0a07f03a8749feb612f86e7950ba163b93e458da0, independent mix correlation 0.9999999708640175.
+Production commit f744b19ac0426e2db1b8ee635f8ab089e932f53b. Receipts under stills/iphone-simulator-trust-r05/.

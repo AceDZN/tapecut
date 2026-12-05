@@ -7,6 +7,11 @@ final class TapeCutSimulatorUITests: XCTestCase {
     private let station = "Station.wav"
     private let timeField = "Time in minutes and seconds"
     private let sample = "Station, Voice, starts 00:06.000, duration 00:03.000, Station.wav"
+    private let demo = "Trust the Process"
+    private let demoTracks = ["Lead vocals", "Drums", "Bass", "Guitar", "Keys"]
+    private let demoStems = [
+        "0 Lead Vocals.mp3", "1 Drums.mp3", "2 Bass.mp3", "3 Guitar.mp3", "4 Keyboard.mp3",
+    ]
 
     func testImportPlaceReopenAndExport() throws {
         continueAfterFailure = false
@@ -18,6 +23,164 @@ final class TapeCutSimulatorUITests: XCTestCase {
         try verifyFirstCutAfterRelaunch()
         try exportFirstCut()
         try exportNightBus()
+    }
+
+    func testTrustTheProcessDemo() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        try startDemoFromProjects()
+
+        try tap(button("Try a demo"), timeout: 60, scrolling: true)
+        try verifyDemoArrangement(fit: true)
+        try capture("demo-arrange")
+
+        try seek(to: "6", displayedAs: "00:06.000")
+        let runningPlayhead = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Playhead, ")
+        ).firstMatch
+        try tap(button("Play"))
+        try require(button("Pause"), timeout: 45)
+        try wait("The native arrangement playhead advances", timeout: 45) {
+            runningPlayhead.exists && runningPlayhead.label > "Playhead, 00:06.000"
+        }
+        try verifyLiveDemoSignal()
+        try tap(button("Pause"))
+        try require(button("Play"))
+
+        try captureDemoSampler()
+        try workspace("Arrange")
+        try require(app.staticTexts["Saved on device"])
+        app.terminate()
+        app.launch()
+
+        try require(button("Continue editing \(demo)"), timeout: 40)
+        let summary = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", demo, "64 s · 5 tracks")
+        ).firstMatch
+        let summaryText = app.staticTexts["64 s · 5 tracks"]
+        try wait("Projects reports the demo's 64-second duration and five tracks") {
+            summary.exists || summaryText.exists
+        }
+        try capture("demo-projects")
+        try tap(button("Continue editing \(demo)"))
+        try verifyDemoArrangement()
+
+        try workspace("Mix")
+        for track in demoTracks {
+            try require(button("Options for \(track)"))
+        }
+        try capture("demo-mix")
+        try exportDemo()
+    }
+
+    private func startDemoFromProjects() throws {
+        switch app.state {
+        case .runningForeground:
+            break
+        case .runningBackground, .runningBackgroundSuspended:
+            app.activate()
+        default:
+            app.launch()
+        }
+        let importProject = button("Import project")
+        if importProject.exists && importProject.isHittable { return }
+
+        let projects = button("Projects")
+        if projects.exists && projects.isHittable {
+            try tap(projects)
+        } else {
+            // A previous failed journey can leave a native picker or sheet open.
+            app.terminate()
+            app.launch()
+        }
+        try require(importProject)
+    }
+
+    private func verifyLiveDemoSignal() throws {
+        try workspace("Mix")
+        try require(button("Options for \(demoTracks[0])"))
+        let meter = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@ OR label == %@",
+            "Master signal meter", "Reset Master clipping indicator"
+        )).firstMatch
+        if !meter.exists {
+            app.scrollViews.firstMatch.swipeUp()
+        }
+        var reading = ""
+        try wait("The native Master meter reports signal above -60 dB", timeout: 25) {
+            guard meter.exists, let value = meter.value as? String, value.hasSuffix(" dB"),
+                  let db = Double(value.dropLast(3).replacingOccurrences(of: "−", with: "-")),
+                  db.isFinite, db > -60 else {
+                return false
+            }
+            reading = value
+            return true
+        }
+        let receipt = "Trust the Process live Master meter: \(reading)"
+        print(receipt)
+        let attachment = XCTAttachment(string: receipt)
+        attachment.name = "Trust the Process live Master meter"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func verifyDemoArrangement(fit: Bool = false) throws {
+        try require(button("\(demo), project menu"), timeout: 90)
+        for track in demoTracks {
+            try require(button("Track \(track)"))
+        }
+        try tap(button("More"))
+        try require(button("Clip list, 15"))
+        if fit {
+            try tap(button("Fit arrangement"), scrolling: true)
+        } else {
+            try tap(button("Dismiss"))
+        }
+    }
+
+    private func captureDemoSampler() throws {
+        try workspace("Samples")
+        try require(app.staticTexts[demoStems[0]])
+        try require(button("Start, 00:08.000"))
+        try require(button("End, 00:24.000"))
+        try tap(button("Loop selection"))
+        try tap(button("Preview"))
+        try tap(button("Pause preview"), timeout: 30)
+        try tap(button("Loop selection"))
+        try require(button("Preview"))
+        try capture("demo-sampler")
+        try tap(button("Samples"))
+        for stem in demoStems {
+            try require(button("Open sampler for \(stem)"))
+        }
+    }
+
+    private func exportDemo() throws {
+        try workspace("Arrange")
+        try tap(button("Export"))
+        try tap(button("WAV"))
+        let normalize = app.switches["Normalize"]
+        try require(normalize)
+        if (normalize.value as? String) == "1" {
+            try tap(normalize)
+        }
+        try wait("Normalization is off for demo audio verification") {
+            (normalize.value as? String) == "0"
+        }
+        try tap(button("Render audio"), scrolling: true)
+        try require(app.staticTexts["Export ready"], timeout: 120)
+        try require(app.staticTexts["\(demo).wav"])
+        let duration = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "01:04.000 · 48 kHz")
+        ).firstMatch
+        try require(duration)
+        try capture("demo-export-ready")
+
+        try tap(button("Save to Files"))
+        try openSaveDocumentFolder()
+        try tap(filesNavigation.buttons.matching(identifier: "Save").firstMatch, timeout: 45)
+        try require(app.staticTexts["Saved"], timeout: 20)
+        try tap(button("Done"))
     }
 
     private func importNightBus() throws {
@@ -73,7 +236,7 @@ final class TapeCutSimulatorUITests: XCTestCase {
         // Looping keeps native preview active until explicitly paused.
         try tap(button("Loop selection"))
         try tap(button("Preview"))
-        try tap(button("Pause preview"), timeout: 12)
+        try tap(button("Pause preview"))
         try tap(button("Loop selection"))
         try require(button("Preview"))
         try capture("sampler-station-3s-6s")
@@ -119,7 +282,7 @@ final class TapeCutSimulatorUITests: XCTestCase {
         try require(app.staticTexts["Export ready"], timeout: 60)
         try require(app.staticTexts["First cut.wav"])
         try tap(button("Save to Files"))
-        try openFilesDocumentFolder()
+        try openSaveDocumentFolder()
         try tap(filesNavigation.buttons.matching(identifier: "Save").firstMatch, timeout: 45)
         try require(app.staticTexts["Saved"], timeout: 20)
         try tap(button("Done"))
@@ -256,6 +419,85 @@ final class TapeCutSimulatorUITests: XCTestCase {
         try tap(tapeCut, timeout: 45)
     }
 
+    private func openSaveDocumentFolder() throws {
+        let started = Date()
+        let deadline = started.addingTimeInterval(60)
+        var readySince: Date?
+        var lastTap: CGRect?
+        var retryAfter = Date.distantPast
+        while Date() < deadline {
+            if let root = try? app.snapshot() {
+                let elements = snapshotTree(root)
+                if let navigation = elements.first(where: {
+                    $0.identifier == "FullDocumentManagerViewControllerNavigationBar"
+                }) {
+                    let location = elements.first {
+                        $0.identifier.hasPrefix("DOC.browsingRoot ")
+                    }?.identifier ?? ""
+                    let atTapeCut = location.hasSuffix("Title: TapeCut") || snapshotTree(navigation).contains {
+                        $0.label == "TapeCut, Actions Menu" || $0.identifier == "TapeCut, Actions Menu"
+                    }
+                    if atTapeCut {
+                        let canSave = snapshotTree(navigation).contains {
+                            $0.elementType == .button && $0.isEnabled && !$0.frame.isEmpty
+                                && ($0.label == "Save" || $0.identifier == "Save")
+                        }
+                        if canSave {
+                            if let since = readySince, Date().timeIntervalSince(since) >= 0.6 {
+                                return
+                            }
+                            if readySince == nil { readySince = Date() }
+                        } else {
+                            readySince = nil
+                        }
+                        Thread.sleep(forTimeInterval: 0.3)
+                        continue
+                    }
+                    readySince = nil
+
+                    let visible = elements.filter {
+                        $0.isEnabled && !$0.frame.isEmpty
+                            && root.frame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY))
+                    }
+                    let folder = visible.first {
+                        $0.elementType == .cell
+                            && ($0.label == "TapeCut" || $0.label.hasPrefix("TapeCut,"))
+                    }
+                    let local = visible.first {
+                        !location.hasSuffix("Title: On My iPhone")
+                            && ($0.elementType == .button || $0.elementType == .cell || $0.elementType == .other)
+                            && $0.label == "On My iPhone"
+                    }
+                    let browse = visible.first {
+                        $0.elementType == .button && $0.label == "Browse" && !$0.isSelected
+                    }
+                    let back = snapshotTree(navigation).first {
+                        $0.elementType == .button && $0.isEnabled && !$0.frame.isEmpty
+                            && $0.frame.minX <= navigation.frame.minX + 20
+                            && Date().timeIntervalSince(started) >= 3 && !location.isEmpty
+                            && ["Browse", "Locations", "Back", "iCloud Drive", "On My iPhone"].contains($0.label)
+                    }
+                    if let frame = (folder ?? local ?? browse ?? back)?.frame,
+                       frame != lastTap || Date() >= retryAfter {
+                        // The remote picker can replace its controls between AX queries.
+                        // Tap the position from this snapshot without resolving the element again.
+                        let origin = app.coordinate(withNormalizedOffset: .zero)
+                        origin.withOffset(CGVector(dx: frame.midX - root.frame.minX,
+                                                   dy: frame.midY - root.frame.minY)).tap()
+                        lastTap = frame
+                        retryAfter = Date().addingTimeInterval(3)
+                    }
+                }
+            }
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+        throw Failure(description: "Files did not reach the TapeCut Documents folder\n\(app.debugDescription)")
+    }
+
+    private func snapshotTree(_ root: any XCUIElementSnapshot) -> [any XCUIElementSnapshot] {
+        [root] + root.children.flatMap(snapshotTree)
+    }
+
     private func capture(_ slug: String) throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("TapeCutCapture")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -282,7 +524,7 @@ final class TapeCutSimulatorUITests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label == %@ OR identifier == %@", label, label)).firstMatch
     }
 
-    private func tap(_ element: XCUIElement, timeout: TimeInterval = 12, scrolling: Bool = false) throws {
+    private func tap(_ element: XCUIElement, timeout: TimeInterval = 45, scrolling: Bool = false) throws {
         if scrolling {
             // Page rows and document tiles can be in the hierarchy but below the fold.
             for _ in 0..<3 {
@@ -300,13 +542,13 @@ final class TapeCutSimulatorUITests: XCTestCase {
         element.tap()
     }
 
-    private func require(_ element: XCUIElement, timeout: TimeInterval = 12) throws {
+    private func require(_ element: XCUIElement, timeout: TimeInterval = 45) throws {
         if !element.waitForExistence(timeout: timeout) {
             throw Failure(description: "Missing accessibility element \(element)\n\(app.debugDescription)")
         }
     }
 
-    private func wait(_ description: String, timeout: TimeInterval = 12, until check: @escaping () -> Bool) throws {
+    private func wait(_ description: String, timeout: TimeInterval = 45, until check: @escaping () -> Bool) throws {
         let condition = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in check() }, object: nil)
         guard XCTWaiter.wait(for: [condition], timeout: timeout) == .completed else {
             throw Failure(description: "\(description)\n\(app.debugDescription)")

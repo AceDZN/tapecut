@@ -37,6 +37,21 @@ The original Window Server captures in `stills/catalyst-r03` and `stills/catalys
 
 ## Current iPhone Simulator captures
 
+The latest combined Release build shows Trust the Process on five screens and the genuine 6–9 s Station placement on the sixth.
+
+| State | Raw simctl PNG | Approved board comparison |
+| --- | --- | --- |
+| Projects | [PNG](stills/iphone-simulator-trust-r05/demo-projects.png) | [R02](compare/iphone-simulator-trust-r05/demo-projects.jpg) |
+| Arrange · fitted 64 s, Verse selected | [PNG](stills/iphone-simulator-trust-r05/demo-arrange.png) | [R01](compare/iphone-simulator-trust-r05/demo-arrange.jpg) |
+| Sampler · lead vocal, 8–24 s | [PNG](stills/iphone-simulator-trust-r05/demo-sampler.png) | [R01](compare/iphone-simulator-trust-r05/demo-sampler.jpg) |
+| Placement · Station on Voice at 6 s | [PNG](stills/iphone-simulator-trust-r05/placement-result.png) | [R22](compare/iphone-simulator-trust-r05/placement-result.jpg) |
+| Mix · Trust the Process | [PNG](stills/iphone-simulator-trust-r05/demo-mix.png) | [R05](compare/iphone-simulator-trust-r05/demo-mix.jpg) |
+| Export ready · full demo WAV | [PNG](stills/iphone-simulator-trust-r05/demo-export-ready.png) | [R06](compare/iphone-simulator-trust-r05/demo-export-ready.jpg) |
+
+[Device, PCM verification and build provenance](TRUST-THE-PROCESS.md)
+
+## Earlier Night bus fixture captures
+
 The dedicated iPhone 16 ran iOS 18.3.1 at 393 × 852 points. Every original below is a full 1179 × 2556 simctl PNG from the final passing Release journey (r05).
 
 | Live state | Raw iPhone frame | Approved board pair |
