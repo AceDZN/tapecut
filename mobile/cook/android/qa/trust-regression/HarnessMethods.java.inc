@@ -1,24 +1,73 @@
-    private AccessibilityNodeInfo systemNode(String name) {
+    private AccessibilityNodeInfo findOwned(String packageSuffix, Match match) {
+        ArrayDeque<AccessibilityNodeInfo> nodes = new ArrayDeque<>();
+        AccessibilityNodeInfo root = ui.getRootInActiveWindow();
+        if (root != null) nodes.add(root);
+        while (!nodes.isEmpty()) {
+            AccessibilityNodeInfo node = nodes.removeFirst();
+            CharSequence owner = node.getPackageName();
+            if (owner != null && owner.toString().endsWith(packageSuffix) && node.isVisibleToUser()
+                && match.matches(node)) return node;
+            for (int i = 0; i < node.getChildCount(); i++) {
+                AccessibilityNodeInfo child = node.getChild(i);
+                if (child != null) nodes.add(child);
+            }
+        }
+        return null;
+    }
+
+    private AccessibilityNodeInfo findDocument(Match match) {
+        return findOwned("documentsui", match);
+    }
+
+    private void waitForSystemComponent() {
+        AccessibilityNodeInfo title = findOwned("android", n -> {
+            String text = String.valueOf(n.getText());
+            return text.equals("Quickstep isn't responding") || text.equals("System UI isn't responding");
+        });
+        if (title == null) return;
+        AccessibilityNodeInfo wait = findOwned("android", n -> "android:id/aerr_wait".equals(n.getViewIdResourceName()));
+        if (wait != null && wait.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+            emit("Selected Wait for Android system dialog: " + title.getText());
+        }
+    }
+
+    private AccessibilityNodeInfo systemNode(String name, Match match) {
         long until = SystemClock.uptimeMillis() + UI_TIMEOUT;
         do {
-            AccessibilityNodeInfo root = ui.getRootInActiveWindow();
-            ArrayDeque<AccessibilityNodeInfo> nodes = new ArrayDeque<>();
-            if (root != null) nodes.add(root);
-            while (!nodes.isEmpty()) {
-                AccessibilityNodeInfo node = nodes.removeFirst();
-                CharSequence owner = node.getPackageName();
-                if (owner != null && owner.toString().contains("documentsui") && node.isVisibleToUser() &&
-                    (!name.equals("Downloads") || "android:id/title".equals(node.getViewIdResourceName())) &&
-                    (name.equalsIgnoreCase(String.valueOf(node.getContentDescription()))
-                        || name.equalsIgnoreCase(String.valueOf(node.getText())))) return node;
-                for (int i = 0; i < node.getChildCount(); i++) {
-                    AccessibilityNodeInfo child = node.getChild(i);
-                    if (child != null) nodes.add(child);
-                }
-            }
-            SystemClock.sleep(80);
+            AccessibilityNodeInfo node = findDocument(match);
+            if (node != null) return node;
+            SystemClock.sleep(100);
         } while (SystemClock.uptimeMillis() < until);
         throw new IllegalStateException("Timed out in Android Files looking for " + name);
+    }
+
+    private boolean downloadsTitle(AccessibilityNodeInfo node) {
+        AccessibilityNodeInfo parent = node.getParent();
+        return equal(node.getText(), "Downloads") && parent != null
+            && String.valueOf(parent.getViewIdResourceName()).endsWith(":id/toolbar");
+    }
+
+    private void openDownloads() throws Exception {
+        AccessibilityNodeInfo roots = systemNode("Show roots", n -> equal(n.getContentDescription(), "Show roots"));
+        if (findDocument(this::downloadsTitle) == null) {
+            chooseSystemItem(roots);
+            chooseSystemItem(systemNode("Downloads drawer row", n -> equal(n.getText(), "Downloads")
+                && "android:id/title".equals(n.getViewIdResourceName())));
+            systemNode("Downloads toolbar", this::downloadsTitle);
+        }
+        ui.waitForIdle(250, 5000);
+    }
+
+    private AccessibilityNodeInfo fixtureRow(String filename) throws Exception {
+        Match wanted = n -> equal(n.getText(), filename) && "android:id/title".equals(n.getViewIdResourceName());
+        for (int page = 0; page < 30; page++) {
+            AccessibilityNodeInfo row = findDocument(wanted);
+            if (row != null) return row;
+            AccessibilityNodeInfo list = findDocument(AccessibilityNodeInfo::isScrollable);
+            if (list == null || !list.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) break;
+            ui.waitForIdle(180, 3000);
+        }
+        return systemNode(filename, wanted);
     }
 
     private void chooseSystemItem(AccessibilityNodeInfo node) {
@@ -34,16 +83,25 @@
     }
 
     private void picker(String filename) throws Exception {
-        ui.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME);
-        shell("am force-stop " + APP);
-        startTarget();
-        label("Projects");
+        shell("input keyevent KEYCODE_WAKEUP");
+        shell("wm dismiss-keyguard");
+        shell("am force-stop --user " + user + " " + APP);
+        // Start in a fresh Activity task without changing any project data.
+        String launched = shell("am start -W --user " + user + " -f 0x10008000 -n " + MAIN);
+        if (!launched.contains("Status: ok")) throw new IllegalStateException(launched);
+        long deadline = SystemClock.uptimeMillis() + 90000;
+        Match projects = n -> equal(n.getText(), "Projects") || equal(n.getContentDescription(), "Search projects");
+        while (find(projects) == null && SystemClock.uptimeMillis() < deadline) {
+            waitForSystemComponent();
+            SystemClock.sleep(150);
+        }
+        if (find(projects) == null) throw new IllegalStateException("Cold launch did not reach Projects: " + launched);
+        emit("Cold launch reached Projects");
         findCreationButtons();
         tap(button("New project"));
         tap(label("Files"));
-        chooseSystemItem(systemNode("Show roots"));
-        chooseSystemItem(systemNode("Downloads"));
-        AccessibilityNodeInfo fixture = systemNode(filename);
+        openDownloads();
+        AccessibilityNodeInfo fixture = fixtureRow(filename);
         selectFixture(filename, fixture);
     }
 
@@ -73,7 +131,7 @@
     }
 
     private void checkHour() throws Exception {
-        if (mode.equals("hour-open-picker")) selectFixture("ControlHour.mp3", systemNode("ControlHour.mp3"));
+        if (mode.equals("hour-open-picker")) selectFixture("ControlHour.mp3", fixtureRow("ControlHour.mp3"));
         else picker("ControlHour.mp3");
         label("Source 60:00.000");
         SystemClock.sleep(700);
@@ -89,10 +147,8 @@
         take("hour-tail-audition");
         button("Preview");
         long elapsed = SystemClock.uptimeMillis() - began;
-        if (elapsed < 8500 || elapsed > 15000) {
-            throw new IllegalStateException("Unexpected tail audition duration: " + elapsed + " ms");
-        }
-        emit("Exact 59:50.000–60:00.000 preview played to completion in " + elapsed + " ms");
+        // This wall time also includes UI polling and a screencap. run.sh checks the actual frames delivered.
+        emit("Exact 59:50.000–60:00.000 preview returned to idle; observed UI interval " + elapsed + " ms");
         tap(button("Sampler options"));
         tap(label("Export selection"));
         AccessibilityNodeInfo filename = await(n -> n.isEditable()
@@ -104,10 +160,9 @@
         label(stem + ".wav");
         take("hour-export-ready");
         tap(button("Save file"));
-        chooseSystemItem(systemNode("Show roots"));
-        chooseSystemItem(systemNode("Downloads"));
-        SystemClock.sleep(450);
-        AccessibilityNodeInfo save = systemNode("Save");
+        openDownloads();
+        AccessibilityNodeInfo save = systemNode("Save button", n -> n.isEnabled() &&
+            ("Save".equalsIgnoreCase(String.valueOf(n.getText())) || "Save".equalsIgnoreCase(String.valueOf(n.getContentDescription()))));
         if (!save.performAction(AccessibilityNodeInfo.ACTION_CLICK)) tap(save);
         label("Saved");
         emit("Saved WAV through Android Files: " + stem + ".wav");

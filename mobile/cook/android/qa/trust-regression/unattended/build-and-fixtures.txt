@@ -1,0 +1,8 @@
+29
+Android SDK built for arm64
+Physical size: 320x640
+Override size: 432x960
+Physical density: 160
+83e78fd04a2ab06895c6ed5b42d00ae38d0ceaa4b0da7922e21e8f238869ccdb  /data/app/com.tapecut-NxMIvLpsiMoje2r0YoyQWA==/base.apk
+d710d4be777473a15d007f1aeff3e73860bd01d123082a222f958f1559946cdb  /tmp/tapecut-edit-check/ControlTen.wav
+bf4ec36b0f7384191ba57b86087275c78acf751afd580dc8fa867863e24fecff  /tmp/tapecut-edit-check/ControlHour.mp3

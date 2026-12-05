@@ -44,6 +44,7 @@ if [[ "$mode" == both || "$mode" == hour ]]; then
   done
   pid="$("${adb[@]}" shell pidof com.tapecut | tr -d '\r')"
   "${adb[@]}" logcat --pid="$pid" -d -T "$test_started" -s AAudio AudioTrack >"$output/hour-audio.txt"
+  grep -q 'called with 480000 frames delivered' "$output/hour-audio.txt"
   saved="$(sed -n 's/^Saved WAV through Android Files: \(.*\.wav\)$/\1/p' "$output/hour.txt")"
   "${adb[@]}" pull "/sdcard/Download/$saved" "$output/TrustRegressionTail.wav"
   {
