@@ -6,8 +6,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Immutable 48 kHz input backed by either an original PCM WAV slice or
- * canonical float PCM. Readers always provide interleaved stereo floats.
+ * Immutable audio backed by an original or a canonical float PCM cache.
+ * Readers always provide stereo floats on the 48 kHz project timeline.
  */
 class PcmSource internal constructor(
     val file: File,
@@ -16,6 +16,9 @@ class PcmSource internal constructor(
     internal val channels: Int = 2,
     internal val encoding: Int = 0,
 ) {
+    internal val isSeekableMp3 get() = encoding == mp3Encoding
+    internal val isSeekableAac get() = encoding == aacEncoding
+
     fun open(): PcmReader = if (encoding == aacEncoding) {
         PcmReader(0, AacWindowReader(file, byteOffset.toInt(), frames))
     } else {
@@ -34,9 +37,13 @@ class PcmSource internal constructor(
 
     internal companion object {
         private const val aacEncoding = 4
+        private const val mp3Encoding = 5
 
         fun aac(file: File, frames: Long, channels: Int, stream: Int): PcmSource =
             PcmSource(file, frames, stream.toLong(), channels, aacEncoding)
+
+        fun mp3(file: File, frames: Long, channels: Int): PcmSource =
+            PcmSource(file, frames, 0, channels, mp3Encoding)
 
         fun fromJson(source: JSONObject): PcmSource {
             val file = File(source.getString("pcmPath"))

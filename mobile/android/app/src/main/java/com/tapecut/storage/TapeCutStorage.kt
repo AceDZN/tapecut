@@ -34,6 +34,7 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
     private val cacheGuard = Any()
     private val cacheUsers = mutableMapOf<String, CacheUse>()
     private var cacheTrimPending = false
+    private val overviewProgress = ConcurrentHashMap<String, Pair<List<Float>, Long>>()
     private val peaking = ConcurrentHashMap.newKeySet<String>()
     private val peakWorker = Executors.newSingleThreadExecutor { task ->
         Thread({
@@ -77,6 +78,7 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
         expectedBytes: Long? = null,
         checkCancelled: () -> Unit = {},
         progress: (String, Double?) -> Unit = { _, _ -> },
+        expectedFrames: Long? = null,
     ): JSONObject {
         checkCancelled()
         val destination = sourceDirectory(id)
@@ -97,8 +99,9 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
             progress("Reading audio", null)
             val direct = AudioDecoder.directSource(stagedOriginal, streamIndex)
             val preview: (Double) -> Unit = { progress("Preparing preview", it) }
-            val prepared = if (direct != null) AudioDecoder.prepareDirect(direct, checkCancelled, preview)
-                else AudioDecoder.prepareSeekableAac(stagedOriginal, streamIndex, checkCancelled, preview)
+            val prepared = if (direct != null) AudioDecoder.prepareDirect(direct)
+                else AudioDecoder.prepareSeekableMp3(stagedOriginal, streamIndex, expectedFrames, checkCancelled)
+                    ?: AudioDecoder.prepareSeekableAac(stagedOriginal, streamIndex, checkCancelled, preview)
                     ?: audio.prepare(stagedOriginal, stagedPcm, streamIndex, checkCancelled, preview, ::trimPcmCache,
                     decodeProgress = { progress("Reading audio", it) })
             checkCancelled()
@@ -117,11 +120,12 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
                 .put("mimeType", mimeType ?: "application/octet-stream")
                 .put("sha256", digest.digest().joinToString("") { "%02x".format(it) })
                 .put("bytes", bytes)
-            if (prepared.previewAccess == "aac-seek") {
+            if (prepared.previewAccess != null) {
                 source.put("previewAccess", prepared.previewAccess)
                     .put("previewFrames", prepared.previewFrames)
-                    .put("peakState", "preparing")
             }
+            if (prepared.peaks.isEmpty()) source.put("peakState", "preparing")
+            if (prepared.codec == "audio/mpeg") source.put("mp3SeekVersion", mp3SeekVersion)
             write(AtomicFile(File(work, "source.json")), source.toString().toByteArray(Charsets.UTF_8))
             checkCancelled()
             if (direct == null && prepared.previewAccess == null) {
@@ -184,12 +188,12 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
     }
 
     /** Atomically replaces metadata or originals for a hash-identical source. */
-    fun <T> withSourceMutation(id: String, action: () -> T): T {
+    fun <T> withSourceMutation(id: String, clearPcm: Boolean = true, action: () -> T): T {
         val reservations = reserveCache(listOf(id))
         val use = reservations.getValue(id)
         try {
             return use.population.withLock {
-                action().also { synchronized(cacheGuard) { use.clearWhenIdle = true } }
+                action().also { if (clearPcm) synchronized(cacheGuard) { use.clearWhenIdle = true } }
             }
         } finally {
             releaseCache(reservations)
@@ -221,12 +225,15 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
         repeat(ids.length()) { index ->
             val id = checkedId(ids.getString(index))
             val source = metadata(id) ?: return@repeat
-            if (source.optString("previewAccess") == "aac-seek" && source.optString("peakState") == "preparing") {
+            if (source.optString("peakState") == "preparing") {
                 schedulePeaks(id)
             }
+            val partial = overviewProgress[id].takeIf { source.optString("peakState") == "preparing" }
             updates.put(JSONObject().put("id", id)
                 .put("peaks", source.optJSONArray("peaks") ?: JSONArray())
                 .putOpt("previewFrames", source.opt("previewFrames"))
+                .putOpt("overviewPeaks", partial?.first?.let { JSONArray(it) })
+                .putOpt("overviewFrames", partial?.second)
                 .putOpt("peakState", source.opt("peakState"))
                 .putOpt("peakError", source.opt("peakError")))
         }
@@ -245,7 +252,9 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
                 try {
                     if (identity == null) return@execute
                     val peaks = withRenderSources(listOf(id)) { sources ->
-                        AudioDecoder.measureSeekableAac(sources.getValue(id)) {
+                        AudioDecoder.measureOverview(sources.getValue(id), { prefix, frames ->
+                            overviewProgress[id] = prefix to frames
+                        }) {
                             if (Thread.currentThread().isInterrupted) throw InterruptedException()
                         }
                     }
@@ -255,6 +264,7 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
                         publishPeaks(id, identity, null)
                     }
                 } finally {
+                    overviewProgress.remove(id)
                     peaking.remove(id)
                 }
             }
@@ -264,14 +274,20 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
     }
 
     private fun publishPeaks(id: String, identity: String, peaks: JSONArray?) {
-        withSourceMutation(id) {
-            val latest = metadata(id) ?: return@withSourceMutation
-            if (latest.optString("sha256") != identity || latest.optString("peakState") != "preparing") return@withSourceMutation
+        updateOverview(id, identity) { latest ->
             if (peaks != null) {
                 latest.put("peaks", peaks).put("peakState", "ready").put("previewFrames", latest.getLong("frames"))
             } else {
                 latest.put("peakState", "failed").put("peakError", "Waveform preparation did not finish.")
             }
+        }
+    }
+
+    private fun updateOverview(id: String, identity: String, update: (JSONObject) -> Unit) {
+        withSourceMutation(id, clearPcm = false) {
+            val latest = metadata(id) ?: return@withSourceMutation
+            if (latest.optString("sha256") != identity || latest.optString("peakState") != "preparing") return@withSourceMutation
+            update(latest)
             writeDocument(File(sourceDirectory(id), "source.json"), latest)
         }
     }
@@ -283,6 +299,23 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
         val streamIndex = metadata.optInt("streamIndex", -1).takeIf { it >= 0 }
         if (Build.VERSION.SDK_INT >= 36 && streamIndex != null && metadata.optString("previewAccess") == "aac-seek") {
             return PcmSource.aac(ownedOriginal, metadata.getLong("frames"), metadata.getInt("channels"), streamIndex)
+        }
+        if (streamIndex == 0 && metadata.optString("codec") == "audio/mpeg") {
+            val frames = metadata.getLong("frames")
+            val channels = metadata.getInt("channels")
+            if (metadata.optString("previewAccess") == "mp3-seek") {
+                return PcmSource.mp3(ownedOriginal, frames, channels)
+            }
+            if (metadata.optInt("mp3SeekVersion") != mp3SeekVersion) {
+                // Older projects keep their timeline. Switch only when seeking
+                // produces exactly the same duration and channel geometry.
+                val seekable = AudioDecoder.prepareSeekableMp3(ownedOriginal, 0, frames, cancelled)
+                    ?.takeIf { it.channels == channels }
+                metadata.put("mp3SeekVersion", mp3SeekVersion)
+                if (seekable != null) metadata.put("previewAccess", seekable.previewAccess)
+                writeDocument(File(sourceDirectory(id), "source.json"), metadata)
+                if (seekable != null) return PcmSource.mp3(ownedOriginal, frames, channels)
+            }
         }
         val direct = AudioDecoder.directSource(ownedOriginal, streamIndex)
         if (direct == null) return PcmSource(populatePcm(id, cancelled), metadata.getLong("frames"))
@@ -305,8 +338,13 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
         val budget = if (available < lowSpaceThreshold) lowSpacePcmBudget else pcmBudget
         val targetFree = copyReserve + spaceRequired
         if (resident > budget || available < targetFree) {
-            for (file in cached.sortedBy(File::lastModified)) {
+            val oldestFirst = cached.sortedBy(File::lastModified)
+            val newest = oldestFirst.lastOrNull()
+            for (file in oldestFirst) {
                 if (file.nameWithoutExtension in cacheUsers) continue
+                // A single long decoded source can exceed the budget. Keep the
+                // freshest cache when disk space permits so the next read can use it.
+                if (file == newest && available >= targetFree) continue
                 val bytes = file.length()
                 if (file.delete()) {
                     if (available < targetFree) available = cache.usableSpace
@@ -315,7 +353,7 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
                 if (resident <= budget && available >= targetFree) break
             }
         }
-        cacheTrimPending = resident > budget
+        cacheTrimPending = resident > budget && cached.count(File::isFile) > 1
     }
 
     private fun populatePcm(id: String, cancelled: () -> Unit): File {
@@ -451,6 +489,7 @@ class TapeCutStorage(context: Context, private val audio: TapeCutAudio) {
         const val MAX_ORIGINAL_BYTES = 4L * 1024 * 1024 * 1024
         private const val copyReserve = 32L * 1024 * 1024
         private const val copySpaceInterval = 8L * 1024 * 1024
+        private const val mp3SeekVersion = 1
         private const val pcmBudget = 512L * 1024 * 1024
         private const val lowSpacePcmBudget = 256L * 1024 * 1024
         private const val lowSpaceThreshold = 1024L * 1024 * 1024

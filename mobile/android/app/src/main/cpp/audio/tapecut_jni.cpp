@@ -365,6 +365,26 @@ Java_com_tapecut_audio_NativeAudio_resample(JNIEnv* env, jobject, jstring input,
     return frames;
 }
 
+extern "C" JNIEXPORT jlongArray JNICALL
+Java_com_tapecut_audio_NativeAudio_inspectMp3(JNIEnv* env, jobject, jstring name) {
+    const Utf16Path path(env, name);
+    if (!path.get()) return nullptr;
+    try {
+        auto source = tapecut::android_audio::Mp3Source::open(path.get());
+        if (!source || source->frame_count() <= 0) return nullptr;
+        std::array<float, read_block * TAPECUT_CHANNELS> samples;
+        const auto count = std::min<int64_t>(read_block, source->frame_count());
+        if (!source->read(0, count, samples.data()) ||
+            !source->read(source->frame_count() - count, count, samples.data())) return nullptr;
+        const std::array<jlong, 3> details{source->frame_count(), source->channels(), source->sample_rate()};
+        auto result = env->NewLongArray(details.size());
+        if (result) env->SetLongArrayRegion(result, 0, details.size(), details.data());
+        return result;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_tapecut_audio_NativeAudio_openPcm(JNIEnv* env, jobject, jstring name, jlong frames,
                                            jlong byte_offset, jint channels, jint encoding) {
@@ -399,12 +419,12 @@ Java_com_tapecut_audio_NativeAudio_readPcm(JNIEnv* env, jobject, jlong handle, j
     env->SetFloatArrayRegion(output, 0, count * TAPECUT_CHANNELS, reader->samples.data());
 }
 
-extern "C" JNIEXPORT void JNICALL
-Java_com_tapecut_audio_NativeAudio_measurePcm(JNIEnv* env, jobject, jlong handle, jfloatArray output,
-                                              jobject listener) {
-    auto* reader = reinterpret_cast<Reader*>(handle);
+namespace {
+template <class Fetch>
+void measure_overview(JNIEnv* env, jfloatArray output, jobject listener, int64_t frames,
+                      float* samples, Fetch fetch, bool report_bins) {
     const auto bins = env->GetArrayLength(output);
-    if (!reader || bins <= 0 || bins > 4096) {
+    if (bins <= 0 || bins > 4096 || bins > frames) {
         error(env, "Invalid waveform resolution.");
         return;
     }
@@ -413,24 +433,68 @@ Java_com_tapecut_audio_NativeAudio_measurePcm(JNIEnv* env, jobject, jlong handle
     if (!callback) return;
     Progress progress {env, listener, callback, 1.0};
     std::array<float, 4096> peaks {};
-    const int64_t frames = reader->source.frames();
+    int64_t bin = 0;
+    int64_t next_bin = (frames + bins - 1) / bins;
     for (int64_t position = 0; position < frames;) {
-        if (position % (read_block * 32) == 0 && !update_progress(&progress, 1, position, frames)) return;
+        if (position % (read_block * 32) == 0) {
+            const auto complete_bins = static_cast<jsize>(position * bins / frames);
+            if (complete_bins > 0) env->SetFloatArrayRegion(output, 0, complete_bins, peaks.data());
+            if (!update_progress(&progress, 1, report_bins ? complete_bins : position,
+                                 report_bins ? bins : frames)) return;
+        }
         const auto count = static_cast<size_t>(std::min<int64_t>(read_block, frames - position));
-        if (!reader->source.read(position, count, reader->samples.data(), reader->scratch)) {
+        if (!fetch(position, count, samples)) {
             error(env, "Could not read the source waveform.");
             return;
         }
         for (size_t frame = 0; frame < count; ++frame) {
-            const auto bin = (position + static_cast<int64_t>(frame)) * bins / frames;
-            const float left = std::abs(reader->samples[frame * TAPECUT_CHANNELS]);
-            const float right = std::abs(reader->samples[frame * TAPECUT_CHANNELS + 1]);
+            if (position + static_cast<int64_t>(frame) == next_bin) {
+                ++bin;
+                next_bin = ((bin + 1) * frames + bins - 1) / bins;
+            }
+            const float left = std::abs(samples[frame * TAPECUT_CHANNELS]);
+            const float right = std::abs(samples[frame * TAPECUT_CHANNELS + 1]);
             peaks[bin] = std::max(peaks[bin], std::max(left, right));
         }
         position += count;
     }
     if (update_progress(&progress, 1, frames, frames)) {
         env->SetFloatArrayRegion(output, 0, bins, peaks.data());
+    }
+}
+} // namespace
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_tapecut_audio_NativeAudio_measurePcm(JNIEnv* env, jobject, jlong handle, jfloatArray output,
+                                              jobject listener) {
+    auto* reader = reinterpret_cast<Reader*>(handle);
+    if (!reader) {
+        error(env, "This source reader is closed.");
+        return;
+    }
+    measure_overview(env, output, listener, reader->source.frames(), reader->samples.data(),
+        [&](int64_t position, size_t count, float* samples) {
+            return reader->source.read(position, count, samples, reader->scratch);
+        }, false);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_tapecut_audio_NativeAudio_measureMp3(JNIEnv* env, jobject, jstring name, jfloatArray output,
+                                              jobject listener) {
+    const Utf16Path path(env, name);
+    try {
+        auto source = path.get() ? tapecut::android_audio::Mp3Source::open(path.get()) : nullptr;
+        if (!source) {
+            error(env, "The MP3 source is unavailable.");
+            return;
+        }
+        std::array<float, read_block * TAPECUT_CHANNELS> samples;
+        measure_overview(env, output, listener, source->native_frame_count(), samples.data(),
+            [&](int64_t position, size_t count, float* stereo) {
+                return source->read_native(position, count, stereo);
+            }, true);
+    } catch (...) {
+        error(env, "Could not read the MP3 waveform.");
     }
 }
 

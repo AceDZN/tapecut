@@ -45,6 +45,7 @@ type Capabilities = {
   sourceMetadata?: boolean;
   windowLayout?: boolean;
   remoteProjectTransport?: boolean;
+  transportStopReceipt?: boolean;
 };
 type Transport = {
   playing: boolean;
@@ -56,6 +57,8 @@ type Transport = {
   projectRevision?: number;
   loop?: boolean;
 };
+type Preview = {sourceId: string; start: number; end: number; frame?: number};
+type StopPosition = Pick<Transport, 'projectId' | 'frame'> & {sourceId?: string};
 const idle = {playing: false, frame: 0, peak: 0, trackPeaks: {}};
 function useSession(native: NativeCall) {
   const [repo] = useState(() => new Repository(native));
@@ -141,9 +144,14 @@ function useSession(native: NativeCall) {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, visibleError] = useState<string | null>(null);
   const [playing, setPlaying] = useState<'project' | 'source' | null>(null);
+  const [startingProject, setStartingProject] = useState(false);
+  const [startingSource, setStartingSource] = useState<string | null>(null);
+  const activePreview = useRef<Preview | null>(null);
+  const pausedPreview = useRef<Preview | null>(null);
   const [transport, setTransport] = useState<Transport>(idle);
   const [sourcePlayhead, setSourcePlayhead] = useState(0);
   const audioToken = useRef(0);
+  const seekRevisions = useRef(new Map<string, number>());
   const [audioGeneration, setAudioGeneration] = useState(0);
   const pendingAudio = useRef<number | null>(null);
   const audioQueue = useRef(Promise.resolve());
@@ -165,25 +173,41 @@ function useSession(native: NativeCall) {
     return task;
   }, []);
   const stop = useCallback(
-    (recordPlayhead = true) => {
+    (recordPlayhead = true, onPosition?: (receipt: StopPosition) => void) => {
       const token = ++audioToken.current;
       const wasProject = audioOwner.current === 'project',
         id = activeId.current;
+      const positionRevision = id ? seekRevisions.current.get(id) : undefined;
       pendingAudio.current = token;
       audioOwner.current = null;
+      activePreview.current = null;
+      if (!onPosition) pausedPreview.current = null;
+      setStartingProject(false);
+      setStartingSource(null);
       setPlaying(null);
       setTransport(idle);
       setAudioGeneration(token);
+      // Android can invalidate a start that is still preparing source data.
+      // Apply its receipt in queue order so the next Play sees the paused frame.
+      const nativeStop = capabilities.transportStopReceipt ? native<StopPosition | null>('stop') : null;
+      void nativeStop?.catch(() => {});
       return enqueueAudio(async () => {
-        let receipt: Transport | undefined;
-        if (recordPlayhead && (wasProject || (id && capabilities.remoteProjectTransport)))
-          receipt = await native<Transport>('transport').catch(() => undefined);
-        await native('stop');
+        let receipt: StopPosition | null | undefined;
         if (
+          !capabilities.transportStopReceipt &&
+          recordPlayhead &&
+          (wasProject || (id && capabilities.remoteProjectTransport))
+        )
+          receipt = await native<StopPosition>('transport').catch(() => undefined);
+        receipt = (await (nativeStop ?? native<StopPosition | null>('stop'))) ?? receipt;
+        if (receipt) onPosition?.(receipt);
+        if (
+          recordPlayhead &&
           receipt &&
           id &&
-          token === audioToken.current &&
-          (receipt.projectId === id || (wasProject && !receipt.projectId)) &&
+          repo.snapshot().library.projects.some((item) => item.id === id && !item.trashedAt) &&
+          positionRevision === seekRevisions.current.get(id) &&
+          (receipt.projectId === id || (wasProject && !capabilities.transportStopReceipt && !receipt.projectId)) &&
           Number.isSafeInteger(receipt.frame) &&
           receipt.frame >= 0
         )
@@ -194,7 +218,7 @@ function useSession(native: NativeCall) {
           if (pendingAudio.current === token) pendingAudio.current = null;
         });
     },
-    [capabilities.remoteProjectTransport, enqueueAudio, native, repo],
+    [capabilities.remoteProjectTransport, capabilities.transportStopReceipt, enqueueAudio, native, repo],
   );
   const checkIncoming = useCallback(async () => {
     const value = await native<Incoming | null>('incoming');
@@ -313,6 +337,7 @@ function useSession(native: NativeCall) {
         setTransport(t);
         if (playing === 'source') setSourcePlayhead(t.frame);
         if (!t.playing) {
+          if (playing === 'source') activePreview.current = null;
           if (t.message) visibleError(t.message);
           if (playing === 'project' && projectId && Number.isSafeInteger(t.frame))
             repo.setView(projectId, {playhead: t.frame});
@@ -364,6 +389,9 @@ function useSession(native: NativeCall) {
     if (projectId) repo.setView(projectId, patch);
   };
   const play = (loop = false, at?: number) => {
+    const project = currentLib().projects.find(
+      (item) => item.id === activeId.current && !item.trashedAt,
+    );
     if (!project) return;
     const issue = qualityLimit(project);
     if (issue) {
@@ -372,17 +400,23 @@ function useSession(native: NativeCall) {
     }
     const end = duration(project);
     if (!end) return;
-    let fromFrame = at ?? (playing === 'project' ? transport.frame : viewState.playhead);
-    if (fromFrame >= end) fromFrame = 0;
-    if (loop && project.loop && (fromFrame < project.loop.start || fromFrame >= project.loop.end))
-      fromFrame = project.loop.start;
+    const runningFrame =
+      audioOwner.current === 'project' && playing === 'project' ? transport.frame : undefined;
     const token = ++audioToken.current;
     pendingAudio.current = token;
     audioOwner.current = 'project';
+    activePreview.current = null;
+    pausedPreview.current = null;
+    setStartingSource(null);
+    setStartingProject(true);
     looping.current = loop;
     observe(() =>
       enqueueAudio(async () => {
         if (token !== audioToken.current) return;
+        let fromFrame = at ?? runningFrame ?? currentLib().views[project.id]?.playhead ?? 0;
+        if (fromFrame >= end) fromFrame = 0;
+        if (loop && project.loop && (fromFrame < project.loop.start || fromFrame >= project.loop.end))
+          fromFrame = project.loop.start;
         try {
           await native('play', {project, fromFrame, loop});
         } catch (e) {
@@ -390,11 +424,13 @@ function useSession(native: NativeCall) {
             await native('stop').catch(() => {});
             if (token === audioToken.current) {
               audioOwner.current = null;
+              setStartingProject(false);
               setAudioGeneration(token);
               setPlaying(null);
             }
           }
-          throw e;
+          if (token === audioToken.current) throw e;
+          return;
         } finally {
           if (pendingAudio.current === token) pendingAudio.current = null;
         }
@@ -403,41 +439,69 @@ function useSession(native: NativeCall) {
           audioOwner.current = 'project';
           setAudioGeneration(token);
           setPlaying('project');
+          setStartingProject(false);
         }
       }),
     );
   };
-  const audition = (sourceId: string, start: number, end: number, loop = false) => {
+  const audition = (sourceId: string, start: number, end: number, loop = false, resume = false) => {
+    const checkpoint = resume ? pausedPreview.current : null;
+    pausedPreview.current = null;
+    activePreview.current = {sourceId, start, end};
     const token = ++audioToken.current;
     pendingAudio.current = token;
     audioOwner.current = 'source';
+    setStartingProject(false);
+    if (capabilities.transportStopReceipt) setStartingSource(sourceId);
     observe(() =>
       enqueueAudio(async () => {
         if (token !== audioToken.current) return;
+        const position = checkpoint?.sourceId === sourceId && checkpoint.start === start && checkpoint.end === end
+          ? checkpoint.frame ?? start : start;
         try {
-          await native('audition', {sourceId, start, end, loop});
+          await native('audition', {sourceId, start, end, loop, ...(position !== start ? {position} : {})});
         } catch (e) {
           if (token === audioToken.current) {
             await native('stop').catch(() => {});
             if (token === audioToken.current) {
               audioOwner.current = null;
+              activePreview.current = null;
+              setStartingSource(null);
               setAudioGeneration(token);
               setPlaying(null);
             }
           }
-          throw e;
+          if (token === audioToken.current) throw e;
+          return;
         } finally {
           if (pendingAudio.current === token) pendingAudio.current = null;
         }
         if (token === audioToken.current) {
-          setTransport({...idle, playing: true, frame: start});
-          setSourcePlayhead(start);
+          setTransport({...idle, playing: true, frame: position});
+          setSourcePlayhead(position);
+          setStartingSource(null);
           audioOwner.current = 'source';
           setAudioGeneration(token);
           setPlaying('source');
         }
       }),
     );
+  };
+  const toggleAudition = (sourceId: string, start: number, end: number, loop = false) => {
+    const current = activePreview.current;
+    if (audioOwner.current !== 'source' || current?.sourceId !== sourceId) {
+      audition(sourceId, start, end, loop, capabilities.transportStopReceipt);
+      return;
+    }
+    if (!capabilities.transportStopReceipt) {
+      void stop();
+      return;
+    }
+    pausedPreview.current = current;
+    void stop(false, (receipt) => {
+      if (receipt.sourceId === current.sourceId && receipt.frame >= current.start && receipt.frame < current.end)
+        current.frame = receipt.frame;
+    });
   };
   const provisional = useRef<Project | null>(null);
   const previewInFlight = useRef(false);
@@ -538,6 +602,8 @@ function useSession(native: NativeCall) {
     visibleError,
     busy,
     playing,
+    startingProject,
+    startingSource,
     sourcePlayhead,
     peak: playing ? (transport.peak ?? 0) : 0,
     trackPeaks: playing ? (transport.trackPeaks ?? {}) : {},
@@ -575,19 +641,30 @@ function useSession(native: NativeCall) {
       );
     },
     range: viewState.range,
-    setRange: (range: FrameRange) => updateView({range}),
+    setRange: (range: FrameRange) => {
+      const previous = pausedPreview.current;
+      if (previous && (range.start !== previous.start || range.end !== previous.end))
+        pausedPreview.current = null;
+      updateView({range});
+    },
     selectedIds: viewState.selectedIds,
     setSelectedIds: (selectedIds: string[]) => updateView({selectedIds}),
     playhead: playing === 'project' ? transport.frame : viewState.playhead,
     seek: (frame: number) => {
+      if (projectId) seekRevisions.current.set(projectId, (seekRevisions.current.get(projectId) ?? 0) + 1);
       const to = Math.max(0, Math.round(frame));
-      if (playing === 'project') play(looping.current, to);
+      if (audioOwner.current === 'project') play(looping.current, to);
       else if (capabilities.remoteProjectTransport && audioOwner.current !== 'source')
         void stop(false);
       updateView({playhead: to});
     },
     play,
+    toggleProjectPlayback: (loop: boolean) => {
+      if (audioOwner.current === 'project') void stop();
+      else play(loop);
+    },
     audition,
+    toggleAudition,
     stop,
     edit,
     previewEdit,

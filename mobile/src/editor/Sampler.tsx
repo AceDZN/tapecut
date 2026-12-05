@@ -14,7 +14,7 @@ import {
 } from './controls';
 import {
   clampFrame, fitViewport, frameTime, initialSelection, MAX_ARRANGEMENT, MIN_CLIP,
-  moveBoundary, RATE, STEPS, type Interval,
+  moveBoundary, RATE, samplerFocusViewport, SAMPLER_FOCUS_SPAN, STEPS, type Interval,
 } from './frames';
 import {
   BoundaryGrip, Ruler, SourceWave, WaveOverview, useWaveGestures, useWidth, waveStyles,
@@ -55,7 +55,9 @@ export function Library({expanded = false}: {expanded?: boolean}) {
     tape.setActiveSourceId(source.id);
     if (tape.editorPrefs.samplerSourceId !== source.id || tape.range.end <= tape.range.start || tape.range.end > source.frames) {
       tape.setRange(initialSelection(source.frames));
-      tape.setEditorPrefs({samplerSourceId: source.id, samplerZoomStart: 0, samplerZoomEnd: source.frames, samplerLoop: false});
+      const viewport = samplerFocusViewport(initialSelection(source.frames), source.frames);
+      tape.setEditorPrefs({samplerSourceId: source.id, samplerZoomStart: viewport.start,
+        samplerZoomEnd: viewport.end, samplerFitSource: false, samplerLoop: false});
     }
     tape.setWorkspace('Samples');
   }
@@ -96,7 +98,7 @@ export function Library({expanded = false}: {expanded?: boolean}) {
       <ScrollView contentContainerStyle={samplerStyles.sourceList} keyboardShouldPersistTaps="handled">
         {visible.map(source => {
           const ready = sourceState(source) === 'Ready';
-          const playing = talkbackPlaying && previewing === source.id;
+          const playing = tape.startingSource === source.id || (talkbackPlaying && previewing === source.id);
           const sourceClip = project.clips.find(clip => clip.sourceId === source.id);
           const trackColor = project.tracks.find(track => track.id === sourceClip?.trackId)?.color;
           return (
@@ -122,11 +124,8 @@ export function Library({expanded = false}: {expanded?: boolean}) {
               {ready && !expanded && <View style={samplerStyles.libraryActions}>
                 <Action label={playing ? `Pause ${source.name}` : `Preview ${source.name}`}
                   icon={playing ? 'Pause' : 'Play'} iconOnly onPress={() => {
-                    if (playing) void tape.stop();
-                    else {
-                      setPreviewing(source.id);
-                      void tape.audition(source.id, 0, Math.min(10 * RATE, source.frames), false);
-                    }
+                    setPreviewing(source.id);
+                    tape.toggleAudition(source.id, 0, Math.min(10 * RATE, source.frames));
                   }} />
                 <Action label="Open sampler" onPress={() => open(source)} style={common.flex} smallLabel
                   hint={source.name} />
@@ -267,9 +266,15 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
   const [loop, setLoop] = useState(sameSource && prefs.samplerLoop === true);
   const [step, setStep] = useState<number>(STEPS[1]);
   const [boundary, setBoundary] = useState<keyof Interval>('start');
-  const [viewport, setViewport] = useState<Interval>({
-    start: sameSource && typeof prefs.samplerZoomStart === 'number' ? prefs.samplerZoomStart : 0,
-    end: sameSource && typeof prefs.samplerZoomEnd === 'number' ? prefs.samplerZoomEnd : source.frames,
+  const storedRange = tape.range.end <= source.frames && tape.range.end > tape.range.start
+    ? tape.range : initialSelection(source.frames);
+  const [viewport, setViewport] = useState<Interval>(() => {
+    if (sameSource && prefs.samplerFitSource === true) return {start: 0, end: source.frames};
+    if (sameSource && typeof prefs.samplerZoomStart === 'number' && typeof prefs.samplerZoomEnd === 'number' &&
+        prefs.samplerZoomEnd - prefs.samplerZoomStart < source.frames) {
+      return fitViewport({start: prefs.samplerZoomStart, end: prefs.samplerZoomEnd}, source.frames);
+    }
+    return samplerFocusViewport(storedRange, source.frames);
   });
   const viewportTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [sheet, setSheet] = useState<'menu' | 'numbers' | 'frames' | 'precision' | 'place' | null>(null);
@@ -279,9 +284,8 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
   const [returnToPrecision, setReturnToPrecision] = useState(false);
   const [dragRange, setDragRange] = useState<Interval | null>(null);
   const [draggingEdge, setDraggingEdge] = useState<keyof Interval | null>(null);
+  const activeGrip = useRef<keyof Interval | null>(null);
   const transientRange = useRef<Interval | null>(null);
-  const storedRange = tape.range.end <= source.frames && tape.range.end > tape.range.start
-    ? tape.range : initialSelection(source.frames);
   const range = dragRange ?? storedRange;
   const measured = useWidth();
   const available = Math.max(0, source.frames);
@@ -292,12 +296,16 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
     : steppedLayout ? Math.min(224, Math.max(110, Math.round(deviceHeight * 0.28)))
       : Math.min(244, Math.max(160, Math.round(deviceHeight * 0.29)));
   const inlineControls = embedded && width >= 615;
-  function changeViewport(value: Interval) {
-    setViewport(value);
+  function changeViewport(value: Interval, explicit?: 'fit' | 'zoom') {
+    const next = fitViewport(value, available);
+    setViewport(next);
     if (viewportTimer.current) clearTimeout(viewportTimer.current);
-    viewportTimer.current = setTimeout(() => tape.setEditorPrefs({
-      samplerSourceId: source.id, samplerZoomStart: value.start, samplerZoomEnd: value.end,
-    }), 190);
+    const persist = () => tape.setEditorPrefs({
+      samplerSourceId: source.id, samplerZoomStart: next.start, samplerZoomEnd: next.end,
+      samplerFitSource: explicit === 'fit',
+    });
+    if (explicit) persist();
+    else viewportTimer.current = setTimeout(persist, 190);
   }
   const gestures = useWaveGestures(width, available, visible, changeViewport, {minSpan: RATE / 4});
   const startX = ((range.start - visible.start) / (visible.end - visible.start)) * width;
@@ -305,9 +313,14 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
   const startGrip = clampFrame(startX, 24, width - 24);
   const endGrip = clampFrame(endX, 24, width - 24);
   const gripWidth = 48;
-  const previewing = tape.playing === 'source' && previewHere;
+  const previewing = previewHere && (tape.playing === 'source' || tape.startingSource === source.id);
   const ready = sourceState(source) === 'Ready' && range.end > range.start;
   const zoomSpan = visible.end - visible.start;
+  const longSource = available > SAMPLER_FOCUS_SPAN;
+  function jumpToSourceFrame(frame: number) {
+    const span = zoomSpan < available ? zoomSpan : SAMPLER_FOCUS_SPAN;
+    changeViewport({start: frame - span / 2, end: frame + span / 2}, 'zoom');
+  }
   const canLoadWaveTiles = tape.capabilities.waveformTiles === true &&
     sourceState(source) === 'Ready' && !tape.missingSourceIds.includes(source.id);
   const detail = useWaveTiles(tape.native, canLoadWaveTiles, source, visible, width);
@@ -319,6 +332,7 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
   useEffect(() => {
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') return;
+      activeGrip.current = null;
       transientRange.current = null;
       setDragRange(null);
       setDraggingEdge(null);
@@ -345,9 +359,8 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
     tape.setRange(moveBoundary(value, which, frame, available, minimum));
   }
   function preview() {
-    if (previewing) {void tape.stop(); return;}
     setPreviewHere(true);
-    void tape.audition(source.id, range.start, range.end, loop);
+    tape.toggleAudition(source.id, range.start, range.end, loop);
   }
   function returnToSources() {
     if (previewing) void tape.stop();
@@ -357,21 +370,25 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
   const adjusted = sheet === 'precision' || returnToPrecision ? editing : range;
   const {min, max} = limit(adjusted, boundary);
   function edge(which: keyof Interval, x: number) {
-    if (x < 0 || x > width || (startX >= 0 && endX <= width && endGrip - startGrip < gripWidth)) return null;
-    return <BoundaryGrip key={which} label={which === 'start' ? 'Selection start' : 'Selection end'}
+    if (activeGrip.current !== which && (x < 0 || x > width)) return null;
+    const overlap = startX >= 0 && endX <= width && endGrip - startGrip < gripWidth;
+    const targetHeight = overlap ? (height - 2) / 2 : height - 2;
+    const targetY = overlap && which === 'end' ? targetHeight : 0;
+    return <BoundaryGrip key={which} testID={`selection-${which}-grip`} label={which === 'start' ? 'Selection start' : 'Selection end'}
       minimum={which === 'start' ? 0 : range.start + minimum} maximum={which === 'start' ? range.end - minimum : available}
-      frame={range[which]} x={which === 'start' ? startGrip : endGrip} y={height - 50} anchorBottom
+      frame={range[which]} x={which === 'start' ? startGrip : endGrip} y={targetY} height={targetHeight} anchorBottom
       markerOffset={Math.max(6.5, Math.min(width - 6.5, x)) - (which === 'start' ? startGrip : endGrip)}
       width={gripWidth}
+      onBegin={() => {activeGrip.current = which; setDraggingEdge(which);}}
       onInput={() => openField(which)}
       onStep={direction => update(which, range[which] + step * direction)}
       onDrag={(dx, base) => {
         const next = moveBoundary(storedRange, which, base + (dx / width) * zoomSpan, available, minimum);
         transientRange.current = next;
-        setDraggingEdge(which);
         setDragRange(next);
       }}
       onFinish={commit => {
+        activeGrip.current = null;
         if (commit && transientRange.current) tape.setRange(transientRange.current);
         transientRange.current = null;
         setDraggingEdge(null);
@@ -409,7 +426,7 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
           {samplerOptions}
         </>}
       </View>}
-      <ScrollView bounces={false} contentContainerStyle={[samplerStyles.samplerContent, embedded && samplerStyles.embeddedContent, steppedLayout && samplerStyles.accessibleContent]}>
+      <ScrollView bounces={false} scrollEnabled={!draggingEdge} contentContainerStyle={[samplerStyles.samplerContent, embedded && samplerStyles.embeddedContent, steppedLayout && samplerStyles.accessibleContent]}>
         {embedded && <Text accessibilityRole="header" style={samplerStyles.sidebarTitle}>Sampler</Text>}
         <View style={common.inline}>
           <SourceBadge name={source.name} />
@@ -421,20 +438,34 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
         </View>
         <View style={samplerStyles.waveBlock}>
           <Ruler visible={visible} width={width} maxMajorIntervals={embedded ? undefined : 4} />
-          <View onLayout={measured.onLayout} style={[waveStyles.waveFrame, {height}]} {...gestures}>
-            <SourceWave peaks={source.peaks} total={available} visible={visible} height={height}
+          <View onLayout={measured.onLayout} style={[waveStyles.waveFrame, {height}]} {...gestures}
+            onMoveShouldSetResponderCapture={event => !activeGrip.current && gestures.onMoveShouldSetResponderCapture(event)}
+            onMoveShouldSetResponder={event => !activeGrip.current && gestures.onMoveShouldSetResponder(event)}>
+            <SourceWave peaks={source.peaks} overview={{frames: source.overviewFrames, peaks: source.overviewPeaks}} total={available} visible={visible} height={height}
               width={width} range={range} detail={detail} cursor={previewing ? tape.sourcePlayhead : undefined} />
             {ready && edge('start', startX)}
             {ready && edge('end', endX)}
             {draggingEdge && <View pointerEvents="none" style={samplerStyles.dragReadout}>
-              <Text style={samplerStyles.dragTime}>{frameTime(range[draggingEdge])}</Text>
-              <SourceWave peaks={source.peaks} total={available} width={112} height={25}
+              <Text style={samplerStyles.dragTime}>{draggingEdge === 'start' && range.start === 0 ? 'Start of source · '
+                : draggingEdge === 'end' && range.end === available ? 'End of source · ' : ''}{frameTime(range[draggingEdge])}</Text>
+              <SourceWave peaks={source.peaks} overview={{frames: source.overviewFrames, peaks: source.overviewPeaks}} total={available} width={112} height={25}
                 visible={dragWindow} detail={dragDetail} cursor={range[draggingEdge]} />
             </View>}
           </View>
-          {!steppedLayout && <WaveOverview peaks={source.peaks} total={Math.max(available, 1)} range={range} window={visible}
-            height={embedded ? 26 : 38}
-            onSeek={zoomSpan < available ? frame => changeViewport(fitViewport({start: frame - zoomSpan / 2, end: frame + zoomSpan / 2}, available)) : undefined} />}
+          {(!steppedLayout || longSource) && <WaveOverview peaks={source.peaks} overview={{frames: source.overviewFrames, peaks: source.overviewPeaks}} total={Math.max(available, 1)} range={range} window={visible}
+            height={longSource ? 48 : embedded ? 26 : 38}
+            onSeek={longSource || zoomSpan < available ? jumpToSourceFrame : undefined} />}
+          {longSource && (range.end <= visible.start || range.start >= visible.end) &&
+            <Action label="Select visible range" icon="Scissors" onPress={() => {
+              if (previewing) void tape.stop();
+              tape.setRange(visible);
+            }} />}
+          {longSource && <View style={common.inline}>
+            <Action label="Zoom to selection" icon="ZoomIn" smallLabel style={common.flex}
+              onPress={() => changeViewport(range, 'zoom')} />
+            <Action label="Fit source" icon="Maximize2" smallLabel style={common.flex}
+              onPress={() => changeViewport({start: 0, end: available}, 'fit')} />
+          </View>}
         </View>
         {steppedLayout ? <View style={samplerStyles.precision}>
           <View style={common.stepPicker}>
@@ -461,8 +492,8 @@ export function Sampler({source, embedded = false, paneWidth, paneHeight}: {
           tape.openExport('selection');
         })} />
         <Row label="Adjust selection" icon="SlidersHorizontal" onPress={() => {setDraft(range); setSheet('precision');}} />
-        <Row label="Zoom to selection" icon="ZoomIn" onPress={() => {changeViewport(range); setSheet(null);}} />
-        <Row label="Fit source" icon="Maximize2" onPress={() => {changeViewport({start: 0, end: available}); setSheet(null);}} />
+        <Row label="Zoom to selection" icon="ZoomIn" onPress={() => {changeViewport(range, 'zoom'); setSheet(null);}} />
+        <Row label="Fit source" icon="Maximize2" onPress={() => {changeViewport({start: 0, end: available}, 'fit'); setSheet(null);}} />
         <Action label="Cancel" onPress={() => setSheet(null)} />
       </Overlay>}
       {(sheet === 'numbers' || sheet === 'frames') && <Overlay title={boundary === 'start' ? 'Selection start' : 'Selection end'}

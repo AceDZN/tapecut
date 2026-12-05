@@ -14,11 +14,13 @@ const source = {
 };
 const project = demoProject([source]);
 const otherProject = {...project, id: 'other-project'};
-async function mount(remote = false) {
+async function mount(remote = false, transportStopReceipt = false) {
   let tape!: ReturnType<typeof useTape>, tree!: ReactTestRenderer;
   let frame = 0,
     playing = false;
   const events: string[] = [];
+  const previews: {sourceId: string; start: number; end: number; loop: boolean; position?: number}[] = [];
+  let auditionSource: string | undefined;
   let release: (() => void) | undefined;
   let owner: string | undefined,
     revision: number | undefined,
@@ -27,24 +29,30 @@ async function mount(remote = false) {
   let releaseTransport: (() => void) | undefined;
   let holdPlay = false;
   let releasePlay: (() => void) | undefined;
+  let stopGeneration = 0;
   const native: NativeCall = async <T,>(action: string, payload?: object) => {
     const p = payload as {
       fromFrame: number;
       start: number;
+      end: number;
+      sourceId: string;
+      position?: number;
       project: typeof project;
       loop: boolean;
     };
     events.push(action);
     let result: unknown = null;
     if (action === 'load') result = {...emptyLibrary(), projects: [project, otherProject]};
-    if (action === 'capabilities') result = {mp3: false, remoteProjectTransport: remote};
+    if (action === 'capabilities') result = {mp3: false, remoteProjectTransport: remote, transportStopReceipt};
     if (action === 'play') {
+      const generation = stopGeneration;
       if (holdPlay) {
         holdPlay = false;
         await new Promise<void>((r) => {
           releasePlay = r;
         });
       }
+      if (transportStopReceipt && generation !== stopGeneration) return null as T;
       frame = p.fromFrame;
       playing = true;
       owner = p.project.id;
@@ -52,17 +60,26 @@ async function mount(remote = false) {
       loop = p.loop;
     }
     if (action === 'audition') {
+      previews.push(p);
       owner = undefined;
       revision = undefined;
-      await new Promise<void>((r) => {
-        release = r;
-      });
+      if (!transportStopReceipt)
+        await new Promise<void>((r) => {
+          release = r;
+        });
+      auditionSource = p.sourceId;
       playing = true;
-      frame = p.start;
+      frame = p.position ?? p.start;
     }
     if (action === 'stop') {
+      stopGeneration++;
+      if (transportStopReceipt && owner)
+        result = {projectId: owner, frame: frame + (playing ? 120 : 0)};
+      if (transportStopReceipt && auditionSource)
+        result = {sourceId: auditionSource, frame: frame + (playing ? 120 : 0)};
       playing = false;
       owner = undefined;
+      auditionSource = undefined;
       revision = undefined;
     }
     if (action === 'updatePlan' && owner === p.project.id) revision = p.project.revision;
@@ -102,6 +119,11 @@ async function mount(remote = false) {
       return tape;
     },
     events,
+    previews,
+    endPreview: () => {
+      playing = false;
+      frame = previews.at(-1)?.end ?? frame;
+    },
     unblock: () => release?.(),
     holdNextTransport: () => {
       holdTransport = true;
@@ -148,6 +170,120 @@ test('playhead polling continues after a seek while playing', async () => {
   });
   expect(app.tape.playing).toBe('project');
   expect(app.tape.playhead).toBeGreaterThan(6 * RATE);
+  app.finish();
+});
+
+test('rapid pause and resume starts at the native pause receipt', async () => {
+  const app = await mount(true, true);
+  await act(async () => {
+    app.tape.toggleProjectPlayback(false);
+  });
+  await advance(110);
+  const lastPolledFrame = app.tape.playhead;
+  await act(async () => {
+    app.tape.toggleProjectPlayback(false);
+    app.tape.toggleProjectPlayback(false);
+  });
+  expect(app.tape.playing).toBe('project');
+  expect(app.tape.playhead).toBe(lastPolledFrame + 120);
+  app.finish();
+});
+
+test('leaving a playing project saves its final native frame for reopening', async () => {
+  const app = await mount(true, true);
+  await act(async () => { app.tape.play(); });
+  await advance(110);
+  const observed = app.tape.playhead;
+  await act(async () => { app.tape.openProjects(); });
+  await act(async () => { app.tape.openProject(project.id); });
+  expect(app.tape.playing).toBeNull();
+  expect(app.tape.playhead).toBe(observed + 120);
+  app.finish();
+});
+
+test('play at the end of a newly placed ten-second clip restarts from zero', async () => {
+  const app = await mount();
+  await act(async () => {
+    await app.tape.edit('Add ten-second clip', (p) => ({
+      ...p,
+      clips: [{
+        id: 'ten-second',
+        name: 'Station',
+        trackId: p.tracks[0].id,
+        sourceId: source.id,
+        start: 0,
+        inFrame: 0,
+        outFrame: 10 * RATE,
+        gain: 1,
+        fadeIn: 0,
+        fadeOut: 0,
+      }],
+    }));
+    app.tape.seek(10 * RATE);
+    app.tape.toggleProjectPlayback(false);
+  });
+  expect(app.tape.playing).toBe('project');
+  expect(app.tape.playhead).toBe(0);
+  app.finish();
+});
+
+test('the arrangement transport cancels a press while audio is preparing', async () => {
+  const app = await mount(true, true);
+  app.holdNextPlay();
+  await act(async () => {
+    app.tape.toggleProjectPlayback(false);
+  });
+  expect(app.tape.startingProject).toBe(true);
+  const stopsBeforePause = app.events.filter((action) => action === 'stop').length;
+  await act(async () => {
+    app.tape.toggleProjectPlayback(false);
+  });
+  expect(app.events.filter((action) => action === 'stop')).toHaveLength(stopsBeforePause + 1);
+  await act(async () => {
+    app.releasePlay();
+  });
+  expect(app.tape.startingProject).toBe(false);
+  expect(app.tape.playing).toBe(null);
+  expect(app.nativeOwner()).toBeUndefined();
+  app.finish();
+});
+
+test('rapid sampler pause and resume retains the loop range and resumes at the pause frame', async () => {
+  const app = await mount(true, true);
+  await act(async () => {
+    app.tape.toggleAudition(source.id, RATE, 4 * RATE, true);
+  });
+  await advance(110);
+  const lastPolledFrame = app.tape.sourcePlayhead;
+  await act(async () => {
+    app.tape.toggleAudition(source.id, RATE, 4 * RATE, true);
+    app.tape.toggleAudition(source.id, RATE, 4 * RATE, true);
+  });
+  expect(app.previews.at(-1)).toEqual({
+    sourceId: source.id, start: RATE, end: 4 * RATE, loop: true, position: lastPolledFrame + 120,
+  });
+  app.finish();
+});
+
+test('sampler starts at a changed range and restarts that range after natural end', async () => {
+  const app = await mount(true, true);
+  await act(async () => {
+    app.tape.toggleAudition(source.id, RATE, 4 * RATE);
+  });
+  await advance(110);
+  await act(async () => {
+    app.tape.toggleAudition(source.id, RATE, 4 * RATE);
+    app.tape.setRange({start: 2 * RATE, end: 4 * RATE});
+    app.tape.toggleAudition(source.id, 2 * RATE, 4 * RATE);
+  });
+  expect(app.previews.at(-1)).toEqual({sourceId: source.id, start: 2 * RATE, end: 4 * RATE, loop: false});
+  app.endPreview();
+  await advance(110);
+  expect(app.tape.playing).toBe(null);
+  await act(async () => {
+    app.tape.toggleAudition(source.id, 2 * RATE, 4 * RATE);
+  });
+  expect(app.tape.sourcePlayhead).toBe(2 * RATE);
   app.finish();
 });
 test('leaving the sampler during asynchronous preparation stops the old audition', async () => {

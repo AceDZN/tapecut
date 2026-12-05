@@ -21,6 +21,8 @@ export type Source = {
   peaks: number[];
   peakState?: 'preparing' | 'ready' | 'failed';
   previewFrames?: number;
+  overviewFrames?: number;
+  overviewPeaks?: number[];
   peakError?: string;
   assetId?: string;
   bytes?: number;

@@ -9,6 +9,7 @@ find_package(oboe REQUIRED CONFIG)
 add_library(tapecut_audio SHARED
     audio/tapecut_jni.cpp
     audio/pcm_source.cpp
+    audio/mp3_source.cpp
     "${ENGINE}/src/tapecut_renderer.cpp"
     "${ENGINE}/src/tapecut_resample.cpp"
 )

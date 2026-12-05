@@ -27,12 +27,16 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
     private boolean longAudio;
     private boolean aacSeek;
     private boolean aacTail;
+    private boolean mp3Tail;
+    private boolean mp3Only;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
         longAudio = "true".equals(arguments.getString("longAudio"));
         aacSeek = "true".equals(arguments.getString("aacSeek"));
         aacTail = "true".equals(arguments.getString("aacTail"));
+        mp3Tail = "true".equals(arguments.getString("mp3Tail"));
+        mp3Only = "true".equals(arguments.getString("mp3Only"));
         start();
     }
 
@@ -58,6 +62,12 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
         File videoPcm = new File(folder, "video.f32");
         File cancelled = new File(folder, "cancelled.wav");
         try (TapeCutAudio audio = new TapeCutAudio(context)) {
+            Context isolated = new ContextWrapper(context) {
+                @Override public File getFilesDir() { return directory(folder, "files"); }
+                @Override public File getCacheDir() { return directory(folder, "cache"); }
+            };
+            var storage = new TapeCutStorage(isolated, audio);
+            if (mp3Only) return "PASS audio fixtures: indexed MP3" + checkMp3Fixtures(storage, audio, folder);
             writeSignal(source);
             PreparedSource prepared = audio.prepare(source, pcm);
             require(prepared.getFrames() == 48_000 && prepared.getChannels() == 1, "Wrong WAV source format.");
@@ -86,11 +96,6 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
                 require(expected.getMessage().contains("requested audio track"), "Unexpected track error.");
             }
 
-            Context isolated = new ContextWrapper(context) {
-                @Override public File getFilesDir() { return directory(folder, "files"); }
-                @Override public File getCacheDir() { return directory(folder, "cache"); }
-            };
-            var storage = new TapeCutStorage(isolated, audio);
             var id = java.util.UUID.randomUUID().toString();
             try {
                 JSONObject stored;
@@ -148,7 +153,8 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
             testEviction(storage);
             String longEvidence = longAudio ? "\n" + benchmarkLong(storage, audio, folder) : "";
             if (aacSeek) longEvidence += "\n" + compareAacSeek(storage, audio, folder);
-            if (aacTail) longEvidence += "\n" + benchmarkAacTail(storage, audio, folder);
+            if (aacTail) longEvidence += "\n" + benchmarkCompressedTail(storage, audio, folder, "AAC", "m4a", "audio/mp4", "aac-seek", 48_000);
+            if (mp3Tail) longEvidence += checkMp3Fixtures(storage, audio, folder);
 
             bringTapeCutForward(context);
             audio.play(project, 6000, 24_000, true, 1200, 4000);
@@ -260,7 +266,7 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
                 new JSONArray().put(clip("first", 0, start, end, 0.5, 300, 340)));
             audio.render(expected, 0, end - start, false, baselineWav, -1, null, null, p -> Unit.INSTANCE);
             var direct = new JSONObject(expected.toString());
-            storage.withRenderSources(java.util.List.of(id), () -> Unit.INSTANCE, files -> {
+            storage.withRenderSources(java.util.Collections.singletonList(id), () -> Unit.INSTANCE, files -> {
                 try {
                     files.get(id).putInto(direct.getJSONArray("sources").getJSONObject(0));
                     audio.render(direct, 0, end - start, false, pagedWav, -1, null, null, p -> Unit.INSTANCE);
@@ -288,18 +294,25 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
         }
     }
 
-    private String benchmarkAacTail(TapeCutStorage storage, TapeCutAudio audio, File folder) throws Exception {
-        File encoded = new File(folder, "one-hour-marker.m4a");
-        copyAsset("long-marker.m4a", encoded);
+    private String checkMp3Fixtures(TapeCutStorage storage, TapeCutAudio audio, File folder) throws Exception {
+        return "\n" + benchmarkCompressedTail(storage, audio, folder, "MP3 CBR", "mp3", "audio/mpeg", "mp3-seek", 44_100)
+            + "\n" + benchmarkCompressedTail(storage, audio, folder, "MP3 VBR", "vbr.mp3", "audio/mpeg", "mp3-seek", 48_000);
+    }
+
+    private String benchmarkCompressedTail(TapeCutStorage storage, TapeCutAudio audio, File folder,
+                                           String format, String extension, String mimeType, String seekMode,
+                                           int expectedRate) throws Exception {
+        File encoded = new File(folder, "one-hour-marker." + extension);
+        copyAsset("long-marker." + extension, encoded);
         String id = java.util.UUID.randomUUID().toString();
         long time = SystemClock.elapsedRealtime();
         try {
             JSONObject record;
             try (var input = new java.io.FileInputStream(encoded)) {
                 long stageDeadline = SystemClock.elapsedRealtime() + 20_000;
-                record = storage.store(input, "One hour AAC marker", "audio/mp4", id, 0, encoded.length(),
+                record = storage.store(input, "One hour " + format + " marker", mimeType, id, 0, encoded.length(),
                     () -> {
-                        require(SystemClock.elapsedRealtime() < stageDeadline, "Bounded AAC import took over 20s.");
+                        require(SystemClock.elapsedRealtime() < stageDeadline, "Bounded " + format + " import took over 20s.");
                         return Unit.INSTANCE;
                     }, (stage, progress) -> {
                         require(!stage.equals("Reading audio") || progress == null,
@@ -309,9 +322,19 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
             }
             long importMs = SystemClock.elapsedRealtime() - time;
             long frames = record.getLong("frames");
-            require(frames == 172_800_000 && record.getString("previewAccess").equals("aac-seek"),
-                "One-hour native import was not available through bounded seeking.");
-            require(!storage.pcm(id).exists(), "One-hour AAC import wrote full PCM.");
+            require(frames == 172_800_000 && record.getString("previewAccess").equals(seekMode) &&
+                    record.getInt("originalSampleRate") == expectedRate,
+                "One-hour native import was not available through bounded seeking: " + record);
+            require(!storage.pcm(id).exists(), "One-hour " + format + " import wrote full PCM.");
+            if (seekMode.equals("mp3-seek")) {
+                // Simulate a previously imported source with unchanged
+                // original bytes and a compatible saved duration.
+                JSONObject legacy = storage.metadata(id);
+                legacy.remove("previewAccess");
+                legacy.remove("mp3SeekVersion");
+                File metadata = new File(storage.original(id).getParentFile(), "source.json");
+                Files.write(metadata.toPath(), legacy.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
             var values = new float[24_000 * 2];
             var frequency = new int[2];
             File rendered = new File(folder, "one-hour-tail.wav");
@@ -320,14 +343,14 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
             var project = plan(encoded).put("clips",
                 new JSONArray().put(clip("first", 0, lastSecond + 12_000, lastSecond + 12_000 + clipFrames, 1, 0, 0)));
             time = SystemClock.elapsedRealtime();
-            storage.withRenderSources(java.util.List.of(id), () -> Unit.INSTANCE, files -> {
+            storage.withRenderSources(java.util.Collections.singletonList(id), () -> Unit.INSTANCE, files -> {
                 var source = files.get(id);
                 try (var reader = source.open()) {
-                    reader.read(12_000, 24_000, values);
+                    readStereo(reader, 12_000, values);
                     frequency[0] = risingCrossings(values);
-                    reader.read(lastSecond + 12_000, 24_000, values);
+                    readStereo(reader, lastSecond + 12_000, values);
                     frequency[1] = risingCrossings(values);
-                    reader.read(12_000, 24_000, values);
+                    readStereo(reader, 12_000, values);
                     require(risingCrossings(values) == frequency[0], "Opening the tail misaligned a subsequent head read.");
                     source.putInto(project.getJSONArray("sources").getJSONObject(0));
                     audio.render(project, 0, clipFrames, false, rendered, -1, null, null, p -> Unit.INSTANCE);
@@ -336,11 +359,18 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
                 }
                 return Unit.INSTANCE;
             });
+            if (seekMode.equals("mp3-seek")) {
+                JSONObject migrated = storage.metadata(id);
+                require(migrated.getString("previewAccess").equals(seekMode) &&
+                    migrated.getString("id").equals(id) && migrated.getLong("frames") == frames &&
+                    migrated.getString("sha256").equals(record.getString("sha256")),
+                    "Legacy MP3 migration altered source identity or duration.");
+            }
             long readAndRenderMs = SystemClock.elapsedRealtime() - time;
             require(Math.abs(frequency[0] - 96) <= 1 && Math.abs(frequency[1] - 369) <= 2,
-                "One-hour AAC head/tail marker frequencies differ: " + frequency[0] + " / " + frequency[1]);
+                "One-hour " + format + " head/tail marker frequencies differ: " + frequency[0] + " / " + frequency[1]);
             require(rendered.length() == 44 + clipFrames * 4 && !storage.pcm(id).exists(),
-                "Late AAC export changed frame count or created full PCM.");
+                "Late " + format + " export changed frame count or created full PCM.");
             try (var input = new RandomAccessFile(rendered, "r")) {
                 input.seek(44);
                 int crossings = 0;
@@ -351,11 +381,11 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
                     if (previous < 0 && sample >= 0) crossings++;
                     previous = sample;
                 }
-                require(Math.abs(crossings - 369) <= 2, "Rendered AAC tail did not contain the late marker.");
+                require(Math.abs(crossings - 369) <= 2, "Rendered " + format + " tail did not contain the late marker.");
             }
 
             bringTapeCutForward(getTargetContext());
-            storage.withRenderSources(java.util.List.of(id), () -> Unit.INSTANCE, files -> {
+            storage.withRenderSources(java.util.Collections.singletonList(id), () -> Unit.INSTANCE, files -> {
                 try { files.get(id).putInto(project.getJSONArray("sources").getJSONObject(0)); }
                 catch (org.json.JSONException failure) { throw new IllegalStateException(failure); }
                 audio.play(project, 0, clipFrames, true, lastSecond + 12_000, 0);
@@ -364,18 +394,59 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
                 while (SystemClock.elapsedRealtime() < deadline && !heard) {
                     SystemClock.sleep(20);
                     var state = audio.state();
-                    require(state.getError() == null, "Seekable AAC could not start native playback: " + state.getError());
+                    require(state.getError() == null, "Seekable " + format + " could not start native playback: " + state.getError());
                     heard = state.getPeak() > 0.02 && state.getFrame() > lastSecond + 12_001;
                 }
                 audio.pause();
-                require(heard, "The late AAC range did not advance through the native output stream.");
+                require(heard, "The late " + format + " range did not advance through the native output stream.");
                 return Unit.INSTANCE;
             });
-            return "One-hour seekable AAC: original " + encoded.length() + " B, decoded disk cache 0 B, import "
+            String overviewEvidence = seekMode.equals("mp3-seek") ? measureMp3Overview(storage, id) : "";
+            return "One-hour seekable " + format + ": original " + encoded.length() + " B, decoded disk cache 0 B, import "
                 + importMs + " ms, head→tail→head and exact " + clipFrames + "-frame tone export " +
-                readAndRenderMs + " ms, native late-range playback passed.";
+                readAndRenderMs + " ms, native late-range playback passed." + overviewEvidence;
         } finally {
             storage.remove(id);
+        }
+    }
+
+    private static String measureMp3Overview(TapeCutStorage storage, String id) throws Exception {
+        JSONArray ids = new JSONArray().put(id);
+        long begin = SystemClock.elapsedRealtime();
+        long firstVisible = -1;
+        int priorCoverage = 0;
+        while (SystemClock.elapsedRealtime() - begin < 120_000) {
+            JSONObject update = storage.sourceMetadata(ids).getJSONArray("sources").getJSONObject(0);
+            String state = update.getString("peakState");
+            require(!state.equals("failed"), "Native MP3 overview failed: " + update);
+            long elapsed = SystemClock.elapsedRealtime() - begin;
+            if (state.equals("ready")) {
+                JSONArray peaks = update.getJSONArray("peaks");
+                require(peaks.length() == 256 && peaks.getDouble(0) > 0.02 && peaks.getDouble(255) > 0.02,
+                    "Full MP3 overview has no real signal at its endpoints.");
+                require(!storage.pcm(id).exists(), "MP3 overview created a full decoded cache.");
+                return " First measured waveform " + (firstVisible < 0 ? elapsed : firstVisible)
+                    + " ms, full exact source overview " + elapsed + " ms.";
+            }
+            JSONArray prefix = update.optJSONArray("overviewPeaks");
+            if (prefix != null && prefix.length() > 0) {
+                require(prefix.length() >= priorCoverage && prefix.length() < 256 && prefix.getDouble(0) > 0.02
+                    && update.getLong("overviewFrames") > 0 && update.getLong("overviewFrames") < 172_800_000,
+                    "Visible overview includes invalid coverage: " + update);
+                priorCoverage = prefix.length();
+                if (firstVisible < 0) firstVisible = elapsed;
+            }
+            SystemClock.sleep(50);
+        }
+        throw new IllegalStateException("Native MP3 overview did not finish within two minutes.");
+    }
+
+    private static void readStereo(com.tapecut.audio.PcmReader reader, long start, float[] output) {
+        float[] block = new float[4096 * 2];
+        for (int offset = 0; offset < output.length / 2; offset += block.length / 2) {
+            int frames = Math.min(block.length, output.length - offset * 2) / 2;
+            reader.read(start + offset, frames, block);
+            System.arraycopy(block, 0, output, offset * 2, frames * 2);
         }
     }
 
@@ -408,7 +479,7 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
             require(!storage.pcm(id).exists(), "Import created a canonical cache for direct PCM.");
             JSONObject plan = plan(source);
             var tracks = plan.getJSONArray("sources");
-            storage.withRenderSources(java.util.List.of(id), () -> Unit.INSTANCE, resolved -> {
+            storage.withRenderSources(java.util.Collections.singletonList(id), () -> Unit.INSTANCE, resolved -> {
                 var pcm = resolved.get(id);
                 require(pcm.getFile().equals(storage.original(id)), "Direct PCM does not use the owned original.");
                 try {
@@ -441,8 +512,8 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
             try (var file = new RandomAccessFile(newest, "rw")) { file.setLength(70 * mib); }
             require(oldest.setLastModified(ago) && kept.setLastModified(ago - 5000) &&
                 newest.setLastModified(ago + 5000), "Could not set fixture cache recency.");
-            try (var lease = storage.retainRenderSources(java.util.List.of(pinned))) {
-                storage.withRenderSources(java.util.List.of(), () -> Unit.INSTANCE, resolved -> Unit.INSTANCE);
+            try (var lease = storage.retainRenderSources(java.util.Collections.singletonList(pinned))) {
+                storage.withRenderSources(java.util.Collections.emptyList(), () -> Unit.INSTANCE, resolved -> Unit.INSTANCE);
                 require(!oldest.exists() && kept.isFile() && newest.isFile(),
                     "Cache pressure did not remove the oldest unpinned cache.");
                 storage.clearCache();
@@ -474,7 +545,7 @@ public final class AudioFixtureInstrumentation extends Instrumentation {
             JSONObject plan = plan(source);
             var clips = new JSONArray().put(clip("first", 0, boundary - 512, boundary + 535, 1, 0, 0));
             plan.put("clips", clips);
-            storage.withRenderSources(java.util.List.of(id), () -> Unit.INSTANCE, sources -> {
+            storage.withRenderSources(java.util.Collections.singletonList(id), () -> Unit.INSTANCE, sources -> {
                 var pcm = sources.get(id);
                 require(pcm.getFrames() == frames, "Long PCM source lost its exact extent.");
                 try (var reader = pcm.open()) {

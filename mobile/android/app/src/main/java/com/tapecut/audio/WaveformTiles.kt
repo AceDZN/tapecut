@@ -59,18 +59,24 @@ internal class WaveformTiles(private val storage: () -> TapeCutStorage) {
                 val peaks = JSONArray()
                 val samples = FloatArray(4096 * 2)
                 var cursor = start
+                var bucketEnd = minOf(end, start + bucket)
+                var peak = 0f
                 while (cursor < end) {
-                    var count = minOf(bucket.toLong(), end - cursor).toInt()
-                    var peak = 0f
-                    while (count > 0) {
-                        check()
-                        val frames = minOf(count, samples.size / 2)
-                        pcm.read(cursor, frames, samples)
-                        for (i in 0 until frames * 2) peak = max(peak, abs(samples[i]))
-                        count -= frames
-                        cursor += frames
+                    check()
+                    val frames = minOf(end - cursor, samples.size / 2L).toInt()
+                    pcm.read(cursor, frames, samples)
+                    var offset = 0
+                    while (offset < frames) {
+                        val count = minOf(bucketEnd - cursor, (frames - offset).toLong()).toInt()
+                        for (i in offset * 2 until (offset + count) * 2) peak = max(peak, abs(samples[i]))
+                        cursor += count
+                        offset += count
+                        if (cursor == bucketEnd) {
+                            peaks.put(peak.toDouble())
+                            peak = 0f
+                            bucketEnd = minOf(end, bucketEnd + bucket)
+                        }
                     }
-                    peaks.put(peak.toDouble())
                 }
                 JSONObject().put("version", 1).put("sourceId", source)
                     .put("tileIndex", index).put("bucketFrames", bucket)

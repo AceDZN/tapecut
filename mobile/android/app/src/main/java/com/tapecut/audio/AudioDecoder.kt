@@ -13,6 +13,8 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.CancellationException
 import kotlin.math.abs
+import kotlin.math.roundToLong
+import kotlin.math.roundToInt
 
 data class PreparedSource(
     val frames: Long,
@@ -74,11 +76,9 @@ internal object AudioDecoder {
             require(inputFrames <= pcm.rate * durationSeconds.toLong()) { durationMessage }
             if (pcm.rate == projectRate && pcm.channels == 2) {
                 // Already in the mixer format. Keep this file instead of staging a second complete copy.
-                val direct = PcmSource(decoded, outputFrames)
-                val summary = prepareDirect(direct, checkCancelled, previewProgress)
-                checkCancelled()
                 check(decoded.renameTo(cache)) { "Could not save the audio preview." }
-                return summary.copy(streamIndex = track.streamIndex, originalSampleRate = track.originalRate, codec = track.codec)
+                return PreparedSource(outputFrames, emptyList(), pcm.channels, track.streamIndex,
+                    track.originalRate, track.codec)
             }
             val outputBytes = outputFrames * 8
             if (directory.usableSpace - freeSpaceReserve < outputBytes) reclaimSpace(outputBytes)
@@ -100,6 +100,29 @@ internal object AudioDecoder {
             decoded.delete()
             staged.delete()
         }
+    }
+
+    fun prepareSeekableMp3(source: File, requested: Int?, expectedFrames: Long?,
+        checkCancelled: () -> Unit): PreparedSource? {
+        if (requested != null && requested != 0) return null
+        checkCancelled()
+        if (!hasMp3Header(source)) return null
+        val layout = NativeAudio.inspectMp3(source.absolutePath)
+        checkCancelled()
+        if (layout == null) return null
+        if (layout[2] != 44_100L && layout[2] != 48_000L) return null
+        val frames = layout[0]
+        require(frames in 1..projectRate * durationSeconds.toLong()) { durationMessage }
+        if (expectedFrames != null && frames != expectedFrames) return null
+        return PreparedSource(frames, emptyList(), layout[1].toInt(), 0, layout[2].toInt(),
+            MediaFormat.MIMETYPE_AUDIO_MPEG, minOf(frames, 4096), "mp3-seek")
+    }
+
+    private fun hasMp3Header(source: File): Boolean = source.inputStream().use { input ->
+        val first = input.read()
+        val second = input.read()
+        (first == 'I'.code && second == 'D'.code && input.read() == '3'.code) ||
+            (first == 0xff && second >= 0 && second and 0xe6 == 0xe2)
     }
 
     fun prepareSeekableAac(source: File, requested: Int?, checkCancelled: () -> Unit,
@@ -132,25 +155,64 @@ internal object AudioDecoder {
         return null
     }
 
-    fun measureSeekableAac(source: PcmSource, checks: () -> Unit): List<Float> {
+    fun measureOverview(source: PcmSource, partial: (List<Float>, Long) -> Unit,
+        checks: () -> Unit): List<Float> {
         val count = minOf(peakBins.toLong(), source.frames).toInt()
         val peaks = FloatArray(count)
-        val samples = FloatArray(aacPageFrames * 2)
-        source.open().use { reader ->
-            var cursor = 0L
-            while (cursor < source.frames) {
-                checks()
-                val frames = minOf(aacPageFrames.toLong(), source.frames - cursor).toInt()
-                reader.read(cursor, frames, samples)
-                for (frame in 0 until frames) {
-                    val bin = ((cursor + frame) * count / source.frames).toInt()
-                    val peak = maxOf(abs(samples[frame * 2]), abs(samples[frame * 2 + 1]))
-                    peaks[bin] = maxOf(peaks[bin], peak)
-                }
-                cursor += frames
+        var publishedBins = 0
+        var nextUpdate = 0L
+        fun publish(complete: Int) {
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (complete in (publishedBins + 1) until count && now >= nextUpdate) {
+                partial(peaks.take(complete).map { it.coerceIn(0f, 1f) },
+                    (complete * source.frames + count - 1) / count)
+                publishedBins = complete
+                nextUpdate = now + 1500
             }
         }
-        return peaks.toList()
+        // Sub-second clips are inexpensive to measure on the project clock.
+        // This also keeps very short 44.1 kHz inputs from having fewer
+        // decoded samples than the number of requested waveform bins.
+        if (source.isSeekableMp3 && source.frames >= projectRate) {
+            NativeAudio.measureMp3(source.file.absolutePath, peaks) { progress ->
+                checks()
+                publish((progress * count).roundToInt())
+            }
+        } else if (source.isSeekableAac) {
+            // Larger sequential windows amortize the extractor seek, codec flush
+            // and warmup required by each independently decoded range.
+            val chunk = aacPageFrames * 4
+            val samples = FloatArray(chunk * 2)
+            requireNotNull(AacPageReader.create(source.file, source.byteOffset.toInt())).use { reader ->
+                var cursor = 0L
+                var bin = 0
+                var nextBin = (source.frames + count - 1) / count
+                while (cursor < source.frames) {
+                    checks()
+                    val frames = minOf(chunk.toLong(), source.frames - cursor).toInt()
+                    reader.read(cursor, frames, samples, checks)
+                    for (frame in 0 until frames) {
+                        if (cursor + frame == nextBin) {
+                            bin++
+                            nextBin = ((bin + 1) * source.frames + count - 1) / count
+                        }
+                        val peak = maxOf(abs(samples[frame * 2]), abs(samples[frame * 2 + 1]))
+                        peaks[bin] = maxOf(peaks[bin], peak)
+                    }
+                    cursor += frames
+                    publish(bin)
+                }
+            }
+        } else {
+            source.open().use { reader ->
+                reader.measure(peaks) { progress ->
+                    checks()
+                    val processed = (progress * source.frames).roundToLong()
+                    publish((processed * count / source.frames).toInt())
+                }
+            }
+        }
+        return peaks.map { it.coerceIn(0f, 1f) }
     }
 
     fun directSource(source: File, requested: Int?): PcmSource? {
@@ -166,18 +228,8 @@ internal object AudioDecoder {
         return PcmSource(source, wav.bytes / wav.blockAlign, wav.offset, wav.pcm.channels, encoding)
     }
 
-    fun prepareDirect(source: PcmSource, checkCancelled: () -> Unit,
-        previewProgress: (Double) -> Unit): PreparedSource {
-        val peaks = FloatArray(minOf(peakBins.toLong(), source.frames).toInt())
-        source.open().use { reader ->
-            reader.measure(peaks) {
-                checkCancelled()
-                previewProgress(it)
-            }
-        }
-        return PreparedSource(source.frames, peaks.map { it.coerceIn(0f, 1f) },
-            source.channels, 0, projectRate, MediaFormat.MIMETYPE_AUDIO_RAW)
-    }
+    fun prepareDirect(source: PcmSource): PreparedSource =
+        PreparedSource(source.frames, emptyList(), source.channels, 0, projectRate, MediaFormat.MIMETYPE_AUDIO_RAW)
 
     private fun readWav(input: RandomAccessFile, requested: Int?): Wav? {
         if (input.length() < 12 || input.readInt() != 0x52494646) return null // RIFF

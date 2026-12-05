@@ -3,7 +3,7 @@ import {
   Pressable, StyleSheet, Text, View,
   type GestureResponderEvent, type StyleProp, type ViewStyle,
 } from 'react-native';
-import Svg, {ClipPath, Defs, Line, Path, Polygon, Rect} from 'react-native-svg';
+import Svg, {G, Line, Path, Polygon, Rect} from 'react-native-svg';
 import {Icon} from '../ui';
 import {Caption, palette} from './controls';
 import {clamp, clampFrame, fitViewport, frameTime, RATE, waveformPath, type Interval} from './frames';
@@ -15,19 +15,39 @@ export function useWidth(initial = 320) {
     setWidth(Math.max(1, event.nativeEvent.layout.width))};
 }
 
-export function SourceWave({peaks, total, range, visible, height, width, color, envelope, cursor, detail}: {
+function waveSection(peaks: number[], total: number, visible: Interval, width: number, height: number,
+  detail?: WaveDetail, overview?: {frames?: number; peaks?: number[]}) {
+  if (detail?.tiles.size) return detailedWavePath(detail, visible, width, height);
+  if (peaks.length) return {shape: waveformPath(peaks, total, visible, width, height), pending: []};
+  const covered = Math.max(visible.start, Math.min(visible.end, overview?.frames ?? 0));
+  const coveredWidth = width * (covered - visible.start) / Math.max(1, visible.end - visible.start);
+  return {
+    shape: overview?.frames && overview.peaks && coveredWidth > 0
+      ? waveformPath(overview.peaks, overview.frames, {...visible, end: covered}, coveredWidth, height)
+      : '',
+    pending: total > 0 && coveredWidth < width ? [{x: coveredWidth, width: width - coveredWidth}] : [],
+  };
+}
+
+export function SourceWave({peaks, total, range, visible, height, width, color, envelope, cursor, detail, overview}: {
   peaks: number[]; total: number; range?: Interval; visible: Interval; height: number; width: number;
   color?: string; cursor?: number; envelope?: {fadeIn: number; fadeOut: number};
   detail?: WaveDetail;
+  overview?: {frames?: number; peaks?: number[]};
 }) {
-  const {shape, pending} = useMemo(() => detail
-    ? detailedWavePath(detail, visible, width, height)
-    : {shape: waveformPath(peaks, total, visible, width, height),
-      pending: total > 0 && peaks.length === 0 ? [{x: 0, width}] : []},
-    [peaks, total, visible.start, visible.end, width, height, detail]);
+  const {shape, pending} = useMemo(() => waveSection(peaks, total, visible, width, height, detail, overview),
+    [peaks, total, visible.start, visible.end, width, height, detail, overview?.frames, overview?.peaks]);
   const span = Math.max(1, visible.end - visible.start);
   const accentStart = range ? clamp(((range.start - visible.start) / span) * width, 0, width) : 0;
   const accentEnd = range ? clamp(((range.end - visible.start) / span) * width, 0, width) : 0;
+  const selectedStart = Math.max(visible.start, range?.start ?? visible.start);
+  const selectedEnd = Math.min(visible.end, range?.end ?? visible.start);
+  // Draw the actual selected interval. Android SVG can retain a previous
+  // native clip path while a grip moves, leaving the waveform highlight stale.
+  const selectedShape = useMemo(() => selectedEnd > selectedStart
+    ? waveSection(peaks, total, {start: selectedStart, end: selectedEnd}, accentEnd - accentStart,
+      height, detail, overview).shape : '',
+    [peaks, total, selectedStart, selectedEnd, accentStart, accentEnd, height, detail, overview?.frames, overview?.peaks]);
   const cursorX = cursor == null ? -1 : ((cursor - visible.start) / span) * width;
   const envelopeCoordinates = envelope
     ? [0, ...Array.from({length: 41}, (_, index) => (index / 40) * span),
@@ -41,16 +61,13 @@ export function SourceWave({peaks, total, range, visible, height, width, color, 
     : '';
   return (
     <Svg width={width} height={height} accessible={false} pointerEvents="none">
-      {range && <Defs><ClipPath id="range-window">
-        <Rect x={accentStart} y={0} width={Math.max(0, accentEnd - accentStart)} height={height} />
-      </ClipPath></Defs>}
       {pending.map(segment => <Rect key={segment.x} x={segment.x} width={segment.width}
         height={height} fill={palette.muted} opacity={0.15} />)}
       <Line x1={0} x2={width} y1={height / 2} y2={height / 2} stroke={palette.border} strokeWidth={1} />
       {!!shape && <Path d={shape} fill={color ?? '#938A99'} />}
       {range && accentEnd > accentStart && <>
         <Rect x={accentStart} y={0} width={accentEnd - accentStart} height={height} fill={palette.accent} opacity={0.22} />
-        {!!shape && <Path d={shape} clipPath="url(#range-window)" fill="#EAD7B8" />}
+        {!!selectedShape && <G x={accentStart}><Path d={selectedShape} fill="#EAD7B8" /></G>}
         <Line x1={accentStart} x2={accentStart} y1={0} y2={height} stroke={palette.accent} strokeWidth={1.5} />
         <Line x1={accentEnd} x2={accentEnd} y1={0} y2={height} stroke={palette.accent} strokeWidth={1.5} />
       </>}
@@ -183,9 +200,9 @@ export function useWaveGestures(
   };
 }
 
-export function BoundaryGrip({label, x, width, y, frame, markerOffset = 0, anchorBottom, minimum, maximum, onDrag, onFinish, onInput, onStep}: {
-  label: string; x: number; width: number; y: number; frame: number; markerOffset?: number; anchorBottom?: boolean; minimum: number; maximum: number;
-  onDrag: (dx: number, base: number) => void; onFinish?: (commit: boolean) => void;
+export function BoundaryGrip({testID, label, x, width, y, height = 48, frame, markerOffset = 0, anchorBottom, minimum, maximum, onBegin, onDrag, onFinish, onInput, onStep}: {
+  testID?: string; label: string; x: number; width: number; y: number; height?: number; frame: number; markerOffset?: number; anchorBottom?: boolean; minimum: number; maximum: number;
+  onBegin?: () => void; onDrag: (dx: number, base: number) => void; onFinish?: (commit: boolean) => void;
   onInput: () => void; onStep: (direction: number) => void;
 }) {
   const baseline = useRef<{pageX: number; frame: number; moved: boolean} | null>(null);
@@ -195,6 +212,7 @@ export function BoundaryGrip({label, x, width, y, frame, markerOffset = 0, ancho
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={label}
+      testID={testID}
       aria-valuemin={minimum} aria-valuemax={maximum} aria-valuenow={frame} aria-valuetext={frameTime(frame)}
       accessibilityActions={[{name: 'increment'}, {name: 'decrement'}, {name: 'activate'}]}
       onAccessibilityAction={({nativeEvent}) => {
@@ -202,9 +220,11 @@ export function BoundaryGrip({label, x, width, y, frame, markerOffset = 0, ancho
         else onStep(nativeEvent.actionName === 'increment' ? 1 : -1);
       }}
       onStartShouldSetResponder={() => true}
-      onResponderTerminationRequest={() => true}
+      onResponderTerminationRequest={() => false}
       onResponderGrant={({nativeEvent}) => {
         baseline.current = {pageX: nativeEvent.pageX, frame, moved: false};
+        onBegin?.();
+        return true; // Keep the native scroll parent from intercepting this drag.
       }}
       onResponderMove={({nativeEvent}) => {
         if (!baseline.current) return;
@@ -212,13 +232,18 @@ export function BoundaryGrip({label, x, width, y, frame, markerOffset = 0, ancho
         if (Math.abs(dx) >= 3) baseline.current.moved = true;
         if (baseline.current.moved) onDrag(dx, baseline.current.frame);
       }}
-      onResponderRelease={() => {
-        if (!baseline.current?.moved) onInput();
-        onFinish?.(!!baseline.current?.moved);
+      onResponderRelease={({nativeEvent}) => {
+        const origin = baseline.current;
         baseline.current = null;
+        if (!origin) return;
+        const dx = nativeEvent.pageX - origin.pageX;
+        const moved = origin.moved || Math.abs(dx) >= 3;
+        if (moved) onDrag(dx, origin.frame);
+        else onInput();
+        onFinish?.(moved);
       }}
       onResponderTerminate={() => {baseline.current = null; onFinish?.(false);}}
-      style={[waveStyles.gripTarget, anchorBottom && waveStyles.anchorGrip, {left, width, top: y}]}>
+      style={[waveStyles.gripTarget, anchorBottom && waveStyles.anchorGrip, {left, width, height, top: y}]}>
       <View pointerEvents="none" style={[waveStyles.grip, markerOffset !== 0 && {transform: [{translateX: markerOffset}]}]}>
         <Icon name="GripVertical" size={13} color={palette.amberInk} />
       </View>
@@ -235,7 +260,8 @@ export function EmptyWave({message}: {message: string}) {
   );
 }
 
-export function WaveOverview({peaks, total, range, window, onSeek, height = 38}: {
+export function WaveOverview({peaks, total, range, window, onSeek, overview, height = 38}: {
+  overview?: {frames?: number; peaks?: number[]};
   peaks: number[]; total: number; range?: Interval; window?: Interval; onSeek?: (frame: number) => void; height?: number;
 }) {
   const measured = useWidth();
@@ -253,7 +279,7 @@ export function WaveOverview({peaks, total, range, window, onSeek, height = 38}:
       onPress={onSeek ? event => onSeek(clampFrame((event.nativeEvent.locationX / measured.width) * total, 0, total)) : undefined}
       onLayout={measured.onLayout}
       style={[waveStyles.waveFrame, {height}]}>
-      <SourceWave peaks={peaks} height={height} width={measured.width} total={total} range={range} visible={{start: 0, end: total}} />
+      <SourceWave peaks={peaks} overview={overview} height={height} width={measured.width} total={total} range={range} visible={{start: 0, end: total}} />
       {window && (window.start > 0 || window.end < total) && <View pointerEvents="none"
         style={[waveStyles.overviewWindow, {
           left: (window.start / total) * measured.width,

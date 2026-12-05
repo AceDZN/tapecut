@@ -62,6 +62,7 @@ int64_t convert(FILE* input, FILE* output, int source_rate, int channels,
         const auto read = static_cast<size_t>(last - first) * channels;
         if (fseeko(input, first * channels * sizeof(float), SEEK_SET) != 0
             || std::fread(samples.data(), sizeof(float), read, input) != read) return 0;
+        std::transform(samples.begin(), samples.begin() + read, samples.begin(), clean);
 
         for (int i = 0; i < count; ++i) {
             const int64_t numerator = (block + i) * source_rate;
@@ -72,19 +73,32 @@ int64_t convert(FILE* input, FILE* output, int source_rate, int channels,
                 const float* const row = weights.data() + phase * taps;
                 double left = 0;
                 double right = 0;
-                for (int tap = 0; tap < taps; ++tap) {
+                const int64_t first_tap = base - padding + 1;
+                if (first_tap >= 0 && first_tap + taps <= source_frames) {
+                    const float* sample = samples.data() + (first_tap - first) * channels;
+                    if (channels == 2) {
+                        for (int tap = 0; tap < taps; ++tap) {
+                            left += sample[tap * 2] * row[tap];
+                            right += sample[tap * 2 + 1] * row[tap];
+                        }
+                    } else {
+                        for (int tap = 0; tap < taps; ++tap) left += sample[tap] * row[tap];
+                    }
+                } else {
                     // Repeat the edge sample instead of adding boundary silence.
-                    const int64_t at = std::clamp(base + tap - padding + 1, int64_t(0), source_frames - 1);
-                    const size_t offset = static_cast<size_t>(at - first) * channels;
-                    left += clean(samples[offset]) * row[tap];
-                    if (channels == 2) right += clean(samples[offset + 1]) * row[tap];
+                    for (int tap = 0; tap < taps; ++tap) {
+                        const int64_t at = std::clamp(first_tap + tap, int64_t(0), source_frames - 1);
+                        const size_t offset = static_cast<size_t>(at - first) * channels;
+                        left += samples[offset] * row[tap];
+                        if (channels == 2) right += samples[offset + 1] * row[tap];
+                    }
                 }
                 frame[0] = static_cast<float>(left);
                 frame[1] = channels == 2 ? static_cast<float>(right) : frame[0];
             } else {
                 const size_t offset = static_cast<size_t>(base - first) * channels;
-                frame[0] = clean(samples[offset]);
-                frame[1] = channels == 2 ? clean(samples[offset + 1]) : frame[0];
+                frame[0] = samples[offset];
+                frame[1] = channels == 2 ? samples[offset + 1] : frame[0];
             }
             const size_t out_at = static_cast<size_t>(i) * TAPECUT_CHANNELS;
             stereo[out_at] = frame[0];

@@ -35,6 +35,15 @@ export function initialSelection(frames: number): Interval {
   return {start: 0, end: Math.min(frames, RATE * 10)};
 }
 
+export const SAMPLER_FOCUS_SPAN = 16 * RATE;
+
+export function samplerFocusViewport(selection: Interval, duration: number): Interval {
+  const span = Math.min(duration, SAMPLER_FOCUS_SPAN);
+  const padding = Math.max(0, span - (selection.end - selection.start)) / 2;
+  const start = selection.start - padding;
+  return fitViewport({start, end: start + span}, duration);
+}
+
 export function moveBoundary(
   range: Interval, boundary: keyof Interval, value: number,
   endLimit: number, minimum: number,

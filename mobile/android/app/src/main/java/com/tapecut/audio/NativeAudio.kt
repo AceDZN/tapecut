@@ -24,8 +24,10 @@ internal object NativeAudio {
     external fun checkpointFrames(checkpointPath: String, checkpointKey: String): Long
     external fun resample(input: String, output: String, rate: Int, channels: Int, dest: FloatArray,
         listener: Progress): Long
+    external fun inspectMp3(path: String): LongArray?
     external fun openPcm(path: String, frames: Long, byteOffset: Long, channels: Int, encoding: Int): Long
     external fun readPcm(handle: Long, frame: Long, count: Int, output: FloatArray)
+    external fun measureMp3(path: String, output: FloatArray, progress: Progress)
     external fun measurePcm(handle: Long, output: FloatArray, progress: Progress)
     external fun closePcm(handle: Long)
     external fun openOutput(): Long

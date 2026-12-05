@@ -150,6 +150,13 @@ test('background waveform completion preserves edit history, identity, and revis
   const project = createProject('Long source');
   project.sources = [{...station, peaks: [], peakState: 'preparing'}];
   await repo.add(project);
+  const partial = {
+    id: station.id, peakState: 'preparing' as const, peaks: [],
+    overviewFrames: 4 * RATE, overviewPeaks: [0.1],
+  };
+  await repo.refreshSources(project.id, [partial]);
+  expect(repo.project(project.id).sources[0]).toMatchObject(partial);
+  expect(backing.saves).toHaveLength(1);
   const update = {id: station.id, peakState: 'ready' as const, peaks: [0.1, 0.8, 0.3]};
   await repo.refreshSources(project.id, [update]);
   expect(repo.project(project.id)).toMatchObject({
@@ -158,7 +165,9 @@ test('background waveform completion preserves edit history, identity, and revis
     sources: [update],
   });
   expect(repo.canUndo(project.id)).toBe(false);
-  await repo.refreshSources(project.id, [update]);
+  await repo.refreshSources(project.id, [partial]);
+  expect(repo.project(project.id).sources[0].overviewFrames).toBeUndefined();
+  expect(repo.project(project.id).sources[0].overviewPeaks).toBeUndefined();
   expect(backing.saves).toHaveLength(2);
 });
 
