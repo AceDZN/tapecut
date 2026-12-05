@@ -157,7 +157,7 @@ export function Timeline({
               height={waveformHeight - 7} width={width} color={color} />}
           </View>
           {width >= 40 && <Text numberOfLines={1} maxFontSizeMultiplier={1.4}
-            style={[timelineStyles.clipLabel, actions && {paddingRight: 37}]}>{actual.name}</Text>}
+            style={[timelineStyles.clipLabel, actions && {paddingRight: width < 144 ? 18 : 37}]}>{actual.name}</Text>}
           {multi && selected && width > 50 && <View style={timelineStyles.check}><Icon name="Check" size={13} color={palette.amberInk} /></View>}
         </Pressable>
         {actions && <View

@@ -3,7 +3,7 @@ import {focus, rememberPress, useModalAccessibility} from '../modalAccessibility
 import {
   Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View,
 } from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import type {ReactNode} from 'react';
 import {colors, Icon, Label} from '../ui';
 import type {Project} from '../model';
@@ -23,15 +23,19 @@ export function FullScreenModal({children, focusKey, onBack}: {
     const timer = setTimeout(() => focus(heading), 80);
     return () => clearTimeout(timer);
   }, [focusKey]);
+  const contents = (
+    <SafeAreaView style={styles.modal}>
+      <View aria-modal accessibilityViewIsModal onAccessibilityEscape={onBack} style={styles.modal}>
+        <ModalHeading.Provider value={heading}><React.Fragment key={focusKey}>{children}</React.Fragment></ModalHeading.Provider>
+      </View>
+    </SafeAreaView>
+  );
   return (
     <Modal visible animationType="none" presentationStyle="fullScreen" onRequestClose={onBack}
       supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']}
       onShow={() => {shown.current = true; focus(heading);}}>
-      <SafeAreaView style={styles.modal}>
-        <View aria-modal accessibilityViewIsModal onAccessibilityEscape={onBack} style={styles.modal}>
-          <ModalHeading.Provider value={heading}><React.Fragment key={focusKey}>{children}</React.Fragment></ModalHeading.Provider>
-        </View>
-      </SafeAreaView>
+      {/* iOS hosts Modal content in a separate UIViewController. Measure there. */}
+      {Platform.OS === 'ios' ? <SafeAreaProvider style={styles.modal}>{contents}</SafeAreaProvider> : contents}
     </Modal>
   );
 }
