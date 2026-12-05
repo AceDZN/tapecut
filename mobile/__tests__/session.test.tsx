@@ -2,7 +2,7 @@ import React from 'react';
 import {act, create, type ReactTestRenderer} from 'react-test-renderer';
 import {AppState} from 'react-native';
 import {TapeProvider, useTape} from '../src/session';
-import {demoProject, emptyLibrary, RATE} from '../src/model';
+import {createProject, emptyLibrary, RATE} from '../src/model';
 import type {NativeCall} from '../src/repository';
 
 const source = {
@@ -12,7 +12,12 @@ const source = {
   channels: 2,
   peaks: [0.1],
 };
-const project = demoProject([source]);
+const project = createProject('Night bus');
+project.sources = [source];
+project.clips = [{
+  id: 'call', name: 'Platform call', trackId: project.tracks[0].id, sourceId: source.id,
+  start: 0, inFrame: 0, outFrame: 10 * RATE, gain: 1, fadeIn: 0, fadeOut: 0,
+}];
 const otherProject = {...project, id: 'other-project'};
 async function mount(remote = false, transportStopReceipt = false) {
   let tape!: ReturnType<typeof useTape>, tree!: ReactTestRenderer;

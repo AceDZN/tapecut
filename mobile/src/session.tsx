@@ -714,9 +714,12 @@ function useSession(native: NativeCall) {
       runBusy('Preparing demo audio…', async () => {
         const p = demoProject(await native<Source[]>('demo'));
         await repo.add(p);
+        const verse = p.clips[0];
         repo.setView(p.id, {
-          playhead: 6 * RATE,
-          selectedIds: p.clips.slice(0, 1).map((c) => c.id),
+          playhead: 0,
+          selectedIds: [verse.id],
+          activeSourceId: verse.sourceId,
+          range: {start: verse.inFrame, end: verse.outFrame},
         });
         choose(p.id);
       }),

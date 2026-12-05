@@ -1,3 +1,5 @@
+import demo from '../../packages/demo/trust-the-process.json';
+
 export const RATE = 48000;
 export const MAX_SOURCES = 252;
 export const MAX_PROJECT_FRAMES = 30 * 60 * RATE;
@@ -160,29 +162,29 @@ export function duration(p: Project) {
   return p.clips.reduce((end, c) => Math.max(end, c.start + c.outFrame - c.inFrame), 0);
 }
 export function demoProject(sources: Source[]): Project {
-  if (!sources.length) throw new Error('The demo audio could not be prepared.');
-  const project = createProject('Night bus');
-  project.sources = sources;
-  const names = ['Voice', 'Music', 'FX'];
-  const clipNames = ['Platform call', 'Underpass', 'Door'];
-  project.tracks = sources
-    .slice(0, 3)
-    .map((_, i) => ({...createTrack(i), name: names[i], gain: [1, 0.5, 0.25][i]}));
-  project.clips = project.tracks.map((track, i) => {
-    const source = sources[i];
-    const start = [0, RATE / 2, RATE / 4][i];
-    return {
-      id: uid(),
-      name: clipNames[i],
-      sourceId: source.id,
-      trackId: track.id,
-      start,
-      inFrame: 0,
-      outFrame: Math.min(source.frames, [10 * RATE, 12 * RATE - start, 3 * RATE][i]),
-      gain: 1,
-      fadeIn: 0,
-      fadeOut: 0,
-    };
+  const project = createProject(demo.name);
+  const byName = new Map(sources.map((source) => [source.name, source]));
+  project.tracks = demo.stems.map((stem, index) => {
+    const source = byName.get(stem.file);
+    if (!source) throw new Error('Missing demo stem: ' + stem.file);
+    const track = {...createTrack(index), name: stem.name, color: stem.color, gain: stem.volume};
+    project.sources.push(source);
+    for (const part of stem.clips) {
+      const start = Math.round(part.start * RATE);
+      project.clips.push({
+        id: uid(),
+        name: part.name,
+        trackId: track.id,
+        sourceId: source.id,
+        start,
+        inFrame: start,
+        outFrame: Math.round(part.end * RATE),
+        gain: 1,
+        fadeIn: Math.round(part.fadeIn * RATE),
+        fadeOut: Math.round(part.fadeOut * RATE),
+      });
+    }
+    return track;
   });
   validateProject(project);
   return project;

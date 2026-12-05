@@ -1,5 +1,5 @@
 import {splitClip} from '../src/editor/commands';
-import {createProject, createTrack, demoProject, emptyLibrary, qualityLimit, RATE} from '../src/model';
+import {createProject, createTrack, emptyLibrary, qualityLimit, RATE} from '../src/model';
 import type {Clip, Library, Project} from '../src/model';
 import {Repository} from '../src/repository';
 import type {NativeCall} from '../src/repository';
@@ -115,8 +115,10 @@ test('write errors retain visible edits, retry, and serialized writes are ordere
   expect(storage.saves.slice(-2).map((s) => s.projects[0].name)).toEqual(['A', 'B']);
 });
 test('rollback uses a previous valid library, preserves unsupported newer data', async () => {
-  const p = demoProject([station]),
-    old = {...emptyLibrary(), projects: [p]};
+  const p = createProject('Night bus');
+  p.sources = [station];
+  p.clips = [place(p)];
+  const old = {...emptyLibrary(), projects: [p]};
   const invalid = {...old, projects: [{...p, clips: [{...p.clips[0], sourceId: 'missing'}]}]};
   const fallback: NativeCall = async <T>(action: string) => (action === 'load' ? invalid : old) as T;
   const repo = new Repository(fallback);
