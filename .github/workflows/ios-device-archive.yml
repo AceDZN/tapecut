@@ -31,7 +31,20 @@ jobs:
         run: |
           npm ci
           cd ios
-          pod install --deployment
+          cp Podfile.lock "$RUNNER_TEMP/Podfile.lock"
+          pod install
+          # The prebuilt podspecs include the checkout path or local download URLs.
+          ruby -ryaml -e '
+            def dependencies(path)
+              lock = YAML.safe_load_file(path)
+              lock.delete("COCOAPODS")
+              lock.fetch("SPEC CHECKSUMS").delete_if { |name, _|
+                %w[React-Core-prebuilt ReactNativeDependencies hermes-engine].include?(name)
+              }
+              lock
+            end
+            abort "Locked mobile dependencies changed" unless dependencies(ARGV[0]) == dependencies(ARGV[1])
+          ' "$RUNNER_TEMP/Podfile.lock" Podfile.lock
 
       - name: Archive for iPhone
         working-directory: mobile/ios
