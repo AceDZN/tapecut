@@ -907,8 +907,10 @@ class TapeCutModule(private val context: ReactApplicationContext) : NativeTapeCu
     private fun createDemo(): JSONArray {
         val results = JSONArray()
         try {
-            DemoAudio.entries.forEach { stem ->
-                results.put(stem.open().use { storage.store(it, stem.filename, "audio/wav") })
+            for (filename in DemoAudio.filenames) {
+                context.assets.open(filename).use { input ->
+                    results.put(storage.store(input, filename, "audio/mpeg"))
+                }
             }
             return results
         } catch (failure: Exception) {

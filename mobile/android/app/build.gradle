@@ -16,8 +16,8 @@ android {
         applicationId "com.tapecut"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "0.1.1"
+        versionCode 3
+        versionName "0.1.2"
 
         externalNativeBuild {
             cmake {
@@ -28,6 +28,10 @@ android {
 
     buildFeatures {
         prefab true
+    }
+
+    sourceSets {
+        main.assets.srcDir rootProject.file("../../public/demo/trust-the-process")
     }
 
     buildTypes {

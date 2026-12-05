@@ -20,6 +20,7 @@ final class TapeCutAssets: @unchecked Sendable {
     /// name stays with the project's source, so duplicate imports can be renamed.
     func importMedia(_ staged: TapeCutStagedFile, name: String, stream: Int? = nil,
                      expectedFrames: Int64? = nil, expectedChannels: Int? = nil,
+                     deferLongAnalysis: Bool = true,
                      cancelled: () -> Bool = { false },
                      progress: (Double) -> Void = { _ in }) async throws -> TapeCutJSON {
         defer { try? fs.removeItem(at: staged.url) }
@@ -32,7 +33,7 @@ final class TapeCutAssets: @unchecked Sendable {
         let ext = TapeCutStore.safeExtension(staged.url.pathExtension)
         let relative = "\(staged.sha256)/original.\(ext)"
         let cacheKey = "\(staged.sha256)-\(decoder.streamIndex)\(decoder.cacheSuffix)"
-        let deferred = expectedFrames == nil && decoder.frames > Int64(TapeCutDecoder.rate) * 60
+        let deferred = deferLongAnalysis && expectedFrames == nil && decoder.frames > Int64(TapeCutDecoder.rate) * 60
         let previewFrames = deferred ? Int64(TapeCutDecoder.rate) * 10 : decoder.frames
         let peaks: [Double]
         if deferred {
@@ -243,59 +244,28 @@ final class TapeCutAssets: @unchecked Sendable {
     }
 
     func makeDemo() async throws -> [TapeCutJSON] {
-        let demo: [(String, String, Double, Double, Double)] = [
-            ("Station.m4a", "station", 12, 110, 0.16),
-            ("Underpass.wav", "underpass", 12, 146.832, 0.13),
-            ("Door.wav", "door", 3, 65.406, 0.39)
-        ]
+        let names = ["0 Lead Vocals", "1 Drums", "2 Bass", "3 Guitar", "4 Keyboard"]
+        let files = try names.map { name in
+            guard let file = Bundle.main.url(forResource: name, withExtension: "mp3",
+                                             subdirectory: "trust-the-process") else {
+                throw TapeCutError("The demo audio is missing from this installation.")
+            }
+            return file
+        }
         var sources: [TapeCutJSON] = []
-        for (name, fixture, length, tuning, level) in demo {
-            let ext = (name as NSString).pathExtension
-            let path = store.staging.appendingPathComponent(UUID().uuidString).appendingPathExtension(ext)
-            defer { try? fs.removeItem(at: path) }
-            try Self.synthesize(at: path, fixture: fixture, length: length, frequency: tuning, level: level)
-            sources.append(try await importMedia(store.stage(path, scope: false), name: name))
+        var ids: [String] = []
+        do {
+            for file in files {
+                let staged = try store.stage(file, scope: false)
+                let source = try await importMedia(staged, name: file.lastPathComponent, deferLongAnalysis: false)
+                ids.append(try TapeCutValue.identifier(source["id"]))
+                sources.append(source)
+            }
+        } catch {
+            store.rollBackNewAssetRecords(ids)
+            throw error
         }
         return sources
-    }
-
-    /// Original deterministic material with audible stereo movement and transients.
-    private static func synthesize(at path: URL, fixture: String, length: Double,
-                                   frequency: Double, level: Double) throws {
-        let rate = Double(TapeCutDecoder.rate)
-        guard let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 2),
-              let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4096),
-              let channels = buffer.floatChannelData else {
-            throw TapeCutError("The demo could not be created.")
-        }
-        let settings: [String: Any] = path.pathExtension == "m4a" ? [
-            AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: rate, AVNumberOfChannelsKey: 2,
-            AVEncoderBitRateKey: 128_000
-        ] : [
-            AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: rate, AVNumberOfChannelsKey: 2,
-            AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false
-        ]
-        let file = try AVAudioFile(forWriting: path, settings: settings, commonFormat: .pcmFormatFloat32,
-                                   interleaved: false)
-        var position = 0
-        let frames = Int(length * rate)
-        while position < frames {
-            let count = min(4096, frames - position)
-            buffer.frameLength = AVAudioFrameCount(count)
-            for frame in 0..<count {
-                let time = Double(position + frame) / rate
-                let angle = time * frequency * 2 * Double.pi
-                let edge = min(1, time * 75, (length - time) * 45)
-                let pulse = time.truncatingRemainder(dividingBy: fixture == "door" ? 0.75 : 1.5)
-                let transient = exp(-pulse * (fixture == "door" ? 32 : 8))
-                let body = sin(angle) * 0.46 + sin(angle * 2.006) * 0.18
-                let stereo = (0.62 + 0.27 * sin(time * 1.65)) * edge * level
-                channels[0][frame] = Float((body + 0.34 * transient * sin(angle * 3.19)) * stereo)
-                channels[1][frame] = Float((body + 0.34 * transient * sin(angle * 3.19 + 0.9)) * stereo)
-            }
-            try file.write(from: buffer)
-            position += count
-        }
     }
 }
 
