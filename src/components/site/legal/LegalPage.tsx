@@ -9,6 +9,7 @@ export interface LegalSection {
 
 interface LegalPageProps {
   title: string
+  draft?: boolean
   /** Human-readable, e.g. "December 4, 2026". */
   updated: string
   /** ISO date for the <time> element. */
@@ -32,7 +33,7 @@ function Toc({ sections }: { sections: LegalSection[] }) {
   )
 }
 
-export function LegalPage({ title, updated, updatedIso, summary, sections }: LegalPageProps) {
+export function LegalPage({ title, draft = false, updated, updatedIso, summary, sections }: LegalPageProps) {
   return (
     <article className="st-legal">
       <div className="st-container">
@@ -42,13 +43,13 @@ export function LegalPage({ title, updated, updatedIso, summary, sections }: Leg
           <p className="st-legal__updated">
             Last updated <time dateTime={updatedIso}>{updated}</time>
           </p>
-          <div className="st-draft" role="note">
+          {draft && <div className="st-draft" role="note">
             <InfoIcon size={18} />
             <p>
               <strong>Draft — pending legal review.</strong> This text is a working draft and may change before it
               is final. Bracketed items such as [Company name] are still to be filled in.
             </p>
-          </div>
+          </div>}
         </header>
 
         <div className="st-legal__grid">

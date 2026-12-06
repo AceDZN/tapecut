@@ -3,116 +3,98 @@ import { LegalPage, type LegalSection } from '@/components/site/legal/LegalPage'
 import { CONTACT_EMAIL } from '@/components/site/links'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy · Tapecut',
-  description: 'How Tapecut handles your data: your audio and video files never leave your device.',
+  title: 'TapeCut Privacy Policy',
+  description: 'How AceDZN handles media, projects, exports and support requests in TapeCut for Android and on the web.',
 }
 
 const SECTIONS: LegalSection[] = [
   {
-    id: 'not-collected',
-    title: 'What we don’t collect',
+    id: 'android',
+    title: 'TapeCut for Android',
     body: (
       <>
         <p>
-          Tapecut is built so that your media never reaches us. The audio and video files you open, the samples you
-          cut, your projects and your exports are processed entirely inside your browser, on your device.
-        </p>
-        <ul>
-          <li>Your files are not uploaded to [Company name] or to anyone else.</li>
-          <li>We can’t see, listen to or access your files or projects.</li>
-          <li>
-            Your project and the files it uses are stored only in your browser’s own storage on this device (see{' '}
-            <a href="#browser-storage">Browser storage</a>).
-          </li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: 'account-data',
-    title: 'Account data, if you sign in',
-    body: (
-      <>
-        <p>
-          You don’t need an account to use the editor. If you choose to sign in, we receive your email address and
-          basic profile information, such as your name and profile picture if your sign-in method provides them.
+          AceDZN publishes TapeCut on Google Play. You can use the Android editor without an account.
+          You choose the audio, video or project files to import. TapeCut stores copies, waveform previews,
+          edits, track settings and rendered exports in its private storage on your device. It processes
+          playback and exports there, including when you use the bundled demo offline.
         </p>
         <p>
-          Sign-in is handled by Clerk, our authentication provider, which processes this information on our behalf
-          and sets the cookies needed to keep you signed in. Clerk’s handling of your data is described in its own
-          privacy policy.
+          The Android app does not transmit your media, projects or usage activity to AceDZN. It does not
+          collect advertising identifiers, display ads, sell personal data or send automatic analytics or
+          crash reports to us. Google Play handles store downloads and test enrollment under{' '}
+          <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.
         </p>
         <p>
-          We use account data only to provide your account. We don’t sell it, and we don’t use it for advertising.
+          When you choose Save or Share, Android lets you choose the destination. That destination receives
+          the file you select. A cloud storage provider or messaging app may upload it under its own policy.
+          In Settings you can also preview and choose to share a diagnostic report containing technical
+          information such as platform, export settings and playback status. The report excludes your media
+          and project names.
         </p>
       </>
     ),
   },
   {
-    id: 'no-trackers',
-    title: 'No advertising trackers',
+    id: 'android-storage',
+    title: 'Keeping and deleting Android files',
     body: (
       <p>
-        Tapecut has no advertising, and we don’t use advertising or cross-site tracking cookies. Like any website,
-        the servers that deliver Tapecut’s pages may keep standard technical logs, such as IP address and browser
-        type, for security and to keep the service running. [Describe hosting provider and log retention.]
+        Your projects stay on your device until you remove them. Deleted projects can be restored from Trash
+        for seven days. To remove all of TapeCut’s private data, clear its storage in Android settings or
+        uninstall the app. TapeCut disables Android backup of its private app data. Files you originally
+        imported and copies you saved or shared outside TapeCut are managed separately. Delete those from
+        the folder or service where you put them.
       </p>
     ),
   },
   {
     id: 'browser-storage',
-    title: 'Browser storage',
-    body: (
-      <>
-        <p>
-          To restore your work when you come back, the editor saves your project and the files it uses in your
-          browser’s local storage (IndexedDB). This data stays on your device and is not sent to us.
-        </p>
-        <p>
-          Your browser may clear this storage, for example when space runs low or when you clear site data. Export
-          anything you want to keep.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: 'your-choices',
-    title: 'Your choices',
-    body: (
-      <ul>
-        <li>
-          <strong>Clear your project.</strong> Choose New project in the editor, which removes the timeline and every
-          imported file from this browser, or clear this site’s data in your browser settings.
-        </li>
-        <li>
-          <strong>Delete your account.</strong> If you signed in, you can delete your account from the account menu,
-          or ask us to delete it by email. This removes your account data.
-        </li>
-        <li>
-          <strong>Ask us.</strong> You can ask what account data we hold about you, or ask us to correct it.
-          Depending on where you live, you may have further rights under [applicable law].
-        </li>
-      </ul>
-    ),
-  },
-  {
-    id: 'changes',
-    title: 'Changes to this policy',
+    title: 'The web editor',
     body: (
       <p>
-        If we change how Tapecut handles data, we’ll update this page and the “Last updated” date at the top. For
-        significant changes we’ll give notice on the website before they take effect.
+        The web editor processes media in your browser and stores projects and imported files on your
+        device using IndexedDB. AceDZN does not receive files you import from your device. Clearing TapeCut’s site data removes
+        the browser’s copies. Downloads you saved elsewhere remain in their destination folder.
+        If you choose Import from link, the website sends the URL you enter to AceDZN’s download
+        service, which retrieves the linked media and delivers it to the browser.
+      </p>
+    ),
+  },
+  {
+    id: 'account-data',
+    title: 'Optional sign-in on the website',
+    body: (
+      <p>
+        You can use the editor without signing in. If you use web sign-in, Clerk processes your email
+        address, the basic profile information your sign-in method provides, and the session cookies
+        needed to keep you signed in. We use this information to provide your account. You can request
+        correction or deletion by contacting us. See <a href="https://clerk.com/legal/privacy">Clerk’s privacy policy</a>.
+      </p>
+    ),
+  },
+  {
+    id: 'website-delivery',
+    title: 'Website delivery',
+    body: (
+      <p>
+        Vercel hosts this website. A request to load a page sends technical information such as the IP
+        address and browser type to the host so it can deliver the page, maintain security and troubleshoot
+        problems. This includes visits to this policy. Website requests do not contain the contents of
+        your audio projects. See <a href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a>.
       </p>
     ),
   },
   {
     id: 'contact',
-    title: 'Contact',
+    title: 'Support and privacy requests',
     body: (
       <p>
-        Questions about privacy? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-        <br />
-        [Company name], [Postal address], [Jurisdiction]
+        Contact AceDZN at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> to ask a privacy
+        question or request deletion of information you have sent us. When you email us, we receive your
+        address, message and any attachments you choose to include. We use them to respond and keep
+        correspondence as needed to resolve the request or meet legal obligations. We cannot retrieve
+        projects stored only on your device. Changes to this policy will appear here with an updated date.
       </p>
     ),
   },
@@ -121,14 +103,13 @@ const SECTIONS: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <LegalPage
-      title="Privacy Policy"
-      updated="December 4, 2026"
-      updatedIso="2026-12-04"
+      title="TapeCut Privacy Policy"
+      updated="December 6, 2026"
+      updatedIso="2026-12-06"
       summary={[
-        'Your audio and video files never leave your device. We never receive them.',
-        'Projects are stored only in your browser, on this device.',
-        'If you sign in, we receive your email and basic profile through Clerk, our sign-in provider.',
-        'No ads and no advertising trackers.',
+        'AceDZN’s Android app edits your media on your device and works offline without an account.',
+        'You choose which exported files or diagnostic reports to share and where to send them.',
+        'Optional accounts and sign-in cookies apply to the website.',
       ]}
       sections={SECTIONS}
     />
