@@ -155,6 +155,7 @@ const SECTIONS: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalPage
+      draft
       title="Terms of Use"
       updated="December 4, 2026"
       updatedIso="2026-12-04"

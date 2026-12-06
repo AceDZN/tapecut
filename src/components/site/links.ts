@@ -1,5 +1,5 @@
 export const EDITOR_HREF = '/app'
-export const CONTACT_EMAIL = 'hello@tapecut.app'
+export const CONTACT_EMAIL = 'support@acedzn.com'
 
 export const NAV_LINKS = [
   { href: '/about', label: 'About' },
